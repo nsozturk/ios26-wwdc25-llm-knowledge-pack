@@ -1,0 +1,60 @@
+{
+  "id": "009-building-rich-swift-ui-text-experiences",
+  "title": "Building rich SwiftUI text experiences",
+  "projectUrl": "https://developer.apple.com/documentation/swiftui/building-rich-swiftui-text-experiences",
+  "role": "sampleCode",
+  "platforms": [
+    "iOS",
+    "iPadOS",
+    "Mac Catalyst",
+    "Xcode"
+  ],
+  "abstract": "Build an editor for formatted text using SwiftUI text editor views and attributed strings.",
+  "source": {
+    "htmlPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/project_html/009-building-rich-swift-ui-text-experiences.html",
+    "projectJsonPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/project_json/009-building-rich-swift-ui-text-experiences.json",
+    "htmlNote": "HTML file is JavaScript shell; content derived from project_json."
+  },
+  "blocks": [
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Overview"
+    },
+    {
+      "type": "aside",
+      "style": "Note",
+      "text": "This sample code project is associated with WWDC25 session 280: Code-along: Cook up a rich text experience in SwiftUI with AttributedString."
+    },
+    {
+      "type": "paragraph",
+      "text": "You can follow along with the code written in the WWDC25 session, learning how to upgrade TextEditor to rich text, build custom controls, and constrain the formatting options the editor provides."
+    },
+    {
+      "type": "paragraph",
+      "text": "After the code-along, you can learn more about how to persist rich text using SwiftData, and how to export rich text documents using the Transferable protocol."
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "Configure the sample code project"
+    },
+    {
+      "type": "paragraph",
+      "text": "To configure the sample code project, do the following in Xcode:"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "Open the sample with the latest version of Xcode.",
+        "Set the developer team to let Xcode automatically manage the provisioning profile. For more information, see Set the bundle ID and Assign the project to a team."
+      ]
+    }
+  ],
+  "links": [
+    "https://developer.apple.com/documentation/Xcode/preparing-your-app-for-distribution#Assign-the-project-to-a-team",
+    "https://developer.apple.com/documentation/Xcode/preparing-your-app-for-distribution#Set-the-bundle-ID",
+    "https://developer.apple.com/wwdc25/280/"
+  ]
+}

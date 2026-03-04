@@ -1,0 +1,51 @@
+{
+  "id": "015-creating-a-seamless-multiview-playback-experience",
+  "title": "Creating a seamless multiview playback experience",
+  "projectUrl": "https://developer.apple.com/documentation/avfoundation/creating-a-seamless-multiview-playback-experience",
+  "role": "sampleCode",
+  "platforms": [
+    "iOS",
+    "iPadOS",
+    "Mac Catalyst",
+    "tvOS",
+    "Xcode"
+  ],
+  "abstract": "Build advanced multiview playback experiences with the AVFoundation and AVRouting frameworks.",
+  "source": {
+    "htmlPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/project_html/015-creating-a-seamless-multiview-playback-experience.html",
+    "projectJsonPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/project_json/015-creating-a-seamless-multiview-playback-experience.json",
+    "htmlNote": "HTML file is JavaScript shell; content derived from project_json."
+  },
+  "blocks": [
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Overview"
+    },
+    {
+      "type": "aside",
+      "style": "Note",
+      "text": "This sample code project is associated with WWDC25 session 302: Create a seamless multiview playback experience."
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "Configure the sample code project"
+    },
+    {
+      "type": "paragraph",
+      "text": "To run this sample, you\u2019ll need the following:"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "An iOS device with iOS 26 or later or",
+        "A tvOS device with tvOS 26 or later"
+      ]
+    }
+  ],
+  "links": [
+    "https://developer.apple.com/videos/play/wwdc2025/302"
+  ]
+}

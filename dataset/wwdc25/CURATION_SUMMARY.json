@@ -1,0 +1,11 @@
+{
+  "dataset": "WWDC25 curated set",
+  "kept": {
+    "project_list": "wwdc25_projects.json",
+    "project_html_dir": "project_html/",
+    "project_json_dir": "project_json/",
+    "source_dir": "sources/ (only .swift/.m/.mm)",
+    "project_to_source_map": "project_to_source_map.json",
+    "code_blocks_index": "code_blocks_index.json"
+  }
+}

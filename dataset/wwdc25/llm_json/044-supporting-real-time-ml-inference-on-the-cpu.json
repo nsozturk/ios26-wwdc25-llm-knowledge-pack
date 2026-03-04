@@ -1,0 +1,31 @@
+{
+  "id": "044-supporting-real-time-ml-inference-on-the-cpu",
+  "title": "Supporting real-time ML inference on the CPU",
+  "projectUrl": "https://developer.apple.com/documentation/accelerate/supporting-real-time-ml-inference-on-the-cpu",
+  "role": "sampleCode",
+  "platforms": [
+    "macOS",
+    "Xcode"
+  ],
+  "abstract": "Add real-time digital signal processing to apps like Logic Pro X and GarageBand with the BNNS Graph API.",
+  "source": {
+    "htmlPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/project_html/044-supporting-real-time-ml-inference-on-the-cpu.html",
+    "projectJsonPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/project_json/044-supporting-real-time-ml-inference-on-the-cpu.json",
+    "htmlNote": "HTML file is JavaScript shell; content derived from project_json."
+  },
+  "blocks": [
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Overview"
+    },
+    {
+      "type": "aside",
+      "style": "Note",
+      "text": "This sample code project is associated with WWDC25 session 276: What\u2019s new in BNNSGraph."
+    }
+  ],
+  "links": [
+    "https://developer.apple.com/videos/play/wwdc2025/276"
+  ]
+}

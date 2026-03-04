@@ -1,0 +1,34 @@
+{
+  "id": "030-language-introspector",
+  "title": "Language Introspector",
+  "projectUrl": "https://developer.apple.com/documentation/foundation/language-introspector",
+  "role": "sampleCode",
+  "platforms": [
+    "iOS",
+    "iPadOS",
+    "Mac Catalyst",
+    "macOS",
+    "Xcode"
+  ],
+  "abstract": "Converts data into human-readable text using formatters and locales.",
+  "source": {
+    "htmlPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/project_html/030-language-introspector.html",
+    "projectJsonPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/project_json/030-language-introspector.json",
+    "htmlNote": "HTML file is JavaScript shell; content derived from project_json."
+  },
+  "blocks": [
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Overview"
+    },
+    {
+      "type": "aside",
+      "style": "Note",
+      "text": "This sample code project is associated with WWDC25 session 222: Enhance your app\u2019s multilingual experience."
+    }
+  ],
+  "links": [
+    "https://developer.apple.com/videos/play/wwdc2025/222"
+  ]
+}

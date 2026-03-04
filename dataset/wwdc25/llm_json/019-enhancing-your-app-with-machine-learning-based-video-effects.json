@@ -1,0 +1,35 @@
+{
+  "id": "019-enhancing-your-app-with-machine-learning-based-video-effects",
+  "title": "Enhancing your app with machine learning-based video effects",
+  "projectUrl": "https://developer.apple.com/documentation/videotoolbox/enhancing-your-app-with-machine-learning-based-video-effects",
+  "role": "sampleCode",
+  "platforms": [
+    "macOS",
+    "Xcode"
+  ],
+  "abstract": "Add powerful effects to your videos using the VideoToolbox VTFrameProcessor API.",
+  "source": {
+    "htmlPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/project_html/019-enhancing-your-app-with-machine-learning-based-video-effects.html",
+    "projectJsonPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/project_json/019-enhancing-your-app-with-machine-learning-based-video-effects.json",
+    "htmlNote": "HTML file is JavaScript shell; content derived from project_json."
+  },
+  "blocks": [
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Overview"
+    },
+    {
+      "type": "paragraph",
+      "text": "Using this sample app, you can learn how to enhance your videos using one of several video effects."
+    },
+    {
+      "type": "aside",
+      "style": "Note",
+      "text": "This sample code project is associated with WWDC25 session 300: Enhance your app with machine learning-based video effects."
+    }
+  ],
+  "links": [
+    "https://developer.apple.com/videos/play/wwdc2025/300"
+  ]
+}

@@ -1,0 +1,338 @@
+[
+  {
+    "index": 1,
+    "title": "Adding intelligent app features with generative models",
+    "projectUrl": "https://developer.apple.com/documentation/FoundationModels/adding-intelligent-app-features-with-generative-models",
+    "sourceDir": "wwdc25-llm-knowledge-pack/dataset/wwdc25/sources/AddingIntelligentAppFeaturesWithGenerativeModels",
+    "sampleZipName": "AddingIntelligentAppFeaturesWithGenerativeModels.zip"
+  },
+  {
+    "index": 2,
+    "title": "Adopting App Intents to support system experiences",
+    "projectUrl": "https://developer.apple.com/documentation/AppIntents/adopting-app-intents-to-support-system-experiences",
+    "sourceDir": "wwdc25-llm-knowledge-pack/dataset/wwdc25/sources/AdoptingAppIntentsToSupportSystemExperiences",
+    "sampleZipName": "AdoptingAppIntentsToSupportSystemExperiences.zip"
+  },
+  {
+    "index": 3,
+    "title": "Adopting Swift Data for a Core Data app",
+    "projectUrl": "https://developer.apple.com/documentation/CoreData/adopting-swiftdata-for-a-core-data-app",
+    "sourceDir": "wwdc25-llm-knowledge-pack/dataset/wwdc25/sources/AdoptingSwiftDataForACoreDataApp",
+    "sampleZipName": "AdoptingSwiftDataForACoreDataApp.zip"
+  },
+  {
+    "index": 4,
+    "title": "Authoring Apple Immersive Video",
+    "projectUrl": "https://developer.apple.com/documentation/ImmersiveMediaSupport/authoring-apple-immersive-video",
+    "sourceDir": "wwdc25-llm-knowledge-pack/dataset/wwdc25/sources/AuthoringAppleImmersiveVideo",
+    "sampleZipName": "AuthoringAppleImmersiveVideo.zip"
+  },
+  {
+    "index": 5,
+    "title": "AVCam: Building a camera app",
+    "projectUrl": "https://developer.apple.com/documentation/AVFoundation/avcam-building-a-camera-app",
+    "sourceDir": "wwdc25-llm-knowledge-pack/dataset/wwdc25/sources/AVCamBuildingACameraApp",
+    "sampleZipName": "AVCamBuildingACameraApp.zip"
+  },
+  {
+    "index": 6,
+    "title": "Bringing advanced speech-to-text capabilities to your app",
+    "projectUrl": "https://developer.apple.com/documentation/Speech/bringing-advanced-speech-to-text-capabilities-to-your-app",
+    "sourceDir": "wwdc25-llm-knowledge-pack/dataset/wwdc25/sources/BringingAdvancedSpeechToTextCapabilitiesToYourApp",
+    "sampleZipName": "BringingAdvancedSpeechToTextCapabilitiesToYourApp.zip"
+  },
+  {
+    "index": 7,
+    "title": "Building a workout app for i Phone and i Pad",
+    "projectUrl": "https://developer.apple.com/documentation/HealthKit/building-a-workout-app-for-iphone-and-ipad",
+    "sourceDir": "wwdc25-llm-knowledge-pack/dataset/wwdc25/sources/BuildingAWorkoutAppForIPhoneAndIPad",
+    "sampleZipName": "BuildingAWorkoutAppForIPhoneAndIPad.zip"
+  },
+  {
+    "index": 8,
+    "title": "Building peer-to-peer apps",
+    "projectUrl": "https://developer.apple.com/documentation/WiFiAware/Building-peer-to-peer-apps",
+    "sourceDir": "wwdc25-llm-knowledge-pack/dataset/wwdc25/sources/BuildingPeerToPeerApps",
+    "sampleZipName": "BuildingPeerToPeerApps.zip"
+  },
+  {
+    "index": 9,
+    "title": "Building rich Swift UI text experiences",
+    "projectUrl": "https://developer.apple.com/documentation/SwiftUI/building-rich-swiftui-text-experiences",
+    "sourceDir": "wwdc25-llm-knowledge-pack/dataset/wwdc25/sources/BuildingRichSwiftUITextExperiences",
+    "sampleZipName": "BuildingRichSwiftUITextExperiences.zip"
+  },
+  {
+    "index": 10,
+    "title": "Canyon Crosser: Building a volumetric hike-planning app",
+    "projectUrl": "https://developer.apple.com/documentation/visionOS/canyon-crosser-building-a-volumetric-hike-planning-app",
+    "sourceDir": "wwdc25-llm-knowledge-pack/dataset/wwdc25/sources/CanyonCrosser",
+    "sampleZipName": "CanyonCrosser.zip"
+  },
+  {
+    "index": 11,
+    "title": "Capturing Cinematic video",
+    "projectUrl": "https://developer.apple.com/documentation/AVFoundation/capturing-cinematic-video",
+    "sourceDir": "wwdc25-llm-knowledge-pack/dataset/wwdc25/sources/CapturingCinematicVideo",
+    "sampleZipName": "CapturingCinematicVideo.zip"
+  },
+  {
+    "index": 12,
+    "title": "Capturing Spatial Audio in your i OS app",
+    "projectUrl": "https://developer.apple.com/documentation/AVFoundation/capturing-spatial-audio-in-your-ios-app",
+    "sourceDir": "wwdc25-llm-knowledge-pack/dataset/wwdc25/sources/CapturingSpatialAudioInYourIOSApp",
+    "sampleZipName": "CapturingSpatialAudioInYourIOSApp.zip"
+  },
+  {
+    "index": 13,
+    "title": "Code-along: Elevating an app with Swift concurrency",
+    "projectUrl": "https://developer.apple.com/documentation/Swift/code-along-elevating-an-app-with-swift-concurrency",
+    "sourceDir": "wwdc25-llm-knowledge-pack/dataset/wwdc25/sources/CodeAlongElevatingAnAppWithSwiftConcurrency",
+    "sampleZipName": "CodeAlongElevatingAnAppWithSwiftConcurrency.zip"
+  },
+  {
+    "index": 14,
+    "title": "Converting projected video to Apple Projected Media Profile",
+    "projectUrl": "https://developer.apple.com/documentation/AVFoundation/converting-projected-video-to-apple-projected-media-profile",
+    "sourceDir": "wwdc25-llm-knowledge-pack/dataset/wwdc25/sources/ConvertingProjectedVideoToAppleProjectedMediaProfile",
+    "sampleZipName": "ConvertingProjectedVideoToAppleProjectedMediaProfile.zip"
+  },
+  {
+    "index": 15,
+    "title": "Creating a seamless multiview playback experience",
+    "projectUrl": "https://developer.apple.com/documentation/AVFoundation/creating-a-seamless-multiview-playback-experience",
+    "sourceDir": "wwdc25-llm-knowledge-pack/dataset/wwdc25/sources/CreatingASeamlessMultiviewPlaybackExperience",
+    "sampleZipName": "CreatingASeamlessMultiviewPlaybackExperience.zip"
+  },
+  {
+    "index": 16,
+    "title": "Drawing a triangle with Metal 4",
+    "projectUrl": "https://developer.apple.com/documentation/Metal/drawing-a-triangle-with-metal-4",
+    "sourceDir": "wwdc25-llm-knowledge-pack/dataset/wwdc25/sources/DrawingATriangleWithMetal4",
+    "sampleZipName": "DrawingATriangleWithMetal4.zip"
+  },
+  {
+    "index": 17,
+    "title": "Editing Spatial Audio with an audio mix",
+    "projectUrl": "https://developer.apple.com/documentation/Cinematic/editing-spatial-audio-with-an-audio-mix",
+    "sourceDir": "wwdc25-llm-knowledge-pack/dataset/wwdc25/sources/EditingSpatialAudioWithAnAudioMix",
+    "sampleZipName": "EditingSpatialAudioWithAnAudioMix.zip"
+  },
+  {
+    "index": 18,
+    "title": "Enhancing your app\u2019s privacy and security with quantum-secure workflows",
+    "projectUrl": "https://developer.apple.com/documentation/CryptoKit/enhancing-your-app-s-privacy-and-security-with-quantum-secure-workflows",
+    "sourceDir": "wwdc25-llm-knowledge-pack/dataset/wwdc25/sources/EnhancingYourAppsPrivacyAndSecurityWithQuantumSecureWorkflows",
+    "sampleZipName": "EnhancingYourAppsPrivacyAndSecurityWithQuantumSecureWorkflows.zip"
+  },
+  {
+    "index": 19,
+    "title": "Enhancing your app with machine learning-based video effects",
+    "projectUrl": "https://developer.apple.com/documentation/VideoToolbox/enhancing-your-app-with-machine-learning-based-video-effects",
+    "sourceDir": "wwdc25-llm-knowledge-pack/dataset/wwdc25/sources/EnhancingYourAppWithMachineLearningBasedVideoEffects",
+    "sampleZipName": "EnhancingYourAppWithMachineLearningBasedVideoEffects.zip"
+  },
+  {
+    "index": 20,
+    "title": "Enhancing your custom text engine with Writing Tools",
+    "projectUrl": "https://developer.apple.com/documentation/AppKit/enhancing-your-custom-text-engine-with-writing-tools",
+    "sourceDir": "wwdc25-llm-knowledge-pack/dataset/wwdc25/sources/EnhancingYourCustomTextEngineWithWritingTools",
+    "sampleZipName": "EnhancingYourCustomTextEngineWithWritingTools.zip"
+  },
+  {
+    "index": 21,
+    "title": "Filtering traffic by URL",
+    "projectUrl": "https://developer.apple.com/documentation/NetworkExtension/filtering-traffic-by-url",
+    "sourceDir": "wwdc25-llm-knowledge-pack/dataset/wwdc25/sources/FilteringTrafficByURL",
+    "sampleZipName": "FilteringTrafficByURL.zip"
+  },
+  {
+    "index": 22,
+    "title": "Generate dynamic game content with guided generation and tools",
+    "projectUrl": "https://developer.apple.com/documentation/FoundationModels/generate-dynamic-game-content-with-guided-generation-and-tools",
+    "sourceDir": "wwdc25-llm-knowledge-pack/dataset/wwdc25/sources/GenerateDynamicGameContentWithGuidedGenerationAndTools",
+    "sampleZipName": "GenerateDynamicGameContentWithGuidedGenerationAndTools.zip"
+  },
+  {
+    "index": 23,
+    "title": "Implementing a background delivery extension",
+    "projectUrl": "https://developer.apple.com/documentation/FinanceKit/implementing-a-background-delivery-extension",
+    "sourceDir": "wwdc25-llm-knowledge-pack/dataset/wwdc25/sources/ImplementingABackgroundDeliveryExtension",
+    "sampleZipName": "ImplementingABackgroundDeliveryExtension.zip"
+  },
+  {
+    "index": 24,
+    "title": "Implementing a store in your app using the Store Kit API",
+    "projectUrl": "https://developer.apple.com/documentation/StoreKit/implementing-a-store-in-your-app-using-the-storekit-api",
+    "sourceDir": "wwdc25-llm-knowledge-pack/dataset/wwdc25/sources/ImplementingAStoreInYourAppUsingTheStoreKitAPI",
+    "sampleZipName": "ImplementingAStoreInYourAppUsingTheStoreKitAPI.zip"
+  },
+  {
+    "index": 25,
+    "title": "Landmarks: Applying a background extension effect",
+    "projectUrl": "https://developer.apple.com/documentation/SwiftUI/Landmarks-Applying-a-background-extension-effect",
+    "sourceDir": "wwdc25-llm-knowledge-pack/dataset/wwdc25/sources/LandmarksBuildingAnAppWithLiquidGlass",
+    "sampleZipName": "LandmarksBuildingAnAppWithLiquidGlass.zip"
+  },
+  {
+    "index": 26,
+    "title": "Landmarks: Building an app with Liquid Glass",
+    "projectUrl": "https://developer.apple.com/documentation/SwiftUI/Landmarks-Building-an-app-with-Liquid-Glass",
+    "sourceDir": "wwdc25-llm-knowledge-pack/dataset/wwdc25/sources/LandmarksBuildingAnAppWithLiquidGlass",
+    "sampleZipName": "LandmarksBuildingAnAppWithLiquidGlass.zip"
+  },
+  {
+    "index": 27,
+    "title": "Landmarks: Displaying custom activity badges",
+    "projectUrl": "https://developer.apple.com/documentation/SwiftUI/Landmarks-Displaying-custom-activity-badges",
+    "sourceDir": "wwdc25-llm-knowledge-pack/dataset/wwdc25/sources/LandmarksBuildingAnAppWithLiquidGlass",
+    "sampleZipName": "LandmarksBuildingAnAppWithLiquidGlass.zip"
+  },
+  {
+    "index": 28,
+    "title": "Landmarks: Extending horizontal scrolling under a sidebar or inspector",
+    "projectUrl": "https://developer.apple.com/documentation/SwiftUI/Landmarks-Extending-horizontal-scrolling-under-a-sidebar-or-inspector",
+    "sourceDir": "wwdc25-llm-knowledge-pack/dataset/wwdc25/sources/LandmarksBuildingAnAppWithLiquidGlass",
+    "sampleZipName": "LandmarksBuildingAnAppWithLiquidGlass.zip"
+  },
+  {
+    "index": 29,
+    "title": "Landmarks: Refining the system provided Liquid Glass effect in toolbars",
+    "projectUrl": "https://developer.apple.com/documentation/SwiftUI/Landmarks-Refining-the-system-provided-glass-effect-in-toolbars",
+    "sourceDir": "wwdc25-llm-knowledge-pack/dataset/wwdc25/sources/LandmarksBuildingAnAppWithLiquidGlass",
+    "sampleZipName": "LandmarksBuildingAnAppWithLiquidGlass.zip"
+  },
+  {
+    "index": 30,
+    "title": "Language Introspector",
+    "projectUrl": "https://developer.apple.com/documentation/Foundation/language-introspector",
+    "sourceDir": "wwdc25-llm-knowledge-pack/dataset/wwdc25/sources/LanguageIntrospector",
+    "sampleZipName": "LanguageIntrospector.zip"
+  },
+  {
+    "index": 31,
+    "title": "Localizing Landmarks",
+    "projectUrl": "https://developer.apple.com/documentation/Xcode/localizing-landmarks",
+    "sourceDir": "wwdc25-llm-knowledge-pack/dataset/wwdc25/sources/LocalizingLandmarks",
+    "sampleZipName": "LocalizingLandmarks.zip"
+  },
+  {
+    "index": 32,
+    "title": "Logging symptoms associated with a medication",
+    "projectUrl": "https://developer.apple.com/documentation/HealthKit/logging-symptoms-associated-with-a-medication",
+    "sourceDir": "wwdc25-llm-knowledge-pack/dataset/wwdc25/sources/LoggingSymptomsAssociatedWithAMedication",
+    "sampleZipName": "LoggingSymptomsAssociatedWithAMedication.zip"
+  },
+  {
+    "index": 33,
+    "title": "Managing location-based reminders",
+    "projectUrl": "https://developer.apple.com/documentation/EventKit/managing-location-based-reminders",
+    "sourceDir": "wwdc25-llm-knowledge-pack/dataset/wwdc25/sources/ManagingLocationBasedReminders",
+    "sampleZipName": "ManagingLocationBasedReminders.zip"
+  },
+  {
+    "index": 34,
+    "title": "Optimizing home electricity usage",
+    "projectUrl": "https://developer.apple.com/documentation/EnergyKit/optimizing-home-electricity-usage",
+    "sourceDir": "wwdc25-llm-knowledge-pack/dataset/wwdc25/sources/OptimizingHomeElectricityUsage",
+    "sampleZipName": "OptimizingHomeElectricityUsage.zip"
+  },
+  {
+    "index": 35,
+    "title": "Performing fast account creation with passkeys",
+    "projectUrl": "https://developer.apple.com/documentation/AuthenticationServices/performing-fast-account-creation-with-passkeys",
+    "sourceDir": "wwdc25-llm-knowledge-pack/dataset/wwdc25/sources/PerformingFastAccountCreationWithPasskeys",
+    "sampleZipName": "PerformingFastAccountCreationWithPasskeys.zip"
+  },
+  {
+    "index": 36,
+    "title": "Petite Asteroids: Building a volumetric vision OS game",
+    "projectUrl": "https://developer.apple.com/documentation/visionOS/petite-asteroids-building-a-volumetric-visionos-game",
+    "sourceDir": "wwdc25-llm-knowledge-pack/dataset/wwdc25/sources/PetiteAsteroidsBuildingAVolumetricVisionOSGame",
+    "sampleZipName": "PetiteAsteroidsBuildingAVolumetricVisionOSGame.zip"
+  },
+  {
+    "index": 37,
+    "title": "Playing immersive media with AVKit",
+    "projectUrl": "https://developer.apple.com/documentation/AVKit/playing-immersive-media-with-avkit",
+    "sourceDir": "wwdc25-llm-knowledge-pack/dataset/wwdc25/sources/PlayingImmersiveMediaWithAVKit",
+    "sampleZipName": "PlayingImmersiveMediaWithAVKit.zip"
+  },
+  {
+    "index": 38,
+    "title": "Playing immersive media with Reality Kit",
+    "projectUrl": "https://developer.apple.com/documentation/visionOS/playing-immersive-media-with-realitykit",
+    "sourceDir": "wwdc25-llm-knowledge-pack/dataset/wwdc25/sources/PlayingImmersiveMediaWithRealityKit",
+    "sampleZipName": "PlayingImmersiveMediaWithRealityKit.zip"
+  },
+  {
+    "index": 39,
+    "title": "Presenting images in Reality Kit",
+    "projectUrl": "https://developer.apple.com/documentation/RealityKit/presenting-images-in-realitykit",
+    "sourceDir": "wwdc25-llm-knowledge-pack/dataset/wwdc25/sources/PresentingImagesInRealityKit",
+    "sampleZipName": "PresentingImagesInRealityKit.zip"
+  },
+  {
+    "index": 40,
+    "title": "Recognizing tables within a document",
+    "projectUrl": "https://developer.apple.com/documentation/Vision/recognize-tables-within-a-document",
+    "sourceDir": "wwdc25-llm-knowledge-pack/dataset/wwdc25/sources/RecognizingTablesWithinADocument",
+    "sampleZipName": "RecognizingTablesWithinADocument.zip"
+  },
+  {
+    "index": 41,
+    "title": "Rendering hover effects in Metal immersive apps",
+    "projectUrl": "https://developer.apple.com/documentation/CompositorServices/rendering_hover_effects_in_metal_immersive_apps",
+    "sourceDir": "wwdc25-llm-knowledge-pack/dataset/wwdc25/sources/RenderingHoverEffectsInMetalImmersiveApps",
+    "sampleZipName": "RenderingHoverEffectsInMetalImmersiveApps.zip"
+  },
+  {
+    "index": 42,
+    "title": "Scheduling an alarm with Alarm Kit",
+    "projectUrl": "https://developer.apple.com/documentation/AlarmKit/scheduling-an-alarm-with-alarmkit",
+    "sourceDir": "wwdc25-llm-knowledge-pack/dataset/wwdc25/sources/SchedulingAnAlarmWithAlarmKit",
+    "sampleZipName": "SchedulingAnAlarmWithAlarmKit.zip"
+  },
+  {
+    "index": 43,
+    "title": "Searching, displaying, and navigating to places",
+    "projectUrl": "https://developer.apple.com/documentation/MapKit/searching-displaying-and-navigating-to-places",
+    "sourceDir": "wwdc25-llm-knowledge-pack/dataset/wwdc25/sources/SearchingDisplayingAndNavigatingToPlaces",
+    "sampleZipName": "SearchingDisplayingAndNavigatingToPlaces.zip"
+  },
+  {
+    "index": 44,
+    "title": "Supporting real-time ML inference on the CPU",
+    "projectUrl": "https://developer.apple.com/documentation/Accelerate/supporting-real-time-ml-inference-on-the-cpu",
+    "sourceDir": "wwdc25-llm-knowledge-pack/dataset/wwdc25/sources/SupportingRealTimeMLInferenceOnTheCPU",
+    "sampleZipName": "SupportingRealTimeMLInferenceOnTheCPU.zip"
+  },
+  {
+    "index": 45,
+    "title": "Synchronizing group gameplay with Tabletop Kit",
+    "projectUrl": "https://developer.apple.com/documentation/TabletopKit/synchronizing-group-gameplay-with-tabletopkit",
+    "sourceDir": "wwdc25-llm-knowledge-pack/dataset/wwdc25/sources/SynchronizingGroupGameplayWithTabletopKit",
+    "sampleZipName": "SynchronizingGroupGameplayWithTabletopKit.zip"
+  },
+  {
+    "index": 46,
+    "title": "Tracking accessories in volumetric windows",
+    "projectUrl": "https://developer.apple.com/documentation/ARKit/tracking-accessories-in-volumetric-windows",
+    "sourceDir": "wwdc25-llm-knowledge-pack/dataset/wwdc25/sources/TrackingAccessoriesInVolumetricWindows",
+    "sampleZipName": "TrackingAccessoriesInVolumetricWindows.zip"
+  },
+  {
+    "index": 47,
+    "title": "Tracking a handheld accessory as a virtual sculpting tool",
+    "projectUrl": "https://developer.apple.com/documentation/ARKit/tracking-a-handheld-accessory-as-a-virtual-sculpting-tool",
+    "sourceDir": "wwdc25-llm-knowledge-pack/dataset/wwdc25/sources/SpatialSculptingTrackAHandHeldAccessoryAsAVirtualSculptingTool",
+    "sampleZipName": "SpatialSculptingTrackAHandHeldAccessoryAsAVirtualSculptingTool.zip"
+  },
+  {
+    "index": 48,
+    "title": "Understanding Store Kit workflows",
+    "projectUrl": "https://developer.apple.com/documentation/StoreKit/understanding-storekit-workflows",
+    "sourceDir": "wwdc25-llm-knowledge-pack/dataset/wwdc25/sources/UnderstandingStoreKitWorkflows",
+    "sampleZipName": "UnderstandingStoreKitWorkflows.zip"
+  }
+]

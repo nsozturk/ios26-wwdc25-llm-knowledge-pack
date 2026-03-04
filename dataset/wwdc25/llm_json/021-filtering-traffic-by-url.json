@@ -1,0 +1,264 @@
+{
+  "id": "021-filtering-traffic-by-url",
+  "title": "Filtering traffic by URL",
+  "projectUrl": "https://developer.apple.com/documentation/networkextension/filtering-traffic-by-url",
+  "role": "sampleCode",
+  "platforms": [
+    "iOS",
+    "iPadOS",
+    "Mac Catalyst",
+    "macOS",
+    "Xcode"
+  ],
+  "abstract": "Perform fast and robust filtering of full URLs by managing URL filtering configurations.",
+  "source": {
+    "htmlPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/project_html/021-filtering-traffic-by-url.html",
+    "projectJsonPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/project_json/021-filtering-traffic-by-url.json",
+    "htmlNote": "HTML file is JavaScript shell; content derived from project_json."
+  },
+  "blocks": [
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Overview"
+    },
+    {
+      "type": "paragraph",
+      "text": "Filtering requests by URL presents an efficiency challenge because real-world use of URL filters often involves testing against thousands, or even millions, of URLs. To perform this filtering, the Network Extension framework\u2019s URL-filtering API uses two steps:"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "A local to rapidly make an initial decision about URLs that aren\u2019t in the filtering set",
+        "A configured Private Information Retrieval (PIR) server to consult for potential matches"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "The sample code project SimpleURLFilter demonstrates how to use both of these steps to create a working URL filter."
+    },
+    {
+      "type": "aside",
+      "style": "Note",
+      "text": "This sample code project is associated with WWDC25 session 234: Filter and tunnel network traffic with NetworkExtension."
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "Configure the sample code project"
+    },
+    {
+      "type": "paragraph",
+      "text": "To configure the sample code projects, do the following:"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "Open the sample code workspace, SimpleURLFilter.xcworkspace, in Xcode. Because the workspace coordinates dependencies between its member projects, always access this sample through its workspace and not the individual projects.",
+        "In Xcode, select your team as the developer team for all targets so Xcode automatically manages the provisioning profile. For more information, see Assign a project to a team.",
+        "Optionally build and run the PIR server sample described in Setting up a PIR server for URL filtering. If you have your own PIR server ready for use, you can use that instead.",
+        "Optionally populate the URL prefilter by using the provided BloomFilterTool to create data for both the Bloom filter and the PIR server. The article Using the Bloom filter tool to configure a URL filter describes how to use this tool. If you prefer not to do this manually, the sample app extension already has Bloom filter data in the file bloom_filter.plist that it can use."
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "Run the sample"
+    },
+    {
+      "type": "paragraph",
+      "text": "With the PIR server set up, go back to the Xcode workspace to build and run the sample on a macOS or iOS device. The main view of the app shows status information about the currently installed filter, if any, and transient status messages from the app as it performs its actions. The main view also has an Actions menu \u2014 available from the menu bar in macOS and a toolbar button in iOS \u2014 to provide ancillary functions like cache clearing and configuration reloading."
+    },
+    {
+      "type": "paragraph",
+      "text": "This view shows two buttons:"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "Enable or Disable offers a quick way to enable or disable the filter configuration.",
+        "Configure presents an interface to view and change the filter properties, and then apply those changes. These properties include enabling or disabling the filter, specifying a URL for the PIR server, and setting the prefilter fetch frequency interval. There\u2019s also a toggle to indicate whether an error causes the filter to allow or deny the URL request that caused the error."
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "The Privacy Pass server URL is optional in this context. If you don\u2019t specfify a Privacy Pass URL, the system assumes the configured PIR server URL handles this responsibility as well, which is the case for the provided sample server."
+    },
+    {
+      "type": "paragraph",
+      "text": "For example, if you use the sample PIR server described in Setting up a PIR server for URL filtering and run it, you:"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "Toggle the Enabled switch to the on state.",
+        "Set the PIR Server URL to http://localhost:8080.",
+        "Leave the PIR Privacy Pass Issuer URL field empty.",
+        "Populate the Authentication Token with AAAA (as indicated in the sample service-config.json file).",
+        "Leave the Pre-filter Fetch Frequency at the default setting of 45 minutes.",
+        "Toggle the Fail Closed switch to the on state."
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Use the Apply button to save these configuration changes and start the filter."
+    },
+    {
+      "type": "aside",
+      "style": "Note",
+      "text": "When you apply configuration changes, the system prompts you to allow the filter. If you choose to proceed, the system prompts you to enter the device password, and then launches the system Settings app, where you can verify enabling the filter. You can also use the Settings app to enable or disable it later. After approving the filter in the Settings app, return to the SimpleURLFilter to monitor its activity or make changes."
+    },
+    {
+      "type": "paragraph",
+      "text": "After you enable the filter, go to Safari and attempt to load any of the URLs listed in the file input_urls, such as https://example.com. Loading these URLs should fail immediately with the filter enabled, and potentially succeed with the filter disabled, assuming the host is up and reachable."
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "Provide a view of the filter configuration"
+    },
+    {
+      "type": "paragraph",
+      "text": "The sample code workspace contains projects for the SimpleURLFilter, the SwiftBloomFilter framework it uses to perform prefiltering, and the separate BloomFilterTool, which is described in Using the Bloom filter tool to configure a URL filter. Within the SimpleURLFilter project, there are two targets:"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "SimpleURLFilter is the SwiftUI app that configures and enables the filter.",
+        "SimpleURLFilterExtension is the app extension that implements the URL filter by conforming to the NEURLFilterControlProvider protocol."
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "The SimpleURLFilter app uses two views. ContentView uses a large icon to show the current filter state and offers a button to enable or disable the filter, and another button to configure it. When you tap the Configure button, the ConfigurationView slides out as a sheet, offering a form to set filter properties like the PIR server URL and authentication token."
+    },
+    {
+      "type": "paragraph",
+      "text": "Both of these views depend on a Configuration object, which maintains the filter configuration state. The views communicate through a ConfigurationModel that contains the Configuration as a property. The model uses the @Observable macro to simplify exposing changes in the configuration to the views."
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "Interact with the filter"
+    },
+    {
+      "type": "paragraph",
+      "text": "The model also contains the property sharedFilterManager as a reference to the shared instance of the NEURLFilterManager class, NEURLFilterManager.shared. This is the app\u2019s main interface with the URL filters API; setting this object\u2019s properties determines how the URL filter operates."
+    },
+    {
+      "type": "paragraph",
+      "text": "For example, when someone presses Apply after setting configuration values, the ConfigurationView calls the ConfigurationModel method save(configuration:). After validating the configuration values, this method calls the filter manager\u2019s setConfiguration(pirServerURL:pirPrivacyPassIssuerURL:pirAuthenticationToken:controlProviderBundleIdentifier:) method to pass in the PIR server settings from the Configuration object. It also sets other values on the manager, by setting the prefilterFetchInterval, shouldFailClosed, and isEnabled properties. Finally, the method calls the manager\u2019s saveToPreferences() method, to persist these values for future runs. Here\u2019s the complete save(configuration:) method:"
+    },
+    {
+      "type": "code",
+      "syntax": "swift",
+      "code": "public func save(configuration: Configuration) async throws {\n    guard let pirServerURL = configuration.pirServerURL, let pirAuthenticationToken = configuration.pirAuthenticationToken else {\n        throw ConfigurationError.badConfiguration\n    }\n\n    // Set `controlProviderBundleIdentifier` to a default value, if needed.\n    let controlProviderBundleIdentifier = defaultControlProviderBundleIdentifier(given: configuration.controlProviderBundleIdentifier)\n    log.debug(\"Save Configuration: \\(configuration.debugDescription) (using controlProviderBundleIdentifier '\\(controlProviderBundleIdentifier)')\")\n\n    // Set the configuration on the manager, staging it so the system can save it. \n    try sharedFilterManager.setConfiguration(pirServerURL: pirServerURL,\n                                             pirPrivacyPassIssuerURL: configuration.pirPrivacyPassIssuerURL,\n                                             pirAuthenticationToken: pirAuthenticationToken,\n                                             controlProviderBundleIdentifier: controlProviderBundleIdentifier)\n\n    sharedFilterManager.prefilterFetchInterval = configuration.prefilterFetchInterval\n    sharedFilterManager.shouldFailClosed = configuration.shouldFailClosed\n    sharedFilterManager.isEnabled = configuration.enabled\n\n    do {\n        // Save the configuration.\n        try await sharedFilterManager.saveToPreferences()\n        currentConfiguration = configuration\n        log.debug(\"Saved configuration.\")\n    } catch NEURLFilterManager.Error.configurationUnchanged {\n        // No need to report this as an error to the user, so just log it.\n        log.debug(\"Configuration unchanged.\")\n    }\n}"
+    },
+    {
+      "type": "paragraph",
+      "text": "When the app runs again, the model needs to retrieve the saved configuration at launch time, which it does by calling the manager\u2019s loadFromPreferences() to set the stored values on the shared filter manager. A helper method, exportConfiguration(), populates the model\u2019s Configuration object with the manager\u2019s various properties, like the PIR-related URLs and behavior properties. This approach allows the view to display and edit those properties, and ultimately save them back to the manager if the person using the app changes them."
+    },
+    {
+      "type": "code",
+      "syntax": "swift",
+      "code": "public func loadCurrentConfiguration() async throws {\n    // Load the configuration into the manager, and export it as the Configuration object.\n    try await sharedFilterManager.loadFromPreferences()\n    let configuration = exportConfiguration()\n    currentConfiguration = configuration\n    log.debug(\"Loaded current configuration: \\(configuration.debugDescription)\")\n}"
+    },
+    {
+      "type": "paragraph",
+      "text": "When the model sets the filter configuration\u2019s various properties, its last step is to set isEnabled to true (Swift) or YES (Obj-C), and save the configuration to the filter manager. When the system sees that the manager saved preferences with the filter enabled, it attempts to run the filter. This attempt may or may not succeed, depending on the validity of the configuration, whether a valid PIR server exists at the configured address, and other factors. In any case, the status updates as the filter changes state, from NEURLFilterManager.Status.starting to NEURLFilterManager.Status.running in success cases, or to NEURLFilterManager.Status.invalid if the configuration is invalid. The filter manager exposes these status changes as an AsyncSequence of NEURLFilterManager.Status values, through the handleStatusChange() method. The sample\u2019s ConfigurationModel calls a initiateStatusUpdate() at startup to process these status changes, which it then converts into a custom FilterStatus type to facilitate logging and updating the UI."
+    },
+    {
+      "type": "code",
+      "syntax": "swift",
+      "code": "private func initiateStatusUpdate() {\n    Task {\n        for await status in sharedFilterManager.handleStatusChange() {\n            let updatedStatus = await FilterStatus(status: status, configuration: currentConfiguration)\n            log.debug(\"Received filter status change: \\(String(describing: updatedStatus))\")\n            filterStatus = updatedStatus\n        }\n    }\n}"
+    },
+    {
+      "type": "paragraph",
+      "text": "If the updated status indicates the filter stopped, the sample creates an error message by retrieving the lastDisconnectError property from the shared instance of the NEURLFilterManager."
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "Implement the app extension"
+    },
+    {
+      "type": "paragraph",
+      "text": "Although SimpleURLFilter provides a UI to manage the filter, the actual filter is in the SimpleURLFilterExtension target. This app extension target defines the URLFilterControlProvider class, which implements the NEURLFilterControlProvider protocol required for providing a URL filter."
+    },
+    {
+      "type": "paragraph",
+      "text": "When properly configured, the system calls the provider\u2019s fetchPrefilter(existingPrefilterTag:) method, which loads a Bloom filter that functions as a prefilter before consulting the PIR server. This method takes an existingPrefilterTag string parameter that the implementation can use to determine whether it already loaded this Bloom filter, or if it needs to do so now. The system calls this method periodically, based on the value of prefilterFetchInterval in the configuration, which defaults to 45 minutes. You can use this repeated callback as an opportunity to check for and download an updated Bloom filter from your server, although the sample doesn\u2019t do this."
+    },
+    {
+      "type": "paragraph",
+      "text": "The implementation in SimpleURLFilterExtension uses a custom BloomFilter type defined in the sample code project\u2019s SwiftBloomFilter framework target. The BloomFilter type supports serialization of the Bloom filter data and related metadata as a property list. By default, the project uses a small set of filtered URLs in the file bloom_filter.plist. To create a Bloom filter for your own URLs, build the BloomFilterTool target and run it from the command line, as described in Using the Bloom filter tool to configure a URL filter. This approach creates a new property list file for the Bloom filter, as well as a PIR server configuration file with the same URLs."
+    },
+    {
+      "type": "paragraph",
+      "text": "With the custom BloomFilter object initialized, the extension\u2019s implementation of fetchPrefilter(existingPrefilterTag:) needs to initialize and return a NEURLFilterPrefilter instance. To do this, it needs to provide the filter data \u2014 the raw binary of the bitfield used to match URLs against \u2014 to the NEURLFilterPrefilter initializer. The initializer receives this data as a NEURLFilterPrefilter.PrefilterData type, which allows callers to represent the filter data as either an in-memory Data instance or a URL reference to a file. The sample stores the Bloom filter data in a temporary file, which can avoid memory pressure problems with large datasets."
+    },
+    {
+      "type": "paragraph",
+      "text": "The following excerpt from the bottom of fetchPrefilter(existingPrefilterTag:) shows how the sample saves the filterData to a file, then provides this to the init(data:tag:bitCount:hashCount:murmurSeed:) initializer by using the NEURLFilterPrefilter.PrefilterData.temporaryFilepath(_:) file wrapper. The sample uses various properties of filter, an instance of the custom BloomFilter type, to provide the other parameters to the NEURLFilterPrefilter initializer."
+    },
+    {
+      "type": "code",
+      "syntax": "swift",
+      "code": "let tmpdir = FileManager.default.temporaryDirectory\nlet fileURL = tmpdir.appendingPathComponent(\"bloomfilterdata\")\n\ndo {\n    try filterData.write(to: fileURL)\n} catch {\n    log.error(\"Unable to write bit vector data to temp file '\\(fileURL)'. Error: \\(error)\")\n    return nil\n}\n\nlet prefilterData: NEURLFilterPrefilter.PrefilterData = .temporaryFilepath(fileURL)\nlet preFilter = NEURLFilterPrefilter(\n    data: prefilterData,\n    tag: tag,\n    bitCount: Int(filter.bitCount),\n    hashCount: Int(filter.hashCount),\n    murmurSeed: filter.murmurSeed\n)\nlog.debug(\"Fetched prefilter with tag '\\(tag)'\")\nreturn preFilter"
+    },
+    {
+      "type": "paragraph",
+      "text": "From the app extension\u2019s point of view, the Bloom filter data itself is opaque; the extension only needs to load it from the property list file. As described in Using the Bloom filter tool to configure a URL filter, the BloomFilterTool target is responsible for actually creating this data, and you can look in the SwiftBloomFilter target to inspect the hashing functions that encode the prefilter data."
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "Perform URL filtering with MDM"
+    },
+    {
+      "type": "paragraph",
+      "text": "Rather than configuring a URL filter for one device with an app, you can also perform configuation through mobile device management (MDM). This may be a better solution for enterprise deployment and other scenarios where you need to manage a large number of devices with identical configurations."
+    },
+    {
+      "type": "paragraph",
+      "text": "To perform configuration through MDM, set two properties on the WebContentFilter payload:"
+    }
+  ],
+  "links": [
+    "https://developer.apple.com/documentation/DeviceManagement/WebContentFilter",
+    "https://developer.apple.com/documentation/Foundation/Data",
+    "https://developer.apple.com/documentation/Foundation/URL",
+    "https://developer.apple.com/documentation/Swift/AsyncSequence",
+    "https://developer.apple.com/documentation/networkextension/neurlfiltercontrolprovider",
+    "https://developer.apple.com/documentation/networkextension/neurlfiltercontrolprovider/fetchprefilter(existingprefiltertag:)",
+    "https://developer.apple.com/documentation/networkextension/neurlfiltermanager",
+    "https://developer.apple.com/documentation/networkextension/neurlfiltermanager/handlestatuschange()",
+    "https://developer.apple.com/documentation/networkextension/neurlfiltermanager/isenabled",
+    "https://developer.apple.com/documentation/networkextension/neurlfiltermanager/lastdisconnecterror",
+    "https://developer.apple.com/documentation/networkextension/neurlfiltermanager/loadfrompreferences()",
+    "https://developer.apple.com/documentation/networkextension/neurlfiltermanager/prefilterfetchinterval",
+    "https://developer.apple.com/documentation/networkextension/neurlfiltermanager/savetopreferences()",
+    "https://developer.apple.com/documentation/networkextension/neurlfiltermanager/setconfiguration(pirserverurl:pirprivacypassissuerurl:pirauthenticationtoken:controlproviderbundleidentifier:)",
+    "https://developer.apple.com/documentation/networkextension/neurlfiltermanager/shouldfailclosed",
+    "https://developer.apple.com/documentation/networkextension/neurlfiltermanager/status-swift.enum",
+    "https://developer.apple.com/documentation/networkextension/neurlfiltermanager/status-swift.enum/invalid",
+    "https://developer.apple.com/documentation/networkextension/neurlfiltermanager/status-swift.enum/running",
+    "https://developer.apple.com/documentation/networkextension/neurlfiltermanager/status-swift.enum/starting",
+    "https://developer.apple.com/documentation/networkextension/neurlfiltermanager/status-swift.property",
+    "https://developer.apple.com/documentation/networkextension/neurlfilterprefilter",
+    "https://developer.apple.com/documentation/networkextension/neurlfilterprefilter/init(data:tag:bitcount:hashcount:murmurseed:)",
+    "https://developer.apple.com/documentation/networkextension/neurlfilterprefilter/prefilterdata",
+    "https://developer.apple.com/documentation/networkextension/neurlfilterprefilter/prefilterdata/temporaryfilepath(_:)",
+    "https://developer.apple.com/documentation/networkextension/setting-up-a-pir-server-for-url-filtering",
+    "https://developer.apple.com/documentation/networkextension/url-filters",
+    "https://developer.apple.com/documentation/networkextension/using-the-bloom-filter-tool",
+    "https://developer.apple.com/documentation/observation/observable()",
+    "https://developer.apple.com/videos/play/wwdc2025/234/",
+    "https://help.apple.com/xcode/mac/current/#/dev23aab79b4"
+  ]
+}

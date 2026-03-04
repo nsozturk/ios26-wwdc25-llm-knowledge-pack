@@ -1,0 +1,42 @@
+{
+  "id": "011-capturing-cinematic-video",
+  "title": "Capturing Cinematic video",
+  "projectUrl": "https://developer.apple.com/documentation/avfoundation/capturing-cinematic-video",
+  "role": "sampleCode",
+  "platforms": [
+    "iOS",
+    "iPadOS",
+    "Mac Catalyst",
+    "Xcode"
+  ],
+  "abstract": "Capture video with an adjustable depth of field and focus points.",
+  "source": {
+    "htmlPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/project_html/011-capturing-cinematic-video.html",
+    "projectJsonPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/project_json/011-capturing-cinematic-video.json",
+    "htmlNote": "HTML file is JavaScript shell; content derived from project_json."
+  },
+  "blocks": [
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Overview"
+    },
+    {
+      "type": "aside",
+      "style": "Note",
+      "text": "This sample code project is associated with WWDC25 session 319: Capture cinematic video in your app."
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "Configure the sample code project"
+    },
+    {
+      "type": "paragraph",
+      "text": "Because Simulator doesn\u2019t have access to access device cameras, you\u2019ll need to run this sample app on an iOS device with iOS 26 or later installed."
+    }
+  ],
+  "links": [
+    "https://developer.apple.com/videos/play/wwdc2025/319"
+  ]
+}

@@ -1,0 +1,402 @@
+{
+  "id": "008-building-peer-to-peer-apps",
+  "title": "Building peer-to-peer apps",
+  "projectUrl": "https://developer.apple.com/documentation/wifiaware/building-peer-to-peer-apps",
+  "role": "sampleCode",
+  "platforms": [
+    "iOS",
+    "iPadOS",
+    "Mac Catalyst",
+    "Xcode"
+  ],
+  "abstract": "Communicate with nearby devices over a secure, high-throughput, low-latency connection by using Wi-Fi Aware.",
+  "source": {
+    "htmlPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/project_html/008-building-peer-to-peer-apps.html",
+    "projectJsonPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/project_json/008-building-peer-to-peer-apps.json",
+    "htmlNote": "HTML file is JavaScript shell; content derived from project_json."
+  },
+  "blocks": [
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Overview"
+    },
+    {
+      "type": "paragraph",
+      "text": "This sample app uses the Wi-Fi Aware framework to build a peer-to-peer app. One device acts as a publisher by running a local simulation and advertising a service. Nearby devices connect to the publisher and subscribe to the simulation movements. The Wi-Fi Aware framework provides a secure, low-latency connection between the publisher and connected devices."
+    },
+    {
+      "type": "paragraph",
+      "text": "The sample app shows the interactions between the publisher and subscriber devices. The publisher simulates a satellite orbiting a planet. It sends the satellite\u2019s coordinates to connected subscriber devices. The subscribers receive the coordinates for each frame on the publisher simulation and update their local satellite\u2019s position, mirroring the publisher\u2019s."
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "Configure the sample code project"
+    },
+    {
+      "type": "paragraph",
+      "text": "Because this sample app relies on using Wi-Fi Aware to make a network connection between devices, you can\u2019t run this sample in Simulator \u2014 you\u2019ll need to run it on physical devices."
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "Launch and run the app"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "Launch the app on two nearby devices.",
+        "Tap Host Simulation on one device to start it in publisher mode.",
+        "Tap View Simulation on the other device to start it in subscriber mode.",
+        "Pair the devices.",
+        "Connect the devices."
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "The devices then make a Wi-Fi Aware connection, and the satellite position on the subscriber device mirrors that of the one on the publisher. You can control the position of the satellite on the publisher device by tapping on it and moving it around, and you can observe the position of the satellite on the subscriber devices mirroring the one on the publisher device."
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "Authorize the app to publish and subscribe"
+    },
+    {
+      "type": "paragraph",
+      "text": "The sample app uses the Wi-Fi Aware framework with the addition of the com.apple.developer.wifi-aware entitlement as a capability array. To perform both publish and subscribe operations, the sample app adds the Publish and Subscribe strings to the capability array:"
+    },
+    {
+      "type": "code",
+      "syntax": "xml",
+      "code": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<!DOCTYPE plist PUBLIC \"-//Apple//DTD PLIST 1.0//EN\" \"http://www.apple.com/DTDs/PropertyList-1.0.dtd\">\n<plist version=\"1.0\">\n<dict>\n    <key>com.apple.developer.wifi-aware</key>\n    <array>\n        <string>Publish</string>\n        <string>Subscribe</string>\n    </array>\n</dict>\n</plist>"
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "Declare and access services"
+    },
+    {
+      "type": "paragraph",
+      "text": "For an app to perform any Wi-Fi Aware operations, it needs to declare the services that it intends to use for publishing and subscribing. The sample app declares the service in its Info.plist with Publishable and Subscribable keys:"
+    },
+    {
+      "type": "code",
+      "syntax": "xml",
+      "code": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<!DOCTYPE plist PUBLIC \"-//Apple//DTD PLIST 1.0//EN\" \"http://www.apple.com/DTDs/PropertyList-1.0.dtd\">\n<plist version=\"1.0\">\n<dict>\n    <key>WiFiAwareServices</key>\n    <dict>\n        <key>_sat-simulation._udp</key>\n        <dict>\n            <key>Publishable</key>\n            <dict/>\n            <key>Subscribable</key>\n            <dict/>\n        </dict>\n    </dict>\n</dict>\n</plist>"
+    },
+    {
+      "type": "paragraph",
+      "text": "For convenience, the app creates extensions to the WAPublishableService and WASubscribableService classes for the service it uses to publish and subscribe:"
+    },
+    {
+      "type": "code",
+      "syntax": "swift",
+      "code": "let simulationServiceName = \"_sat-simulation._udp\"\n\nextension WAPublishableService {\n    public static var simulationService: WAPublishableService {\n        allServices[simulationServiceName]!\n    }\n}\n\nextension WASubscribableService {\n    public static var simulationService: WASubscribableService {\n        allServices[simulationServiceName]!\n    }\n}"
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "Pair devices to connect"
+    },
+    {
+      "type": "paragraph",
+      "text": "To set up a connection between devices, you need to pair the devices. Both the DeviceDiscoveryUI and AccessorySetupKit frameworks work for pairing. The sample app uses DeviceDiscoveryUI to pair devices."
+    },
+    {
+      "type": "paragraph",
+      "text": "To start a browser that can discover nearby devices, the app uses the DevicePicker view, providing it with userSpecifiedDevices as the list of allowed devices and simulationService as the service:"
+    },
+    {
+      "type": "code",
+      "syntax": "swift",
+      "code": "DevicePicker(.wifiAware(.connecting(to: .userSpecifiedDevices, from: .simulationService))) { endpoint in\n    logger.info(\"Paired Endpoint: \\(endpoint)\")\n} label: {\n    Image(systemName: \"plus\")\n    Text(\"Add Device\")\n} fallback: {\n    Image(systemName: \"xmark.circle\")\n    Text(\"Unavailable\")\n}"
+    },
+    {
+      "type": "paragraph",
+      "text": "To start a listener that allows nearby devices to discover and pair, the app uses DevicePairingView with simulationService as the service and userSpecifiedDevices as the list of allowed devices:"
+    },
+    {
+      "type": "code",
+      "syntax": "swift",
+      "code": "DevicePairingView(.wifiAware(.connecting(to: .simulationService, from: .userSpecifiedDevices))) {\n    Image(systemName: \"plus\")\n    Text(\"Add Device\")\n} fallback: {\n    Image(systemName: \"xmark.circle\")\n    Text(\"Unavailable\")\n}"
+    },
+    {
+      "type": "paragraph",
+      "text": "To perform pairing, tap the button in the app on the two devices, one running in publisher mode and the other in subscriber mode."
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "Access paired devices"
+    },
+    {
+      "type": "paragraph",
+      "text": "The sample app declares a @State variable to display the currently available paired devices (WAPairedDevice instances) using a List view:"
+    },
+    {
+      "type": "code",
+      "syntax": "swift",
+      "code": "@State var pairedDevices: [WAPairedDevice] = []"
+    },
+    {
+      "type": "paragraph",
+      "text": "The app keeps track of currently paired devices that it has access to by iterating over the async sequence provided by allDevices."
+    },
+    {
+      "type": "code",
+      "syntax": "swift",
+      "code": "do {\n    for try await updatedDeviceList in WAPairedDevice.allDevices {\n        pairedDevices = Array(updatedDeviceList.values)\n    }\n} catch {\n    logger.error(\"Failed to get paired devices: \\(error)\")\n}"
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "Consider performance"
+    },
+    {
+      "type": "paragraph",
+      "text": "Before using Wi-Fi Aware in an app, it\u2019s important to decide on the WAPerformanceMode to use for the connections. The first option is WAPerformanceMode.bulk, the recommended option for almost all use cases. The second option is WAPerformanceMode.realtime, which is for instances that require low latency. The sample app uses realtime as it needs to send position updates for every frame of the simulation scene and thus requires very low latency."
+    },
+    {
+      "type": "paragraph",
+      "text": "Changing the performance mode from realtime to bulk in the app demonstrates the difference between the two modes. To change the performance mode in the sample app, change the following line in NetworkConfig.swift:"
+    },
+    {
+      "type": "code",
+      "syntax": "swift",
+      "code": "let appPerformanceMode: WAPerformanceMode = .realtime\n// Change the performance mode.\nlet appPerformanceMode: WAPerformanceMode = .bulk"
+    },
+    {
+      "type": "aside",
+      "style": "Important",
+      "text": "Using realtime performance mode can drain a device\u2019s battery, so use it only when it\u2019s required."
+    },
+    {
+      "type": "paragraph",
+      "text": "In addition to setting the performance mode to realtime, the app also sets the traffic service class to interactiveVideo to achieve better prioritization of traffic resuling in lower latency. Experiment with changing the traffic service class in NetworkConfig.swift."
+    },
+    {
+      "type": "code",
+      "syntax": "swift",
+      "code": "let appAccessCategory: WAAccessCategory = .interactiveVideo\n// Change the traffic service class.\nlet appAccessCategory: WAAccessCategory = .bestEffort"
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "Connect using the Network framework"
+    },
+    {
+      "type": "paragraph",
+      "text": "The sample app uses the Network framework to publish and subscribe. The Wi-Fi Aware framework implements the ListenerProvider and BrowserProvider protocols in the Network framework. The app creates a network listener and browser using NetworkListener and NetworkBrowser, respectively. Running these instances results in Wi-Fi Aware publish and subscribe operations. After the app discovers the network endpoints, it creates a Wi-Fi Aware connection using NetworkConnection."
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "Publish a service"
+    },
+    {
+      "type": "paragraph",
+      "text": "To start publishing, the app creates a NetworkListener instance by providing it simulationService as the service to advertise, and specifying the paired devices allowed to connect. In the sample app, allPairedDevices allows a connection from any paired device. Using selected(_:) limits connections to a smaller subset of devices, and using matching(_:) provides a predicate filter on WAPairedDevice."
+    },
+    {
+      "type": "code",
+      "syntax": "swift",
+      "code": "try await NetworkListener(for:\n    .wifiAware(.connecting(to: .simulationService, from: .allPairedDevices)),\nusing: .parameters {\n    Coder(receiving: NetworkEvent.self, sending: NetworkEvent.self, using: NetworkJSONCoder()) {\n        UDP()\n    }\n}\n.wifiAware { $0.performanceMode = appPerformanceMode }\n.serviceClass(appServiceClass))\n.onStateUpdate { listener, state in\n    logger.info(\"\\(String(describing: listener)) : \\(String(describing: state))\")\n\n    // Process the listener state update.\n}\n.run { connection in\n    logger.info(\"Incoming Connection: \\(String(describing: connection))\")\n    \n    // Handle the incoming connection.\n}"
+    },
+    {
+      "type": "aside",
+      "style": "Note",
+      "text": "The sample app uses the User Datagram Protocol (UDP) as the transport protocol because the use case doesn\u2019t require reliable or in-order delivery. For most cases, using a protocol like the Transmission Control Protocol (TCP) or Quick UDP Internet Connections (QUIC) would likely be a better option."
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "Subscribe to a service"
+    },
+    {
+      "type": "paragraph",
+      "text": "To start subscribing, the app creates a NetworkBrowser instance by providing it simulationService as the service, and specifying the paired devices that it can discover."
+    },
+    {
+      "type": "code",
+      "syntax": "swift",
+      "code": "let browser = NetworkBrowser(for:\n    .wifiAware(.connecting(to: .allPairedDevices, from: .simulationService))\n)\n.onStateUpdate { browser, state in\n    logger.info(\"\\(String(describing: browser)): \\(String(describing: state))\")\n\n    // Process the browser state update.\n}"
+    },
+    {
+      "type": "paragraph",
+      "text": "To start the subscriber, the sample app uses the run method on the NetworkBrowser instance. The app then selects the first discovered endpoint advertising the service and stops the browse operation by returning .finish(firstEndpoint). Typically, an app evaluates the list of discovered endpoints and decides to continue the browse operation until the desired endpoint is found."
+    },
+    {
+      "type": "code",
+      "syntax": "swift",
+      "code": "let endpoint = try await browser.run { waEndpoints in\n    logger.info(\"Discovered: \\(waEndpoints)\")\n    if let firstEndpoint = waEndpoints.first {\n        return .finish(firstEndpoint)\n    } else {\n        return .continue\n    }\n}"
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "Make a connection"
+    },
+    {
+      "type": "paragraph",
+      "text": "The sample app uses the Network framework to make a connection. For convenience, the app declares a type alias WiFiAwareConnection for a parameterized NetworkConnection, and a Codable and Sendable enumeration to encode and send satellite position coordinates over the connection."
+    },
+    {
+      "type": "code",
+      "syntax": "swift",
+      "code": "typealias WiFiAwareConnection = NetworkConnection<Coder<NetworkEvent, NetworkEvent, NetworkJSONCoder>>\n\npublic enum NetworkEvent: Codable, Sendable {\n    case startStreaming\n    case satelliteMovedTo(position: CGPoint, dimensions: CGSize)\n}"
+    },
+    {
+      "type": "paragraph",
+      "text": "On the publisher side, the sample app receives incoming connections in the run closure attached to the NetworkListener. As it receives new connections, the app sets up the state update handler and holds a reference to the connection instance."
+    },
+    {
+      "type": "code",
+      "syntax": "swfit",
+      "code": "connection.onStateUpdate { connection, state in\n    logger.info(\"\\(String(describing: connection)) : \\(String(describing: state))\")\n    \n    // Process the connection state update.\n}"
+    },
+    {
+      "type": "paragraph",
+      "text": "On the subscriber side, the WAEndpoint instances the app receives from the NetworkBrowser are connectable when the app passes them to the NetworkConnection. To set up a connection to a discovered endpoint using NetworkConnection, the app provides the endpoint of interest and sets the Wi-Fi Aware performance mode and traffic service class. It also sets up a connection state update handler similar to the publisher."
+    },
+    {
+      "type": "paragraph",
+      "text": "The sample app connects to the first endpoint that\u2019s discovered, provides the service, and stops the browser after making the first connection. Although this particular design of connecting to the first available endpoint works for the sample app\u2019s use case, most apps typically review the discovered endpoint and make a connection only if required."
+    },
+    {
+      "type": "code",
+      "syntax": "swift",
+      "code": "let connection = NetworkConnection(\n    to:\n        endpoint,\n    using: .parameters {\n        Coder(receiving: NetworkEvent.self, sending: NetworkEvent.self, using: NetworkJSONCoder()) {\n            UDP()\n        }\n    }\n    .wifiAware { $0.performanceMode = appPerformanceMode }\n    .serviceClass(appServiceClass)\n)\n\nconnection.onStateUpdate { connection, state in\n    logger.info(\"\\(connection.debugDescription): \\(String(describing: state))\")\n    \n    // Process the connection state update.\n}"
+    },
+    {
+      "type": "aside",
+      "style": "Note",
+      "text": "The WAPerformanceMode setting provided during connection should match the one the app provides when starting the listener. Mismatched performance modes lead to an undefined behavior."
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "Send data to connected devices"
+    },
+    {
+      "type": "paragraph",
+      "text": "The publisher instance of the sample app sends the coordinates of the in the local simulation to all connected devices, for every frame:"
+    },
+    {
+      "type": "code",
+      "syntax": "swift",
+      "code": "func send(_ event: NetworkEvent, to connection: WiFiAwareConnection) async {\n    do {\n        try await connection.send(event)\n    } catch {\n        logger.error(\"Failed to send to: \\(connection.debugDescription): \\(error)\")\n    }\n}\n\nfunc sendToAll(_ event: NetworkEvent) async {\n    for connection in connections {\n        await send(event, to: connection)\n    }\n}"
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "Receive data from the connected device"
+    },
+    {
+      "type": "paragraph",
+      "text": "To receive data over the connection, the app uses the Network framework APIs available in the NetworkConnection instance:"
+    },
+    {
+      "type": "code",
+      "syntax": "swift",
+      "code": "for try await (event, _) in connection.messages {\n    // Process the incoming message and update the satellite position using the received coordinates.\n}"
+    },
+    {
+      "type": "paragraph",
+      "text": "The sample app instance running on the subscriber side receives the coordinates of the satellite as it moves in the publisher simulation. It then updates the position of the local satellite based on the coordinates it receives."
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "Monitor connection performance"
+    },
+    {
+      "type": "paragraph",
+      "text": "The sample app uses the Wi-Fi Aware framework to monitor the performance of connections to peer devices. It gets the WAPairedDevice representing the remote endpoint and the current performance report of the connection by accessing the currentPath property of the connection. The app accesses the WAPerformanceReport through the .wifiAware extension to currentPath, which contains Wi-Fi Aware-specific connection performance information:"
+    },
+    {
+      "type": "code",
+      "syntax": "swift",
+      "code": "if let wifiAwarePath = try await connection.currentPath?.wifiAware {\n    let connectedDevice = wifiAwarePath.endpoint.device\n    let performanceReport = wifiAwarePath.performance\n\n    // Use the performance report.\n}"
+    },
+    {
+      "type": "paragraph",
+      "text": "The app displays two performance attributes for each connected device: signal strength and transmit latency."
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "Get the signal strength"
+    },
+    {
+      "type": "paragraph",
+      "text": "Signal strength, represented as a number between 0.0 and 1.0, is present in the WAPerformanceReport instance. A number closer to 1.0 indicates a stronger signal strength."
+    },
+    {
+      "type": "code",
+      "syntax": "swift",
+      "code": "performanceReport.signalStrength"
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "Get the transmit latency"
+    },
+    {
+      "type": "paragraph",
+      "text": "The Wi-Fi Aware framework reports the measured transmit latency of packets sent to a paired device, per access category (WAAccessCategory). Each NetworkConnection is bound to a specific WAAccessCategory based on the serviceClass configuration that was provided during the creation of the connection instance. In case of the sample app, the publisher specifies interactiveVideo as the service class to transmit packets to the subscribers. To access the average transmit latency for the corresponding access category, use the following code:"
+    },
+    {
+      "type": "code",
+      "syntax": "swift",
+      "code": "performanceReport.transmitLatency[appAccessCategory]?.average"
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "Get Wi-Fi Aware errors"
+    },
+    {
+      "type": "paragraph",
+      "text": "The Wi-Fi Aware framework extends NWError with a wifiAware property that provides Wi-Fi Aware with specific errors that occur on the NetworkListener, NetworkBrowser or NetworkConnection instances. The app gets the underlying Wi-Fi Aware error from the NWError the Network framework provides as part of the NWListener.State.failed(_:), NWBrowser.State.failed(_:), and NWConnection.State.failed(_:) states depending on whether the app is publishing, browsing, or connecting."
+    },
+    {
+      "type": "code",
+      "syntax": "swfit",
+      "code": "case .failed(let error): // Get the Wi-Fi Aware from the NWError as error.wifiAware"
+    }
+  ],
+  "links": [
+    "https://developer.apple.com/documentation/AccessorySetupKit",
+    "https://developer.apple.com/documentation/BundleResources/Entitlements/com.apple.developer.wifi-aware",
+    "https://developer.apple.com/documentation/DeviceDiscoveryUI",
+    "https://developer.apple.com/documentation/DeviceDiscoveryUI/DevicePairingView",
+    "https://developer.apple.com/documentation/DeviceDiscoveryUI/DevicePicker",
+    "https://developer.apple.com/documentation/Network",
+    "https://developer.apple.com/documentation/Network/BrowserProvider",
+    "https://developer.apple.com/documentation/Network/ListenerProvider",
+    "https://developer.apple.com/documentation/Network/NWBrowser/State-swift.enum/failed(_:)",
+    "https://developer.apple.com/documentation/Network/NWConnection/State-swift.enum/failed(_:)",
+    "https://developer.apple.com/documentation/Network/NWError",
+    "https://developer.apple.com/documentation/Network/NWError/wifiAware",
+    "https://developer.apple.com/documentation/Network/NWListener/State-swift.enum/failed(_:)",
+    "https://developer.apple.com/documentation/Network/NetworkBrowser",
+    "https://developer.apple.com/documentation/Network/NetworkConnection",
+    "https://developer.apple.com/documentation/Network/NetworkConnection/currentPath",
+    "https://developer.apple.com/documentation/Network/NetworkListener",
+    "https://developer.apple.com/documentation/Swift/Codable",
+    "https://developer.apple.com/documentation/Swift/Sendable",
+    "https://developer.apple.com/documentation/network/nwparameters/serviceclass-swift.enum/interactivevideo",
+    "https://developer.apple.com/documentation/wifiaware/wapaireddevice",
+    "https://developer.apple.com/documentation/wifiaware/wapaireddevice/alldevices",
+    "https://developer.apple.com/documentation/wifiaware/waperformancemode",
+    "https://developer.apple.com/documentation/wifiaware/waperformancemode/bulk",
+    "https://developer.apple.com/documentation/wifiaware/waperformancemode/realtime",
+    "https://developer.apple.com/documentation/wifiaware/waperformancereport",
+    "https://developer.apple.com/documentation/wifiaware/wapublishableservice",
+    "https://developer.apple.com/documentation/wifiaware/wapublisherlistener/devices/allpaireddevices",
+    "https://developer.apple.com/documentation/wifiaware/wapublisherlistener/devices/matching(_:)",
+    "https://developer.apple.com/documentation/wifiaware/wapublisherlistener/devices/selected(_:)-56vig",
+    "https://developer.apple.com/documentation/wifiaware/wasubscribableservice"
+  ]
+}

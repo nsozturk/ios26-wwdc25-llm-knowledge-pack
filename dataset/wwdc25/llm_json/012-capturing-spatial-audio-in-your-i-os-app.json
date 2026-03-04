@@ -1,0 +1,42 @@
+{
+  "id": "012-capturing-spatial-audio-in-your-i-os-app",
+  "title": "Capturing Spatial Audio in your iOS app",
+  "projectUrl": "https://developer.apple.com/documentation/avfoundation/capturing-spatial-audio-in-your-ios-app",
+  "role": "sampleCode",
+  "platforms": [
+    "iOS",
+    "iPadOS",
+    "Mac Catalyst",
+    "Xcode"
+  ],
+  "abstract": "Enhance your app\u2019s audio recording capabilities by supporting Spatial Audio capture.",
+  "source": {
+    "htmlPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/project_html/012-capturing-spatial-audio-in-your-i-os-app.html",
+    "projectJsonPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/project_json/012-capturing-spatial-audio-in-your-i-os-app.json",
+    "htmlNote": "HTML file is JavaScript shell; content derived from project_json."
+  },
+  "blocks": [
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Overview"
+    },
+    {
+      "type": "aside",
+      "style": "Note",
+      "text": "This sample code project is associated with WWDC25 session 251: Enhance your app\u2019s audio recording capabilities."
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "Configure the sample code project"
+    },
+    {
+      "type": "paragraph",
+      "text": "Run this sample code on a device that supports Spatial Audio capture, like an iPhone 16 Pro or later."
+    }
+  ],
+  "links": [
+    "https://developer.apple.com/videos/play/wwdc2025/251"
+  ]
+}

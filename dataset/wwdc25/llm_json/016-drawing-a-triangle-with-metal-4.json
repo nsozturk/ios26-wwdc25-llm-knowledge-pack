@@ -1,0 +1,457 @@
+{
+  "id": "016-drawing-a-triangle-with-metal-4",
+  "title": "Drawing a triangle with Metal 4",
+  "projectUrl": "https://developer.apple.com/documentation/metal/drawing-a-triangle-with-metal-4",
+  "role": "sampleCode",
+  "platforms": [
+    "iOS",
+    "iPadOS",
+    "Mac Catalyst",
+    "macOS",
+    "tvOS",
+    "Xcode"
+  ],
+  "abstract": "Render a colorful, rotating 2D triangle by running draw commands with a render pipeline on a GPU.",
+  "source": {
+    "htmlPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/project_html/016-drawing-a-triangle-with-metal-4.html",
+    "projectJsonPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/project_json/016-drawing-a-triangle-with-metal-4.json",
+    "htmlNote": "HTML file is JavaScript shell; content derived from project_json."
+  },
+  "blocks": [
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Overview"
+    },
+    {
+      "type": "paragraph",
+      "text": "This sample demonstrates how to render imagery by sending commands to the GPU with the Metal 4 API, and relates to WWDC25 session 205: Discover Metal 4."
+    },
+    {
+      "type": "paragraph",
+      "text": "Multiple times a second, the sample\u2019s app displays a colorful triangle by:"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "Updating the vertex data for the triangle",
+        "Encoding draw commands as a of visual content",
+        "Running the draw commands on a Metal device that represents an Apple silicon GPU",
+        "Updating the display after the GPU finishes rendering that frame"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Apps can give a person the impression of motion by rendering and displaying frames at a sufficient frequency, typically at 60 frames or more per second."
+    },
+    {
+      "type": "paragraph",
+      "text": "The renderer encodes one frame at a time, and has three frames of content in flight at the same time. Starting when the first frame is visible on the display, the renderer is continually managing three frames at once:"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "The first frame is in its final lifetime phase as the frame that\u2019s visible to a person on the device\u2019s display.",
+        "The second frame is in its second lifetime phase where the GPU renders it in a , which is the collection of render commands that draw the triangle.",
+        "The third frame is in its first lifetime phase where the renderer encodes the draw commands for the next render pass by using the Metal API on the CPU."
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "The renderer manages the frames as each progresses through its three lifetime phases. The diagram below illustrates how the first frames move through time, where each column represents a snapshot of the app\u2019s current frames and their states:"
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "Create a renderer"
+    },
+    {
+      "type": "paragraph",
+      "text": "The sample implements two separate renderer classes and the app creates a new instance of the one that\u2019s appropriate for the system it\u2019s running on. The two classes are:"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "Metal4Renderer, a renderer class that works with the Metal 4 API",
+        "MetalRenderer, a renderer class that works with previous Metal API versions"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "The app checks whether the system supports Metal 4 by calling supportsFamily(_:) in the MetalKitViewDelegate class."
+    },
+    {
+      "type": "paragraph",
+      "text": "The app creates a Metal 4 renderer if the operating system supports MTLGPUFamily.metal4; otherwise it creates an instance of the other renderer, which supports previous versions of Metal."
+    },
+    {
+      "type": "paragraph",
+      "text": "The two renderers are identical in their behavior, but they use different Metal API generations to submit the same render commands to the GPU."
+    },
+    {
+      "type": "aside",
+      "style": "Note",
+      "text": "You may only need to implement a renderer that supports one Metal API depending on the platforms and devices you want your app to support."
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "Create long-term resources"
+    },
+    {
+      "type": "paragraph",
+      "text": "The Metal 4 renderer\u2019s initializer starts by creating an instance of MTL4CommandQueue, MTL4CommandBuffer, and MTLLibrary with the view\u2019s MTLDevice."
+    },
+    {
+      "type": "paragraph",
+      "text": "Generally, you send work to the GPU by encoding commands into a command buffer, and then submitting one or more command buffers to a queue. Your app can have multiple command buffers and queues, but the sample\u2019s Metal4Renderer class needs only one of each."
+    },
+    {
+      "type": "paragraph",
+      "text": "The initializer creates other resources the renderer needs by calling helper methods."
+    },
+    {
+      "type": "paragraph",
+      "text": "The renderer defines kMaxFramesInFlight near the top of its primary source file."
+    },
+    {
+      "type": "paragraph",
+      "text": "The sample applies this constant when it creates separate instances of the resources the renderer needs for each in-flight frame, which includes the buffers that store a triangle\u2019s geometry and color information."
+    },
+    {
+      "type": "paragraph",
+      "text": "Most of the helper methods that create the renderer\u2019s long-term resources at launch are relatively short. For example, the makeTriangleDataBuffers: method creates kMaxFramesInFlight instances of MTLBuffer because each in-flight frame needs a separate buffer to store its triangle vertex data."
+    },
+    {
+      "type": "paragraph",
+      "text": "Creating a separate buffer instance for each in-flight frame eliminates the possibility of modifying a buffer for a later frame before or as the GPU reads from the same buffer to render an earlier frame."
+    },
+    {
+      "type": "paragraph",
+      "text": "The makeArgumentTable method creates just a single argument table that the renderer can reuse each time it encodes render commands into a render pass the GPU eventually runs. You set the resource bindings for any pass you encode with an MTL4CommandBuffer, including compute and render passes, by configuring an MTL4ArgumentTable instance."
+    },
+    {
+      "type": "paragraph",
+      "text": "Each argument table can store bindings to instances of various resource types, including:"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "MTLBuffer",
+        "MTLTexture",
+        "MTLTensor",
+        "MTLSamplerState",
+        "MTLAccelerationStructure"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "For this sample, the argument table only needs to store two buffer bindings, one for the buffer that stores vertex triangle data, and another buffer that stores the viewport\u2019s width and height."
+    },
+    {
+      "type": "aside",
+      "style": "Tip",
+      "text": "You can help minimize an app\u2019s memory footprint by reducing the number of binding entries in an argument table to what your renderer needs."
+    },
+    {
+      "type": "paragraph",
+      "text": "The makeResidencySet and makeCommandAllocators: methods create a single MTLResidencySet instance, and an MTL4CommandAllocator instance for each in-flight frame, respectively."
+    },
+    {
+      "type": "paragraph",
+      "text": "The end of the initializer configures the renderer\u2019s initial state so that it\u2019s ready to render the first frame when the system requests it."
+    },
+    {
+      "type": "paragraph",
+      "text": "The initializer adds two residency sets to the renderer\u2019s command queue:"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "The long-term residency set, which the renderer configures to track all of its MTLBuffer instances",
+        "The view\u2019s residency set, which MetalKit configures"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "See Simplifying GPU resource management with residency sets for more information about working with residency sets."
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "Create a render pipeline"
+    },
+    {
+      "type": "paragraph",
+      "text": "The renderer\u2019s compileRenderPipeline: method creates a render pipeline by configuring an MTL4RenderPipelineDescriptor instance and passing it to an MTL4Compiler instance\u2019s newRenderPipelineStateWithDescriptor:compilerTaskOptions:error: method."
+    },
+    {
+      "type": "paragraph",
+      "text": "The renderer\u2019s configureRenderPipeline: method sets the various properties the compiler needs to create a render pipeline state."
+    },
+    {
+      "type": "paragraph",
+      "text": "The makeVertexShaderConfiguration helper method creates an MTL4LibraryFunctionDescriptor instance that refers to the renderer\u2019s vertex shader."
+    },
+    {
+      "type": "paragraph",
+      "text": "Similarly, the makeFragmentShaderConfiguration helper method creates another function descriptor instance that refers to the renderer\u2019s fragment shader."
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "Draw a frame by encoding a render pass"
+    },
+    {
+      "type": "paragraph",
+      "text": "The app is ready to render frames after its renderer creates and sets up all its resources at launch, including data buffers and a render pipeline state. Each time the system calls the app\u2019s draw(in:) method, its MTKViewDelegate implementation calls the renderer\u2019s renderFrameToView: method, which encodes and runs the commands that render the frame with the following steps:"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "Check that the MTKView parameter has valid currentDrawable and currentMTL4RenderPassDescriptor properties.",
+        "Increment the frame number, which tracks the resources it can reuse from previous frames that don\u2019t need them any longer.",
+        "Prepare a command buffer.",
+        "Create and configure a render pass encoder.",
+        "Set the viewport to the size of the app\u2019s view.",
+        "Configure the arguments for the render pass, which in this case are two data buffers.",
+        "Encode a draw command for the triangle.",
+        "Mark the end of the render pass and the command buffer that contains it.",
+        "Run the render pass by submitting the command buffer to the Metal device\u2019s command queue, and display the result when it finishes.",
+        "Notify the renderer when it\u2019s safe to reuse this frame\u2019s resources for a new frame by signaling its shared event."
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "The remaining sections explain the important details of these steps."
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "Prepare a command buffer"
+    },
+    {
+      "type": "paragraph",
+      "text": "The renderer uses the same MTL4CommandBuffer instance to render every frame. You can reuse a Metal 4 command buffer instance immediately after submitting it to an MTL4CommandQueue. This is because a command allocator stores a record of the command buffer\u2019s contents when you submit it to a queue."
+    },
+    {
+      "type": "paragraph",
+      "text": "The renderer prepares the command buffer for a new set of commands by calling its beginCommandBuffer(allocator:) method."
+    },
+    {
+      "type": "paragraph",
+      "text": "The renderer reuses an MTL4CommandAllocator instance the GPU no longer needs by rotating through the kMaxFramesInFlight allocators it creates at launch."
+    },
+    {
+      "type": "aside",
+      "style": "Important",
+      "text": "Unlike a command buffer, you can\u2019t immediately reuse an allocator after submitting a command buffer to a queue, but you can after the device finishes running the passes in the command buffer you associate with the allocator."
+    },
+    {
+      "type": "paragraph",
+      "text": "The renderer ensures the next allocator in the rotation is available by calling the waitOnSharedEvent:forEarlierFrame: method. That method calls the wait(untilSignaledValue:timeoutMS:) method of the renderer\u2019s MTLSharedEvent instance, which can potentially block the caller for 10 milliseconds before it returns."
+    },
+    {
+      "type": "paragraph",
+      "text": "The command queue updates the shared event after the Metal device finishes rendering the previous frame that uses the same allocator, which indicates to this method that it\u2019s now available to reuse. Ideally, the shared event\u2019s method returns immediately because the earlier frame using the allocator is done rendering and no longer needs it."
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "Create an encoder for a render pass"
+    },
+    {
+      "type": "paragraph",
+      "text": "The renderFrameToView: method creates a render command encoder by retrieving an MTL4RenderPassDescriptor instance from the view\u2019s currentMTL4RenderPassDescriptor property and passing it to the command buffer\u2019s makeRenderCommandEncoder(descriptor:options:) method. The view\u2019s property represents a valid configuration for a render pass to render a frame in a format that\u2019s compatible with that view."
+    },
+    {
+      "type": "paragraph",
+      "text": "The command buffer\u2019s factory method returns an MTL4RenderCommandEncoder instance, which provides methods that configure a render pass and encode the commands for that pass."
+    },
+    {
+      "type": "paragraph",
+      "text": "The method also gives the render encoder a unique name that can help you identify its render pass from other passes in Metal debugger. For more information about Metal debugger and inspecting passes, see:"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "Metal debugger",
+        "Analyzing your Metal workload"
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "Configure the viewport for the render pass"
+    },
+    {
+      "type": "paragraph",
+      "text": "The renderer\u2019s setViewport method configures an MTLViewport and passes it to the encoder\u2019s setViewport(_:)method."
+    },
+    {
+      "type": "paragraph",
+      "text": "The method configures the viewport\u2019s 2D size by setting the x and y members to the dimensions of the app\u2019s view, in pixels."
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "Configure any arguments for the render pass"
+    },
+    {
+      "type": "paragraph",
+      "text": "The renderer\u2019s setRenderPassArguments: method configures two arguments for the render pass, both of which are MTLBuffer instances."
+    },
+    {
+      "type": "paragraph",
+      "text": "The method retrieves the next triangle vertex buffer in the rotation. Each render pass needs its own copy of triangle vertex data because the data for each frame is unique, and the GPU needs access to each frame\u2019s input data until it finishes rendering that frame. The renderer tracks and rotates through kMaxFramesInFlight buffers of triangle vertex data in an array, similar to the command allocators because each frame has slightly different coordinates for the triangle as it rotates."
+    },
+    {
+      "type": "paragraph",
+      "text": "The method calls the renderer\u2019s configureVertexDataForBuffer: method, which calculates the positions of the triangle\u2019s vertices by applying a rotation angle and then copies the vertex data into the MTLBuffer."
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "Encode draw commands"
+    },
+    {
+      "type": "paragraph",
+      "text": "The renderer draws exactly one triangle with a single call to drawPrimitives(primitiveType:vertexStart:vertexCount:):"
+    },
+    {
+      "type": "paragraph",
+      "text": "This renderer only needs one draw command, but yours can encode multiple drawing commands in a single render pass."
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "End the render pass"
+    },
+    {
+      "type": "paragraph",
+      "text": "The renderFrameToView: method marks the conclusion of the render pass by calling the encoder\u2019s endEncoding() method."
+    },
+    {
+      "type": "paragraph",
+      "text": "It then marks the end of the command buffer by calling its endCommandBuffer() method because it only needs to encode a single render pass. However, your app can encode multiple passes of different types in a single command buffer with a series of encoder types, including the following:"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "MTL4ComputeCommandEncoder",
+        "MTL4RenderCommandEncoder",
+        "MTL4MachineLearningCommandEncoder"
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "Run the render pass by submitting the command buffer"
+    },
+    {
+      "type": "paragraph",
+      "text": "The renderer sends the command buffer to run on the GPU in its submitCommandBufferForView: method. The method starts by retrieving the CAMetalDrawable instance the view stores in its currentDrawable property."
+    },
+    {
+      "type": "aside",
+      "style": "Note",
+      "text": "The view\u2019s current drawable is the same instance as the one in the view\u2019s currentMTL4RenderPassDescriptor convenience property, specifically the first entry in the descriptor\u2019s colorAttachments property, which the renderer uses to create each render pass encoder."
+    },
+    {
+      "type": "paragraph",
+      "text": "The method adds the following actions to the renderer\u2019s MTL4CommandQueue instance, which run on the GPU timeline:"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "Wait for the view\u2019s drawable with the waitForDrawable(_:) method.",
+        "Submit the command buffer to run on the GPU with the commit:count: method.",
+        "Notify the drawable that the GPU is finished running the render pass with the signalDrawable(_:) method."
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "The Metal device needs to wait until the view\u2019s drawable is available because it stores the output from the render pass and provides the mechanism that updates the content on the display. When the drawable is ready, the GPU runs the single render pass in the command buffer, which saves the results to the drawable\u2019s texture."
+    },
+    {
+      "type": "aside",
+      "style": "Note",
+      "text": "Your app can submit one or more Metal 4 command buffers to any command queue, if and only if the command buffers and command queues come from the same Metal device."
+    },
+    {
+      "type": "paragraph",
+      "text": "The method concludes by calling the drawable\u2019s present() method, which instructs the drawable to show its content on the device\u2019s display shortly after it gets the notification from the command queue. The MTLDrawable protocol defines this method, which the CAMetalDrawable protocol inherits."
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "Notify the renderer when a frame\u2019s resources are ready for reuse"
+    },
+    {
+      "type": "paragraph",
+      "text": "The last command the renderFrameToView: method adds to the command queue notifies the renderer when it can reuse this frame\u2019s triangle vertex buffer and command allocator, by signaling its MTLSharedEvent instance with the current frame number."
+    },
+    {
+      "type": "paragraph",
+      "text": "For example, if the frameNumber equals 4 and kMaxFramesInFlight equals 3, this signal informs the renderer when its okay to reuse the fourth frame\u2019s resources and apply them for frame seven."
+    }
+  ],
+  "links": [
+    "https://developer.apple.com/documentation/MetalKit/MTKView",
+    "https://developer.apple.com/documentation/MetalKit/MTKView/currentDrawable",
+    "https://developer.apple.com/documentation/MetalKit/MTKView/currentMTL4RenderPassDescriptor",
+    "https://developer.apple.com/documentation/MetalKit/MTKViewDelegate",
+    "https://developer.apple.com/documentation/MetalKit/MTKViewDelegate/draw(in:)",
+    "https://developer.apple.com/documentation/QuartzCore/CAMetalDrawable",
+    "https://developer.apple.com/documentation/Xcode/Analyzing-your-Metal-workload",
+    "https://developer.apple.com/documentation/Xcode/Metal-debugger",
+    "https://developer.apple.com/documentation/metal/mtl4argumenttable",
+    "https://developer.apple.com/documentation/metal/mtl4commandallocator",
+    "https://developer.apple.com/documentation/metal/mtl4commandbuffer",
+    "https://developer.apple.com/documentation/metal/mtl4commandbuffer/begincommandbuffer(allocator:)",
+    "https://developer.apple.com/documentation/metal/mtl4commandbuffer/endcommandbuffer()",
+    "https://developer.apple.com/documentation/metal/mtl4commandbuffer/makerendercommandencoder(descriptor:options:)",
+    "https://developer.apple.com/documentation/metal/mtl4commandencoder/endencoding()",
+    "https://developer.apple.com/documentation/metal/mtl4commandqueue",
+    "https://developer.apple.com/documentation/metal/mtl4commandqueue/commit:count:",
+    "https://developer.apple.com/documentation/metal/mtl4commandqueue/signaldrawable(_:)",
+    "https://developer.apple.com/documentation/metal/mtl4commandqueue/waitfordrawable(_:)",
+    "https://developer.apple.com/documentation/metal/mtl4compiler",
+    "https://developer.apple.com/documentation/metal/mtl4compiler/newrenderpipelinestatewithdescriptor:compilertaskoptions:error:",
+    "https://developer.apple.com/documentation/metal/mtl4computecommandencoder",
+    "https://developer.apple.com/documentation/metal/mtl4libraryfunctiondescriptor",
+    "https://developer.apple.com/documentation/metal/mtl4machinelearningcommandencoder",
+    "https://developer.apple.com/documentation/metal/mtl4rendercommandencoder",
+    "https://developer.apple.com/documentation/metal/mtl4rendercommandencoder/drawprimitives(primitivetype:vertexstart:vertexcount:)",
+    "https://developer.apple.com/documentation/metal/mtl4rendercommandencoder/setviewport(_:)",
+    "https://developer.apple.com/documentation/metal/mtl4renderpassdescriptor",
+    "https://developer.apple.com/documentation/metal/mtl4renderpassdescriptor/colorattachments",
+    "https://developer.apple.com/documentation/metal/mtl4renderpipelinedescriptor",
+    "https://developer.apple.com/documentation/metal/mtlaccelerationstructure",
+    "https://developer.apple.com/documentation/metal/mtlbuffer",
+    "https://developer.apple.com/documentation/metal/mtldevice",
+    "https://developer.apple.com/documentation/metal/mtldevice/supportsfamily(_:)",
+    "https://developer.apple.com/documentation/metal/mtldrawable",
+    "https://developer.apple.com/documentation/metal/mtldrawable/present()",
+    "https://developer.apple.com/documentation/metal/mtlgpufamily/metal4",
+    "https://developer.apple.com/documentation/metal/mtllibrary",
+    "https://developer.apple.com/documentation/metal/mtlresidencyset",
+    "https://developer.apple.com/documentation/metal/mtlsamplerstate",
+    "https://developer.apple.com/documentation/metal/mtlsharedevent",
+    "https://developer.apple.com/documentation/metal/mtlsharedevent/wait(untilsignaledvalue:timeoutms:)",
+    "https://developer.apple.com/documentation/metal/mtltensor",
+    "https://developer.apple.com/documentation/metal/mtltexture",
+    "https://developer.apple.com/documentation/metal/mtlviewport",
+    "https://developer.apple.com/documentation/metal/simplifying-gpu-resource-management-with-residency-sets",
+    "https://developer.apple.com/wwdc25/205"
+  ]
+}

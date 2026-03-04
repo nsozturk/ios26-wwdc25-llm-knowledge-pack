@@ -1,0 +1,40 @@
+{
+  "id": "047-tracking-a-handheld-accessory-as-a-virtual-sculpting-tool",
+  "title": "Tracking a handheld accessory as a virtual sculpting tool",
+  "projectUrl": "https://developer.apple.com/documentation/arkit/tracking-a-handheld-accessory-as-a-virtual-sculpting-tool",
+  "role": "sampleCode",
+  "platforms": [
+    "visionOS",
+    "Xcode"
+  ],
+  "abstract": "Use a tracked accessory with Apple Vision Pro to create a virtual sculpture.",
+  "source": {
+    "htmlPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/project_html/047-tracking-a-handheld-accessory-as-a-virtual-sculpting-tool.html",
+    "projectJsonPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/project_json/047-tracking-a-handheld-accessory-as-a-virtual-sculpting-tool.json",
+    "htmlNote": "HTML file is JavaScript shell; content derived from project_json."
+  },
+  "blocks": [
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Overview"
+    },
+    {
+      "type": "aside",
+      "style": "Note",
+      "text": "This sample code project is associated with WWDC25 session 289: Explore spatial accessory input on visionOS."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Configure the sample code project"
+    },
+    {
+      "type": "paragraph",
+      "text": "Because this sample app has hardware requirements, it won\u2019t run in Simulator. Instead, you\u2019ll need to build the sample and run it on Apple Vision Pro, using a tracked accessory for sculpting."
+    }
+  ],
+  "links": [
+    "https://developer.apple.com/videos/play/wwdc2025/289"
+  ]
+}

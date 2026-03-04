@@ -1,0 +1,39 @@
+{
+  "id": "031-localizing-landmarks",
+  "title": "Localizing Landmarks",
+  "projectUrl": null,
+  "role": "sampleCode",
+  "platforms": [
+    "iOS",
+    "iPadOS",
+    "Mac Catalyst",
+    "macOS",
+    "Xcode"
+  ],
+  "abstract": "Add localizations to the Landmarks sample code project.",
+  "source": {
+    "htmlPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/project_html/031-localizing-landmarks.html",
+    "projectJsonPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/project_json/031-localizing-landmarks.json",
+    "htmlNote": "HTML file is JavaScript shell; content derived from project_json."
+  },
+  "blocks": [
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Overview"
+    },
+    {
+      "type": "paragraph",
+      "text": "This is an unlocalized version of Landmarks. Prepare it for localization by adding a String Catalog and import translations (de.xcloc) to complete the localization process."
+    },
+    {
+      "type": "aside",
+      "style": "Note",
+      "text": "This sample code project is associated with WWDC25 session 225: Code-along: Explore localization with Xcode."
+    }
+  ],
+  "links": [
+    "https://developer.apple.com/documentation/swiftui/landmarks-building-an-app-with-liquid-glass",
+    "https://developer.apple.com/videos/play/wwdc2025/225"
+  ]
+}

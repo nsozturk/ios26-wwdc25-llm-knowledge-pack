@@ -1,0 +1,265 @@
+{
+  "id": "010-canyon-crosser-building-a-volumetric-hike-planning-app",
+  "title": "Canyon Crosser: Building a volumetric hike-planning app",
+  "projectUrl": null,
+  "role": "sampleCode",
+  "platforms": [
+    "visionOS",
+    "Xcode"
+  ],
+  "abstract": "Create a hike planning app using SwiftUI and RealityKit.",
+  "source": {
+    "htmlPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/project_html/010-canyon-crosser-building-a-volumetric-hike-planning-app.html",
+    "projectJsonPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/project_json/010-canyon-crosser-building-a-volumetric-hike-planning-app.json",
+    "htmlNote": "HTML file is JavaScript shell; content derived from project_json."
+  },
+  "blocks": [
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Overview"
+    },
+    {
+      "type": "paragraph",
+      "text": "Canyon Crosser is a volumetric app that allows people to plan a hike through a historic trail in Grand Canyon National Park. As hiking in the desert revolves around temperature, the app allows people to see the predicted temperatures and plan rest stops and departure time accordingly."
+    },
+    {
+      "type": "paragraph",
+      "text": "Canyon Crosser shows off a number of RealityKit and visionOS features, including spatial layout, RealityKit and SwiftUI interoperability, and dynamic bounds extensions for volumes."
+    },
+    {
+      "type": "paragraph",
+      "text": "Canyon Crosser uses RealityKit to present 3D models and SwiftUI to present standard user interface elements like buttons and pickers. The app uses Reality Composer Pro to manage the models and lighting effects."
+    },
+    {
+      "type": "paragraph",
+      "text": "Canyon Crosser demonstrates the use of several visionOS APIs:"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "\u2014 Demonstrates techniques for positioning 2D and 3D content in a volume.",
+        "\u2014 Illustrates how to add SwiftUI views to entities in a RealityView.",
+        "\u2014 Shows how to dynamically update and observe changes on RealityKit entities.",
+        "\u2014 Shows how to render content outside the bounds of the volumetric window."
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Use spatial layout to create a carousel"
+    },
+    {
+      "type": "paragraph",
+      "text": "After launching Canyon Crosser, the app displays a volumetric window featuring a carousel of landmarks. This carousel allows people to select a virtual hiking destination. While all landmarks are tappable in this example, they currently all lead to the Grand Canyon experience."
+    },
+    {
+      "type": "paragraph",
+      "text": "Canyon Crosser takes advantage of spatial layout to implement the carousel by using a combination of depth layouts and 3D rotations. To position the landmark models and the carousel base at the bottom of the volume, it uses a VStackLayout with a depth alignment of .center and a Spacer."
+    },
+    {
+      "type": "paragraph",
+      "text": "The app uses a custom Layout implementation, named RadialLayout, to arrange the individual landmark items in a circle. To present the carousel horizontally, the entire RadialLayout is rotated 90 degrees around the x-axis using"
+    },
+    {
+      "type": "code",
+      "syntax": "swift",
+      "code": ".rotation3DLayout(Rotation3D(angle: .degrees(90), axis: .x)))"
+    },
+    {
+      "type": "paragraph",
+      "text": "Because the models initially load upright, they counter-rotate with rotation3DLayout(_:) by -90 degrees to compensate."
+    },
+    {
+      "type": "paragraph",
+      "text": "Canyon Crosser uses the following to create the carousel:"
+    },
+    {
+      "type": "code",
+      "syntax": "swift",
+      "code": "VStackLayout(spacing: 0).depthAlignment(.center) {\n    // Pushes the content to the baseplate of the volume.\n    Spacer()\n    // A radial custom layout.\n    RadialLayout(angleOffset: angleOffset) {\n        ForEach(Array(zip(0..., $carouselModel.items)), id: \\.1.id) { (index, $item) in\n            // The view that contains each landmark.\n            LandmarkItemView(item: item)\n                // Set the opacity based on the z position of the item.\n                // The closer to the front of the carousel, the more opaque it is.\n                .opacity(1 - carouselModel.normalizedZPosition[index])\n                    \n                // Rotate the item by -90 degrees over the x-axis to account for the rotation of the entire `RadialLayout`.\n                .rotation3DLayout(Rotation3D(angle: .degrees(-90), axis: .x))\n                    \n                .onGeometryChange3D(for: Rect3D.self) { proxy in\n                    proxy.frame(in: .global)\n                } action: { newValue in\n                    localZPosition = backOfVolume.z - newValue.origin.z\n                    item.zPosition = localZPosition\n                }\n        }\n    }\n    // Rotates the radial layout to be horizontal instead of vertical.\n    .rotation3DLayout(Rotation3D(angle: .degrees(90), axis: .x))\n    \n    CarouselPlatter()\n}"
+    },
+    {
+      "type": "aside",
+      "style": "Note",
+      "text": "For a deeper dive into spatial layouts, watch the WWDC25 session, Meet SwiftUI spatial layout. For more information on building custom layouts, watch the WWDC22 session, Compose custom layouts with SwiftUI."
+    },
+    {
+      "type": "paragraph",
+      "text": "The app uses a front depth alignment to place the label at the front of the carousel."
+    },
+    {
+      "type": "code",
+      "syntax": "swift",
+      "code": "VStackLayout(spacing: 20).depthAlignment(.front) {\n    // The rotational layout and bottom platter.\n   CarouselBodyView(angleOffset: angleOffset, backOfVolume: backOfVolume)\n        .environment(carouselModel)\n   CarouselLabelView()\n        .environment(carouselModel)\n}"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Present SwiftUI views from a volume"
+    },
+    {
+      "type": "paragraph",
+      "text": "After selecting a landmark, three named trailhead markers appear for the Grand Canyon. The trailhead names appear above the marker at the top of the trail. Each trailhead has a sub-entity that has a ViewAttachmentComponent. The ViewAttachmentComponent attaches SwiftUI views to entities."
+    },
+    {
+      "type": "paragraph",
+      "text": "It often makes sense to present views directly from an entity. However, sometimes it may be better to offset the presentation of views from the presenting entity. Canyon Crosser uses a descendant entity to present the view from the desired location:"
+    },
+    {
+      "type": "code",
+      "syntax": "swift",
+      "code": "private func addBillboardingPositioningEntity(\n    for viewComponent: Component, \n    offset: SIMD3<Float>, \n    relativeTo entity: Entity\n) -> Entity {\n    let positioningEntity = Entity()\n    positioningEntity.position = offset\n    positioningEntity.name = entity.name + \".positioningEntity\"\n    positioningEntity.components.set([viewComponent, BillboardComponent()])\n    entity.addChild(positioningEntity)\n    return positioningEntity\n}"
+    },
+    {
+      "type": "paragraph",
+      "text": "ViewComponentAttachment also respects the scale of its parent entity. If the parent entity doesn\u2019t inherit a large scale factor this is the desired behavior. If the entity\u2019s hierarchy has a scale factor other than 1.0, invert the scale factor to make sure the attachment is legible:"
+    },
+    {
+      "type": "code",
+      "syntax": "swift",
+      "code": "let trailheadNamePositioningEntity = addBillboardingPositioningEntity(\n    for: trailNameAttachment,\n    offset: SIMD3<Float>(x: 0, y: 1.1, z: 0),\n    relativeTo: trailheadEntity\n)\ntrailheadNamePositioningEntity.scale = 1.0 / trailheadEntity.scale(relativeTo: nil)"
+    },
+    {
+      "type": "paragraph",
+      "text": "Use PresentationComponent to present a SwiftUI view as a popover. The component has an isPresented property that controls the popover\u2019s visibility. The popover presents modally, similar to popovers on other platforms."
+    },
+    {
+      "type": "code",
+      "syntax": "swift",
+      "code": "var trailHeadPopover = PresentationComponent(\n    configuration: .popover(arrowEdge: .bottom),\n    content: HikeDetailView(hike: hike)\n)\ntrailHeadPopover.isPresented = false\n\nlet trailheadPopoverPositioningEntity = addBillboardingPositioningEntity(\n    for: trailHeadPopover,\n    offset: SIMD3<Float>(0.0, 1.4, 0.0),\n    relativeTo: trailheadEntity\n)"
+    },
+    {
+      "type": "aside",
+      "style": "Note",
+      "text": "There\u2019s no need to apply an inverse scale to this entity because popovers use the dynamic scaling built into visionOS."
+    },
+    {
+      "type": "paragraph",
+      "text": "Choosing \u201cHike This Trail\u201d activates the UI to allow people to interact with the hike. Each hike consists of the route for that hike and one entity for each rest stop along the trail. After selecting a hike, the entities activate. Conversely, the entities deactivate when the person deselects a hike. After selecting a hike, Canyon Crosser displays a toolbar that includes elements for modifying the hike. For example, Canyon Crosser lets people set the hike\u2019s start and stop time, and they can drag a slider to locations along the hike\u2019s path."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Use observable entities and components for dynamic updates"
+    },
+    {
+      "type": "paragraph",
+      "text": "SwiftUI views can react to changes in components attached to an Observable entity to drive dynamic updates throughout the app."
+    },
+    {
+      "type": "aside",
+      "style": "Note",
+      "text": "For a comprehensive introduction to observable entities, watch Better together: SwiftUI and RealityKit."
+    },
+    {
+      "type": "paragraph",
+      "text": "Canyon Crosser observes the hiker entity to keep several SwiftUI views up to date. There are four key components on the entity that update different parts of the UI:"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "HikeTimingComponent \u2014 Manages hike speed, arrival, and departure times.",
+        "HikerProgressComponent \u2014 Tracks the hiker\u2019s progress along the trail.",
+        "HikeDragStateComponent \u2014 Controls the hiker\u2019s drag state during user interaction.",
+        "HikePlaybackStateComponent \u2014 Manages the hike\u2019s playback state for playing and pausing a hike."
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "The HikerProgressComponent is central to updating many parts of the app as the hiker moves. Whenever a property within this component changes, all views observing it are automatically updated. For example, the HikeProgress system updates the hiker\u2019s progress:"
+    },
+    {
+      "type": "code",
+      "syntax": "swift",
+      "code": "progressComponent.hikeProgress = min(1.0, progressComponent.hikeProgress + Float(deltaProgress))"
+    },
+    {
+      "type": "paragraph",
+      "text": "This modification to hikeProgress triggers updates in any view observing this component. The SliderThumb view, for example, observes this property to update its position along the slider track and adjust its visual effects based on the hiker\u2019s location."
+    },
+    {
+      "type": "paragraph",
+      "text": "The GrandCanyonView also observes the hikeProgress value. As the observed value changes, RealityKit notifies the update: block on the contained RealityView of the change and updates the entities related to the lighting of the canyon:"
+    },
+    {
+      "type": "code",
+      "syntax": "swift",
+      "code": "setSunlight(\n    for: calculateTimeOfDay(from: appModel.hikerProgressComponent.hikeProgress),\n    shouldAnimateChange: appModel.shouldAnimateSunlightChange\n)"
+    },
+    {
+      "type": "paragraph",
+      "text": "Using an observable entity property in the update: block registers the RealityView to update when the property changes. The implementation of appModel.hikerProgressComponent enables observation on the entity:"
+    },
+    {
+      "type": "code",
+      "syntax": "swift",
+      "code": "var hikerProgressComponent: HikerProgressComponent {\n    get {\n        guard \n            let component = hikerEntity.observable.components[HikerProgressComponent.self] \n        else { fatalError() }\n\n        return component\n    }\n    set { hikerEntity.observable.components[HikerProgressComponent.self] = newValue }\n}"
+    },
+    {
+      "type": "paragraph",
+      "text": "The getter uses the observable property on the entity so any reference to this property registers the observation. Canyon Crosser relies on observable entities to synchronize the hiker\u2019s movement with various aspects of the app, including UI updates and environmental changes."
+    },
+    {
+      "type": "aside",
+      "style": "Important",
+      "text": "Modifying any variable within an observable component causes the entire component to update. Carefully consider the scope of your components to optimize performance. Also avoid observing and modifying the same variable within a component in the same view to prevent infinite loops."
+    },
+    {
+      "type": "paragraph",
+      "text": "The best places to modify observable properties are in a custom system, a gesture closure, or the make: closure of your RealityView. Avoid modifying observable properties in view bodies or the update: closure. The make: closure of a RealityView differs from the update: closure in that it doesn\u2019t create a dependency when you access an observable property and doesn\u2019t re-run on changes to the property."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Request additional margins for drawing beyond the volume\u2019s bounds"
+    },
+    {
+      "type": "paragraph",
+      "text": "Use the preferredWindowClippingMargins(_:_:) view modifier to request additional margins for drawing beyond the bounds of the window. This modifies the system behavior allowing you to display content that extends beyond the volume\u2019s bounds."
+    },
+    {
+      "type": "paragraph",
+      "text": "Canyon Crosser uses this API to request additional space at the leading and trailing edges to draw the clouds as they come into the volume. To read the value of the window clipping margins, use the windowClippingMargins environment variable. Monitor for changes of this environment value to update the app as needed:"
+    },
+    {
+      "type": "code",
+      "syntax": "swift",
+      "code": ".onChange(of: windowClippingMargins) { _, newValue in\n    appModel.clippingMarginEnvironment.clippingMargins = physicalMetrics.convert(edges: windowClippingMargins, to: .meters)\n}"
+    },
+    {
+      "type": "paragraph",
+      "text": "In Canyon Crosser, the clipping margins are saved to the ClippingMarginPercentageComponent. The FeatherSystem reads these values and applies them to all entities that have a FadingCloudComponent. The system provides these properties to a shader graph material that uses them to fade out the clouds as the reach the edge of the clipping margins."
+    },
+    {
+      "type": "aside",
+      "style": "Note",
+      "text": "For more details, watch the WWDC25 session, Set the scene with SwiftUI in visionOS."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Related videos"
+    }
+  ],
+  "links": [
+    "https://developer.apple.com/documentation/Observation/Observable",
+    "https://developer.apple.com/documentation/RealityKit",
+    "https://developer.apple.com/documentation/RealityKit/PresentationComponent",
+    "https://developer.apple.com/documentation/RealityKit/RealityView",
+    "https://developer.apple.com/documentation/RealityKit/ViewAttachmentComponent",
+    "https://developer.apple.com/documentation/SwiftUI",
+    "https://developer.apple.com/documentation/SwiftUI/EnvironmentValues/windowClippingMargins",
+    "https://developer.apple.com/documentation/SwiftUI/Layout",
+    "https://developer.apple.com/documentation/SwiftUI/Spacer",
+    "https://developer.apple.com/documentation/SwiftUI/VStackLayout",
+    "https://developer.apple.com/documentation/SwiftUI/View/preferredWindowClippingMargins(_:_:)",
+    "https://developer.apple.com/documentation/SwiftUI/View/rotation3DLayout(_:)",
+    "https://developer.apple.com/videos/play/wwdc2022/10056",
+    "https://developer.apple.com/videos/play/wwdc2025/273",
+    "https://developer.apple.com/videos/play/wwdc2025/274",
+    "https://developer.apple.com/videos/play/wwdc2025/290"
+  ]
+}

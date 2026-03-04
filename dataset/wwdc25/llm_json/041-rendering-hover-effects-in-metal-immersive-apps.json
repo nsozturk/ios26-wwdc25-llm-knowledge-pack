@@ -1,0 +1,313 @@
+{
+  "id": "041-rendering-hover-effects-in-metal-immersive-apps",
+  "title": "Rendering hover effects in Metal immersive apps",
+  "projectUrl": "https://developer.apple.com/documentation/compositorservices/rendering_hover_effects_in_metal_immersive_apps",
+  "role": "sampleCode",
+  "platforms": [
+    "macOS",
+    "visionOS",
+    "Xcode"
+  ],
+  "abstract": "Change the appearance of a rendered onscreen element when a player gazes at it.",
+  "source": {
+    "htmlPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/project_html/041-rendering-hover-effects-in-metal-immersive-apps.html",
+    "projectJsonPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/project_json/041-rendering-hover-effects-in-metal-immersive-apps.json",
+    "htmlNote": "HTML file is JavaScript shell; content derived from project_json."
+  },
+  "blocks": [
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Overview"
+    },
+    {
+      "type": "paragraph",
+      "text": "In visionOS, both SwiftUI views and RealityKit entities can take advantage of , which change the appearance of a rendered onscreen element when a player gazes at it or highlights it using assistive technologies. In visionOS 26, fully immersive apps that render their own content using Metal can also use hover effects."
+    },
+    {
+      "type": "paragraph",
+      "text": "This sample code project demonstrates how to pass in uniforms and attributes to your Metal shaders so your app can implement system-provided hover effects in a privacy-preserving way. On launch, the app opens to an immersive virtual space with a large shape that shatters into several pieces. If a player looks at one of the pieces, it highlights, much like a RealityKit entity with a HoverEffectComponent does. If the player taps while gazing at the various pieces, they return to their original position, reassembling the original shape."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Understand the flow"
+    },
+    {
+      "type": "paragraph",
+      "text": "To protect privacy, Metal shaders can\u2019t get information about where a person using an Apple Vision Pro device is currently looking. RealityKit apps can add gaze highlighting using a HoverEffectComponent. For Full Space Metal apps, that\u2019s not an option. Instead, Compositor Services provides a privacy-preserving mechanism for highlighting the virtual objects that Metal renders. The system does the gaze testing and highlight rendering, not the app."
+    },
+    {
+      "type": "paragraph",
+      "text": "Compositor Services provides your app with an Integer frame buffer for passing in the indices of the draw calls your app needs the system to highlight. The system then does gaze hit-testing on those items, and when a player looks at one of them, it renders a highlight over it. It does this out of process, and your app can\u2019t access the actual gaze data, but can respond to spatial gestures that a player generates by tapping those items."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Declare the immersive space"
+    },
+    {
+      "type": "paragraph",
+      "text": "In CompositorServicesHoverEffectApp, the app declares a WindowGroup for a small SwiftUI window that shows at launch, and an ImmersiveSpace that puts the app in Full Space mode when a player activates it. The app declares the space to ImmersionStyle with full. The body of the ImmersiveSpace displays a CompositorLayer that the makeCompositorLayer() function creates, configures, and returns."
+    },
+    {
+      "type": "code",
+      "syntax": "swift",
+      "code": "ImmersiveSpace(id: AppModel.immersiveSpaceId) {\n    makeCompositorLayer()\n}\n.immersionStyle(selection: .constant(.full), in: .full)"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Set up the compositor layer"
+    },
+    {
+      "type": "paragraph",
+      "text": "The makeCompositorLayer() function first sets up the depth and color buffers by specifying their format."
+    },
+    {
+      "type": "code",
+      "syntax": "swift",
+      "code": "func makeCompositorLayer() -> CompositorLayer {\n    CompositorLayer(configuration: { capabilities, configuration in\n        \n        // Set the buffer formats for the depth and color buffer.\n        configuration.depthFormat = .depth32Float\n        configuration.colorFormat = .bgra8Unorm_srgb"
+    },
+    {
+      "type": "paragraph",
+      "text": "Then it enables foveation if the device supports it. For more information on using foveation in your Metal apps, see Drawing fully immersive content using Metal."
+    },
+    {
+      "type": "code",
+      "syntax": "swift",
+      "code": "        // If the device supports foveation, enable or disable it according to the user's stored preferences in the app model.\n        if capabilities.supportsFoveation {\n            configuration.isFoveationEnabled = appModel.foveation\n        }"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Set up tracking areas"
+    },
+    {
+      "type": "paragraph",
+      "text": "Then makeCompositorLayer() checks whether the app is running in visionOS 26 or later. If it is, it enables hover effects by specifying a trackingAreasFormat value of MTLPixelFormat.r8Uint, which tells the system to enable gaze tracking and highlighting using unsigned integer values to represent different draw calls."
+    },
+    {
+      "type": "aside",
+      "style": "Important",
+      "text": "Using an 8-bit integer buffer, your app is limited to 255 tracking areas per frame. If your app needs more, you can also use 16-bit integers, which allows up to 65,534 tracking areas, but also increases your app\u2019s memory consumption."
+    },
+    {
+      "type": "code",
+      "syntax": "swift",
+      "code": "        // Set up features requiring visionOS 26 or later.\n        if #available(visionOS 26.0, *), appModel.withHover {\n            // Enable the tracking area buffer for Metal.\n            configuration.trackingAreasFormat = .r8Uint"
+    },
+    {
+      "type": "paragraph",
+      "text": "After that, makeCompositorLayer() specifies the type of access its shaders need to the tracking-area data. Because the app offers multisample antialiasing (MSAA) as an option, it specifies different access depending on whether MSAA is available on the device and enabled in the app\u2019s preferences. Metal handles MSAA for color buffers automatically, but not for integer buffers. When using both hover effects and MSAA, the app configures a usage of \u201c.shaderWrite\u201d instead of \u201c.renderTarget\u201d on the tracking area texture, because the texture will be the output of a custom tile resolver."
+    },
+    {
+      "type": "paragraph",
+      "text": "Rendered scenes look better with MSAA, so the app offers it as a configurable option. To work around the fact that some pixels don\u2019t reference the correct draw call identifier, it implements a compute shader to ensure the draw call for any specific pixel is correct. To do that, the app\u2019s shaders need .shaderWrite access when MSAA is enabled. If MSAA isn\u2019t enabled, the configuration only needs write access to the render target, and uses the provided draw call identifier values."
+    },
+    {
+      "type": "code",
+      "syntax": "swift",
+      "code": "            // Specify how to use the data.\n            if appModel.withHover && appModel.useMSAA {\n                configuration.trackingAreasUsage = [.shaderWrite, .shaderRead]\n            } else {\n                configuration.trackingAreasUsage = [.renderTarget, .shaderRead]\n            }"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Override maximum render quality"
+    },
+    {
+      "type": "paragraph",
+      "text": "If the player requests a specific render quality, the function passes that value into the configuration."
+    },
+    {
+      "type": "code",
+      "syntax": "swift",
+      "code": "            \n            // Override the render-quality resolution, if requested.\n            if appModel.overrideResolution {\n                configuration.maxRenderQuality = .init(appModel.resolution)\n            }\n        }"
+    },
+    {
+      "type": "aside",
+      "style": "Note",
+      "text": "If you plan to let people override the maximum render quality, make sure you thoroughly test performance. Increasing the render quality greatly increases the amount of processing power used by your app."
+    },
+    {
+      "type": "paragraph",
+      "text": "Then, in the trailing closure, it calls the render(_:) function."
+    },
+    {
+      "type": "code",
+      "syntax": "swift",
+      "code": "}) { renderer in\n        render(renderer)\n}"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Set up rendering"
+    },
+    {
+      "type": "paragraph",
+      "text": "The render(_:) function creates a high-priority asynchronous task so that the rendering work doesn\u2019t occur on the main thread. Then it creates a RenderData object, which is an Actor object that holds all of the app\u2019s render-related objects. Using an actor ensures that all code affecting the rendering data runs in the same global concurrency thread pool."
+    },
+    {
+      "type": "paragraph",
+      "text": "The function starts by setting up world tracking, loading assets, and implementing the render pipelines for its shaders. For more information about world tracking, see Tracking specific points in world space."
+    },
+    {
+      "type": "code",
+      "syntax": "swift",
+      "code": "Task(priority: .high) {\n    let renderData = RenderData(renderer, theAppModel: appModel)\n    await renderData.setUpWorldTracking()\n    await renderData.loadAssets()\n    await renderData.setUpTileResolvePipeline()\n    await renderData.setUpShaderPipeline()"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Listen for spatial events"
+    },
+    {
+      "type": "paragraph",
+      "text": "Next, the sample app checks whether it\u2019s running in visionOS 26 or later again. If it is, it registers a closure that the renderer calls whenever that renderer generates a spatial event, such as a gesture the player makes while gazing at content with hover effects on."
+    },
+    {
+      "type": "paragraph",
+      "text": "The system calls the app\u2019s closure when a tap gesture starts, as well as when it ends. The app checks specifically for the .ended event so that a piece only returns to its original position after the gesture is over. It gets the tracking-area identifier from the event and stores it in the render data to inform the shaders. It also begins another task that sleeps for a period of time and then unhides the tapped item."
+    },
+    {
+      "type": "code",
+      "syntax": "swift",
+      "code": "if #available(visionOS 26.0, *) {\n    renderer.onSpatialEvent = { events in\n        for event in events {\n            logger.log(level: .info, \"Received spatial event:\\(String(describing: event), privacy: .public)\")\n            let id = event.trackingAreaIdentifier.rawValue\n            let phase = event.phase\n            if id != 0 && phase == .ended {\n                Task(priority: .userInitiated) {\n                    await renderData.tap(on: id)\n                }\n            }\n        }\n    }\n}"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Start the render loop"
+    },
+    {
+      "type": "paragraph",
+      "text": "The last thing the render(_:renderData:) function does is call the renderLoop() function on the render data actor. By putting the render loop on the actor, it ensures all attempts to read and write render data happen in the same concurrent context."
+    },
+    {
+      "type": "code",
+      "syntax": "swift",
+      "code": "    await renderData.renderLoop()"
+    },
+    {
+      "type": "paragraph",
+      "text": "The renderLoop() function enters a while loop until the system invalidates the renderer. Each time through the loop, it gets the next frame from the renderer."
+    },
+    {
+      "type": "code",
+      "syntax": "swift",
+      "code": "/// Performs the rendering loop.\nfunc renderLoop() async {\n    while renderer.state != .invalidated {\n        guard let frame = renderer.queryNextFrame() else { continue }\n        frame.startUpdate()\n        frame.endUpdate()"
+    },
+    {
+      "type": "paragraph",
+      "text": "Then it calcuates the optimal time to wait before submitting data for the next frame, and waits for that length of time."
+    },
+    {
+      "type": "code",
+      "syntax": "swift",
+      "code": "        guard let timing = frame.predictTiming() else { continue }\n        LayerRenderer.Clock().wait(until: timing.optimalInputTime)"
+    },
+    {
+      "type": "paragraph",
+      "text": "After that, the app retrieves the drawables from the current frame object. When running in visionOS 26 or later, it uses LayerRenderer/Frame/queryDrawables() to retrieve all available LayerRenderer.Drawable objects. In earlier visionOS versions, it retrieves a single Drawable and puts it in an array so the output of the calls are the same type, regardless of the OS version."
+    },
+    {
+      "type": "code",
+      "syntax": "swift",
+      "code": "        frame.startSubmission()\n\n        buffer = queue.makeCommandBuffer()!\n        let drawables = {\n            if #available(visionOS 26.0, *) {\n                return frame.queryDrawables()\n            } else {\n                return frame.queryDrawable().map { [$0] } ?? []\n            }\n        }()"
+    },
+    {
+      "type": "paragraph",
+      "text": "Next, it iterates through the array of LayerRenderer.Drawable objects and passes each Drawable, along with its offset index, to handleDrawable(_:_:), which handles processing a single drawable."
+    },
+    {
+      "type": "code",
+      "syntax": "swift",
+      "code": "        if drawables.isEmpty { break }\n        for pair in drawables.enumerated() {\n            let drawable = pair.element\n            let offset = pair.offset\n            await handleDrawable(drawable, offset)\n        }\n\n        buffer?.commit()\n        frame.endSubmission()\n    }\n}"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Handle draw calls and MSAA"
+    },
+    {
+      "type": "paragraph",
+      "text": "Before processing a draw call, handleDrawable(_:_:) retrieves all the objects it needs, including the draw calls, device anchor, renderer pass descriptor, encoder, and viewports. It also calls the setUpMSAA(drawable:offset:) function to cache the textures the system needs when resolving the correct object ID for pixels that system anti-aliasing impacts in a compute shader. The function adds the color, depth, and tracking to the drawable\u2019s texture cache because the compute shader needs access to that information."
+    },
+    {
+      "type": "code",
+      "syntax": "swift",
+      "code": "func setUpMSAA(drawable: LayerRenderer.Drawable,\n               offset: Int) async {\n    \n    if appModel.useMSAA {\n        if colorTextureCache.perDrawable[offset] == nil {\n            colorTextureCache.perDrawable[offset] = memorylessTexture(from: drawable.colorTextures[0])\n        }\n        \n        if #available(visionOS 26.0, *), appModel.withHover {\n            if indexTextureCache.perDrawable[offset] == nil {\n                indexTextureCache.perDrawable[offset] = memorylessTexture(from: drawable.trackingAreasTextures[0])\n            }\n        }\n        \n        if depthTextureCache.perDrawable[offset] == nil {\n            depthTextureCache.perDrawable[offset] = memorylessTexture(from: drawable.depthTextures[0])\n        }\n    }"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Add a hover effect to the drawable\u2019s tracking area"
+    },
+    {
+      "type": "paragraph",
+      "text": "The sample app then iterates through each of the drawable\u2019s draw calls using handleDrawCall(encoder:drawable:drawCall:id:). A critical step for gaze tracking happens here. When running in visionOS 26 or later, the system creates a tracking area for the drawable and then calls addHoverEffect() on it, passing the raw value from the tracking area into a , which is a constant value that the app passes to its shaders."
+    },
+    {
+      "type": "code",
+      "syntax": "swift",
+      "code": "if #available(visionOS 26.0, *), appModel.withHover, drawCall.hasHover {\n    let trackingArea = drawable.addTrackingArea(identifier: .init(UInt64(id)))\n    trackingArea.addHoverEffect(.automatic)\n    uniforms.hoverIndex = trackingArea.renderValue.rawValue\n}"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Return hover indices from your fragment shader"
+    },
+    {
+      "type": "paragraph",
+      "text": "In addition to returning the fragment color, for hover effects to work, the app\u2019s fragment shader also needs to return the object index of the fragment\u2019s corresponding draw call. Without the object index, the system can\u2019t perform gaze testing or highlighting."
+    },
+    {
+      "type": "paragraph",
+      "text": "The sample does this by declaring a Metal struct in shaders.metal. This lets the fragment shader return both the color and the object index."
+    },
+    {
+      "type": "code",
+      "syntax": "swift",
+      "code": "struct FragmentOut {\n    float4 color [[color(0)]];\n    uint16_t index [[color(1)]];\n};"
+    },
+    {
+      "type": "paragraph",
+      "text": "Then, in the fragment shader, after doing any other fragment processing the app needs to render its content, the sample returns the calculated color for the fragment, and its object index passes in from the spatial event closure."
+    },
+    {
+      "type": "code",
+      "syntax": "swift",
+      "code": "return FragmentOut {\n    float4(outColor, 1.0),\n    uniformsArray.hoverIndex\n};"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Implement a custom resolver for MSAA support"
+    },
+    {
+      "type": "paragraph",
+      "text": "At this point, hover effects work, however, gaze tracking isn\u2019t taking system-provided anti-aliasing into account. Because Metal\u2019s MSAA resolve ignores integer buffers, and MSAA needs to compute a value from all the MSAA samples, the app uses a compute shader to resolve the MSAA samples of the tracking area textures."
+    },
+    {
+      "type": "code",
+      "syntax": "swift",
+      "code": "kernel void block_resolve(imageblock<FragmentOut> block,\n                          ushort2 tid [[thread_position_in_threadgroup]],\n                          uint2 gid [[thread_position_in_grid]],\n                          ushort array_index [[render_target_array_index]],\n                          texture2d_array<uint16_t, access::write> resolvedTextureArray [[texture(0), function_constant(use_texture_array)]],\n                          texture2d<uint16_t, access::write> resolvedTexture [[texture(0), function_constant(not_texture_array)]])\n{\n\n    const ushort pixelCount = block.get_num_colors(tid);\n    ushort index = 0;\n\n    for (ushort i = 0; i < pixelCount; ++i) {\n        const FragmentOut color = block.read(tid, i, imageblock_data_rate::color);\n        index = max(index, color.index);\n    }\n\n    if (use_texture_array) {\n        resolvedTextureArray.write(index, gid, array_index);\n    } else {\n        resolvedTexture.write(index, gid);\n    }\n}"
+    },
+    {
+      "type": "paragraph",
+      "text": "The system calls this compute function for every pixel. The function loops through the fragments and selects the highest object index of any of MSAA samples. The function then writes the value to the texture."
+    }
+  ],
+  "links": [
+    "https://developer.apple.com/documentation/Metal/MTLPixelFormat/r8Uint",
+    "https://developer.apple.com/documentation/RealityKit/HoverEffectComponent",
+    "https://developer.apple.com/documentation/Swift/Actor",
+    "https://developer.apple.com/documentation/SwiftUI/ImmersionStyle",
+    "https://developer.apple.com/documentation/SwiftUI/ImmersionStyle/full",
+    "https://developer.apple.com/documentation/SwiftUI/ImmersiveSpace",
+    "https://developer.apple.com/documentation/SwiftUI/WindowGroup",
+    "https://developer.apple.com/documentation/compositorservices/drawing-fully-immersive-content-using-metal",
+    "https://developer.apple.com/documentation/compositorservices/layerrenderer/configuration-swift.struct/trackingareasformat",
+    "https://developer.apple.com/documentation/visionos/tracking-points-in-world-space"
+  ]
+}

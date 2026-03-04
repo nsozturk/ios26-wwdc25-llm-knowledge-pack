@@ -1,0 +1,133 @@
+{
+  "id": "025-landmarks-applying-a-background-extension-effect",
+  "title": "Landmarks: Applying a background extension effect",
+  "projectUrl": "https://developer.apple.com/documentation/swiftui/landmarks-applying-a-background-extension-effect",
+  "role": "sampleCode",
+  "platforms": [
+    "iOS",
+    "iPadOS",
+    "Mac Catalyst",
+    "macOS",
+    "Xcode"
+  ],
+  "abstract": "Configure an image to blur and extend under a sidebar or inspector panel.",
+  "source": {
+    "htmlPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/project_html/025-landmarks-applying-a-background-extension-effect.html",
+    "projectJsonPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/project_json/025-landmarks-applying-a-background-extension-effect.json",
+    "htmlNote": "HTML file is JavaScript shell; content derived from project_json."
+  },
+  "blocks": [
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Overview"
+    },
+    {
+      "type": "paragraph",
+      "text": "The Landmarks app lets people explore interesting sites around the world. Whether it\u2019s a national park near their home or a far-flung location on a different continent, the app provides a way for people to organize and mark their adventures and receive custom activity badges along the way."
+    },
+    {
+      "type": "paragraph",
+      "text": "This sample demonstrates how to apply a background extension effect. In the top Landmarks view, the sample applies a background extension effect to the featured image in LandmarksView, and to the main image in LandmarkDetailView. The background extension effect blurs and extends the image under the sidebar or inspector panel when open. The following images show the main image in LandmarkDetailView both with and without the background extension effect."
+    },
+    {
+      "type": "paragraph",
+      "text": "To apply the background extension effect, the sample:"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "Aligns the view to the leading and trailing edges of the containing view.",
+        "Applies the backgroundExtensionEffect() modifier to the view.",
+        "Configures only the image in the background extension, and avoids applying the effect to the title and button in the overlay."
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "Align the view to the leading and trailing edges"
+    },
+    {
+      "type": "paragraph",
+      "text": "To apply the backgroundExtensionEffect() to a view, align the leading edge of the view next to the sidebar, and align the trailing edge of the view to the trailing edge of the containing view."
+    },
+    {
+      "type": "paragraph",
+      "text": "In LandmarksView, the LandmarkFeaturedItemView and the containing LazyVStack and ScrollView don\u2019t have padding. This allows the LandmarkFeaturedItemView to align with the leading edge of the view next to the sidebar."
+    },
+    {
+      "type": "code",
+      "syntax": "swift",
+      "code": "ScrollView(showsIndicators: false) {\n    LazyVStack(alignment: .leading, spacing: Constants.standardPadding) {\n        LandmarkFeaturedItemView(landmark: modelData.featuredLandmark!)\n            .flexibleHeaderContent()\n        //...\n    }\n}"
+    },
+    {
+      "type": "paragraph",
+      "text": "In LandmarkDetailView, the ScrollView and VStack that contain the main image also don\u2019t have any padding. This allows the main image to align against the leading edge of the containing view."
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "Apply the background extension effect to the image"
+    },
+    {
+      "type": "paragraph",
+      "text": "In LandmarkDetailView, the sample applies the background extension effect to the main image by adding the backgroundExtensionEffect() modifier:"
+    },
+    {
+      "type": "code",
+      "syntax": "swift",
+      "code": "Image(landmark.backgroundImageName)\n    //...\n    .backgroundExtensionEffect()"
+    },
+    {
+      "type": "paragraph",
+      "text": "When the sidebar is open, the system extends the image in the leading direction as follows:"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "The system takes a section of the leading end of the image that matches the width of the sidebar.",
+        "The system flips that portion of the image horizontally toward the leading edge and applies a blur to the flipped section.",
+        "The system places the modified section of the image under the sidebar, immediately before the leading edge of the image."
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "When the inspector is open, the system extends the image in the trailing direction as follows:"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "The system takes a section of the trailing end of the image that matches the width of the sidebar.",
+        "The system flips that portion of the image horizontally toward the trailing edge and applies a blur to the flipped section.",
+        "The system places the modified section of the image under the inspector, immediately after the trailing edge of the image."
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "Configure only the image"
+    },
+    {
+      "type": "paragraph",
+      "text": "In LandmarksView, the LandmarkFeaturedItemView has an image from the featured landmark, and includes a title for the landmark and a button you can click or tap to learn more about that location."
+    },
+    {
+      "type": "paragraph",
+      "text": "To avoid having the landmark\u2019s title and button appear under the sidebar in macOS, the sample applies the backgroundExtensionEffect() modifier to the image before adding the overlay that includes the title and button:"
+    },
+    {
+      "type": "code",
+      "syntax": "swift",
+      "code": "Image(decorative: landmark.backgroundImageName)\n    //...\n    .backgroundExtensionEffect()\n    .overlay(alignment: .bottom) {\n        VStack {\n            Text(\"Featured Landmark\", comment: \"Big headline in the main image of featured landmarks.\")\n                //...\n            Text(landmark.name)\n                //...\n            Button(\"Learn More\") {\n                modelData.path.append(landmark)\n            }\n            //...\n        }\n        .padding([.bottom], Constants.learnMoreBottomPadding)\n    }"
+    }
+  ],
+  "links": [
+    "https://developer.apple.com/documentation/swiftui/lazyvstack",
+    "https://developer.apple.com/documentation/swiftui/scrollview",
+    "https://developer.apple.com/documentation/swiftui/view/backgroundextensioneffect()",
+    "https://developer.apple.com/documentation/swiftui/vstack"
+  ]
+}

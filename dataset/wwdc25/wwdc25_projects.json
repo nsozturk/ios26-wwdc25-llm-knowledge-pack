@@ -1,0 +1,247 @@
+{
+  "generatedAtUTC": "2026-03-04T09:38:48.361244Z",
+  "libraryHtmlPath": "Sample Code Library _ Apple Developer Documentation.html",
+  "projectCount": 48,
+  "projects": [
+    {
+      "index": 1,
+      "title": "Adding intelligent app features with generative models",
+      "url": "https://developer.apple.com/documentation/FoundationModels/adding-intelligent-app-features-with-generative-models"
+    },
+    {
+      "index": 2,
+      "title": "Adopting App Intents to support system experiences",
+      "url": "https://developer.apple.com/documentation/AppIntents/adopting-app-intents-to-support-system-experiences"
+    },
+    {
+      "index": 3,
+      "title": "Adopting Swift Data for a Core Data app",
+      "url": "https://developer.apple.com/documentation/CoreData/adopting-swiftdata-for-a-core-data-app"
+    },
+    {
+      "index": 4,
+      "title": "Authoring Apple Immersive Video",
+      "url": "https://developer.apple.com/documentation/ImmersiveMediaSupport/authoring-apple-immersive-video"
+    },
+    {
+      "index": 5,
+      "title": "AVCam: Building a camera app",
+      "url": "https://developer.apple.com/documentation/AVFoundation/avcam-building-a-camera-app"
+    },
+    {
+      "index": 6,
+      "title": "Bringing advanced speech-to-text capabilities to your app",
+      "url": "https://developer.apple.com/documentation/Speech/bringing-advanced-speech-to-text-capabilities-to-your-app"
+    },
+    {
+      "index": 7,
+      "title": "Building a workout app for i Phone and i Pad",
+      "url": "https://developer.apple.com/documentation/HealthKit/building-a-workout-app-for-iphone-and-ipad"
+    },
+    {
+      "index": 8,
+      "title": "Building peer-to-peer apps",
+      "url": "https://developer.apple.com/documentation/WiFiAware/Building-peer-to-peer-apps"
+    },
+    {
+      "index": 9,
+      "title": "Building rich Swift UI text experiences",
+      "url": "https://developer.apple.com/documentation/SwiftUI/building-rich-swiftui-text-experiences"
+    },
+    {
+      "index": 10,
+      "title": "Canyon Crosser: Building a volumetric hike-planning app",
+      "url": "https://developer.apple.com/documentation/visionOS/canyon-crosser-building-a-volumetric-hike-planning-app"
+    },
+    {
+      "index": 11,
+      "title": "Capturing Cinematic video",
+      "url": "https://developer.apple.com/documentation/AVFoundation/capturing-cinematic-video"
+    },
+    {
+      "index": 12,
+      "title": "Capturing Spatial Audio in your i OS app",
+      "url": "https://developer.apple.com/documentation/AVFoundation/capturing-spatial-audio-in-your-ios-app"
+    },
+    {
+      "index": 13,
+      "title": "Code-along: Elevating an app with Swift concurrency",
+      "url": "https://developer.apple.com/documentation/Swift/code-along-elevating-an-app-with-swift-concurrency"
+    },
+    {
+      "index": 14,
+      "title": "Converting projected video to Apple Projected Media Profile",
+      "url": "https://developer.apple.com/documentation/AVFoundation/converting-projected-video-to-apple-projected-media-profile"
+    },
+    {
+      "index": 15,
+      "title": "Creating a seamless multiview playback experience",
+      "url": "https://developer.apple.com/documentation/AVFoundation/creating-a-seamless-multiview-playback-experience"
+    },
+    {
+      "index": 16,
+      "title": "Drawing a triangle with Metal 4",
+      "url": "https://developer.apple.com/documentation/Metal/drawing-a-triangle-with-metal-4"
+    },
+    {
+      "index": 17,
+      "title": "Editing Spatial Audio with an audio mix",
+      "url": "https://developer.apple.com/documentation/Cinematic/editing-spatial-audio-with-an-audio-mix"
+    },
+    {
+      "index": 18,
+      "title": "Enhancing your app\u2019s privacy and security with quantum-secure workflows",
+      "url": "https://developer.apple.com/documentation/CryptoKit/enhancing-your-app-s-privacy-and-security-with-quantum-secure-workflows"
+    },
+    {
+      "index": 19,
+      "title": "Enhancing your app with machine learning-based video effects",
+      "url": "https://developer.apple.com/documentation/VideoToolbox/enhancing-your-app-with-machine-learning-based-video-effects"
+    },
+    {
+      "index": 20,
+      "title": "Enhancing your custom text engine with Writing Tools",
+      "url": "https://developer.apple.com/documentation/AppKit/enhancing-your-custom-text-engine-with-writing-tools"
+    },
+    {
+      "index": 21,
+      "title": "Filtering traffic by URL",
+      "url": "https://developer.apple.com/documentation/NetworkExtension/filtering-traffic-by-url"
+    },
+    {
+      "index": 22,
+      "title": "Generate dynamic game content with guided generation and tools",
+      "url": "https://developer.apple.com/documentation/FoundationModels/generate-dynamic-game-content-with-guided-generation-and-tools"
+    },
+    {
+      "index": 23,
+      "title": "Implementing a background delivery extension",
+      "url": "https://developer.apple.com/documentation/FinanceKit/implementing-a-background-delivery-extension"
+    },
+    {
+      "index": 24,
+      "title": "Implementing a store in your app using the Store Kit API",
+      "url": "https://developer.apple.com/documentation/StoreKit/implementing-a-store-in-your-app-using-the-storekit-api"
+    },
+    {
+      "index": 25,
+      "title": "Landmarks: Applying a background extension effect",
+      "url": "https://developer.apple.com/documentation/SwiftUI/Landmarks-Applying-a-background-extension-effect"
+    },
+    {
+      "index": 26,
+      "title": "Landmarks: Building an app with Liquid Glass",
+      "url": "https://developer.apple.com/documentation/SwiftUI/Landmarks-Building-an-app-with-Liquid-Glass"
+    },
+    {
+      "index": 27,
+      "title": "Landmarks: Displaying custom activity badges",
+      "url": "https://developer.apple.com/documentation/SwiftUI/Landmarks-Displaying-custom-activity-badges"
+    },
+    {
+      "index": 28,
+      "title": "Landmarks: Extending horizontal scrolling under a sidebar or inspector",
+      "url": "https://developer.apple.com/documentation/SwiftUI/Landmarks-Extending-horizontal-scrolling-under-a-sidebar-or-inspector"
+    },
+    {
+      "index": 29,
+      "title": "Landmarks: Refining the system provided Liquid Glass effect in toolbars",
+      "url": "https://developer.apple.com/documentation/SwiftUI/Landmarks-Refining-the-system-provided-glass-effect-in-toolbars"
+    },
+    {
+      "index": 30,
+      "title": "Language Introspector",
+      "url": "https://developer.apple.com/documentation/Foundation/language-introspector"
+    },
+    {
+      "index": 31,
+      "title": "Localizing Landmarks",
+      "url": "https://developer.apple.com/documentation/Xcode/localizing-landmarks"
+    },
+    {
+      "index": 32,
+      "title": "Logging symptoms associated with a medication",
+      "url": "https://developer.apple.com/documentation/HealthKit/logging-symptoms-associated-with-a-medication"
+    },
+    {
+      "index": 33,
+      "title": "Managing location-based reminders",
+      "url": "https://developer.apple.com/documentation/EventKit/managing-location-based-reminders"
+    },
+    {
+      "index": 34,
+      "title": "Optimizing home electricity usage",
+      "url": "https://developer.apple.com/documentation/EnergyKit/optimizing-home-electricity-usage"
+    },
+    {
+      "index": 35,
+      "title": "Performing fast account creation with passkeys",
+      "url": "https://developer.apple.com/documentation/AuthenticationServices/performing-fast-account-creation-with-passkeys"
+    },
+    {
+      "index": 36,
+      "title": "Petite Asteroids: Building a volumetric vision OS game",
+      "url": "https://developer.apple.com/documentation/visionOS/petite-asteroids-building-a-volumetric-visionos-game"
+    },
+    {
+      "index": 37,
+      "title": "Playing immersive media with AVKit",
+      "url": "https://developer.apple.com/documentation/AVKit/playing-immersive-media-with-avkit"
+    },
+    {
+      "index": 38,
+      "title": "Playing immersive media with Reality Kit",
+      "url": "https://developer.apple.com/documentation/visionOS/playing-immersive-media-with-realitykit"
+    },
+    {
+      "index": 39,
+      "title": "Presenting images in Reality Kit",
+      "url": "https://developer.apple.com/documentation/RealityKit/presenting-images-in-realitykit"
+    },
+    {
+      "index": 40,
+      "title": "Recognizing tables within a document",
+      "url": "https://developer.apple.com/documentation/Vision/recognize-tables-within-a-document"
+    },
+    {
+      "index": 41,
+      "title": "Rendering hover effects in Metal immersive apps",
+      "url": "https://developer.apple.com/documentation/CompositorServices/rendering_hover_effects_in_metal_immersive_apps"
+    },
+    {
+      "index": 42,
+      "title": "Scheduling an alarm with Alarm Kit",
+      "url": "https://developer.apple.com/documentation/AlarmKit/scheduling-an-alarm-with-alarmkit"
+    },
+    {
+      "index": 43,
+      "title": "Searching, displaying, and navigating to places",
+      "url": "https://developer.apple.com/documentation/MapKit/searching-displaying-and-navigating-to-places"
+    },
+    {
+      "index": 44,
+      "title": "Supporting real-time ML inference on the CPU",
+      "url": "https://developer.apple.com/documentation/Accelerate/supporting-real-time-ml-inference-on-the-cpu"
+    },
+    {
+      "index": 45,
+      "title": "Synchronizing group gameplay with Tabletop Kit",
+      "url": "https://developer.apple.com/documentation/TabletopKit/synchronizing-group-gameplay-with-tabletopkit"
+    },
+    {
+      "index": 46,
+      "title": "Tracking accessories in volumetric windows",
+      "url": "https://developer.apple.com/documentation/ARKit/tracking-accessories-in-volumetric-windows"
+    },
+    {
+      "index": 47,
+      "title": "Tracking a handheld accessory as a virtual sculpting tool",
+      "url": "https://developer.apple.com/documentation/ARKit/tracking-a-handheld-accessory-as-a-virtual-sculpting-tool"
+    },
+    {
+      "index": 48,
+      "title": "Understanding Store Kit workflows",
+      "url": "https://developer.apple.com/documentation/StoreKit/understanding-storekit-workflows"
+    }
+  ]
+}

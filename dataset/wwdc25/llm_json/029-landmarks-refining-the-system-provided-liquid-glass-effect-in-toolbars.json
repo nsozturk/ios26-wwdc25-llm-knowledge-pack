@@ -1,0 +1,66 @@
+{
+  "id": "029-landmarks-refining-the-system-provided-liquid-glass-effect-in-toolbars",
+  "title": "Landmarks: Refining the system provided Liquid Glass effect in toolbars",
+  "projectUrl": "https://developer.apple.com/documentation/swiftui/landmarks-refining-the-system-provided-glass-effect-in-toolbars",
+  "role": "sampleCode",
+  "platforms": [
+    "iOS",
+    "iPadOS",
+    "Mac Catalyst",
+    "macOS",
+    "Xcode"
+  ],
+  "abstract": "Organize toolbars into related groupings to improve their appearance and utility.",
+  "source": {
+    "htmlPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/project_html/029-landmarks-refining-the-system-provided-liquid-glass-effect-in-toolbars.html",
+    "projectJsonPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/project_json/029-landmarks-refining-the-system-provided-liquid-glass-effect-in-toolbars.json",
+    "htmlNote": "HTML file is JavaScript shell; content derived from project_json."
+  },
+  "blocks": [
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Overview"
+    },
+    {
+      "type": "paragraph",
+      "text": "The Landmarks app lets people explore interesting sites around the world. Whether it\u2019s a national park near their home or a far-flung location on a different continent, the app provides a way for people to organize and mark their adventures and receive custom activity badges along the way."
+    },
+    {
+      "type": "paragraph",
+      "text": "This sample demonstrates how to refine the system provided glass effect in toolbars. In LandmarkDetailView, the sample adds toolbar items for:"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "sharing a landmark",
+        "adding or removing a landmark from a list of Favorites",
+        "adding or removing a landmark from Collections",
+        "showing or hiding the inspector"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "The system applies Liquid Glass to the toolbar items automatically."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Organize the toolbar items into logical groupings"
+    },
+    {
+      "type": "paragraph",
+      "text": "To organize the toolbar items into logical groupings, the sample adds ToolbarSpacer items and passes fixed as the sizing parameter to divide the toolbar into sections:"
+    },
+    {
+      "type": "code",
+      "syntax": "swift",
+      "code": ".toolbar {\n    ToolbarSpacer(.flexible)\n\n    ToolbarItem {\n        ShareLink(item: landmark, preview: landmark.sharePreview)\n    }\n\n    ToolbarSpacer(.fixed)\n    \n    ToolbarItemGroup {\n        LandmarkFavoriteButton(landmark: landmark)\n        LandmarkCollectionsMenu(landmark: landmark)\n    }\n    \n    ToolbarSpacer(.fixed)\n\n    ToolbarItem {\n        Button(\"Info\", systemImage: \"info\") {\n            modelData.selectedLandmark = landmark\n            modelData.isLandmarkInspectorPresented.toggle()\n        }\n    }\n}"
+    }
+  ],
+  "links": [
+    "https://developer.apple.com/documentation/swiftui/spacersizing/fixed",
+    "https://developer.apple.com/documentation/swiftui/toolbarspacer"
+  ]
+}

@@ -1,0 +1,174 @@
+{
+  "id": "045-synchronizing-group-gameplay-with-tabletop-kit",
+  "title": "Synchronizing group gameplay with TabletopKit",
+  "projectUrl": "https://developer.apple.com/documentation/tabletopkit/synchronizing-group-gameplay-with-tabletopkit",
+  "role": "sampleCode",
+  "platforms": [
+    "visionOS",
+    "Xcode"
+  ],
+  "abstract": "Maintain game state across multiple players in a race to capture all the coins.",
+  "source": {
+    "htmlPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/project_html/045-synchronizing-group-gameplay-with-tabletop-kit.html",
+    "projectJsonPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/project_json/045-synchronizing-group-gameplay-with-tabletop-kit.json",
+    "htmlNote": "HTML file is JavaScript shell; content derived from project_json."
+  },
+  "blocks": [
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Overview"
+    },
+    {
+      "type": "paragraph",
+      "text": "This sample code project demonstrates how to overcome the difficult task of maintaining a multiplayer game\u2019s state in real time. TabletopKit supports automatic game-state synchronization by keeping gameplay items, such as player tokens, dice, coins, and scenery updates \u2014 all with positions and actions \u2014 in sync during a multiplayer game. TabletopKit also supports many more gameplay styles than the traditional board game layout."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Set up the app"
+    },
+    {
+      "type": "paragraph",
+      "text": "The TabletopKit app object creates an instance of the Game class, which sets up, observes, and renders the TabletopGame state. Game equipment, objects that implement the Equipment protocol, represents all interactive portions of a game. The Game class also handles game start and reset, initiating programmatic interactions, and adding equipment reset actions. The GameSetup class initializes and positions all game equipment."
+    },
+    {
+      "type": "paragraph",
+      "text": "The GameRenderer class implements TabletopGame.RenderDelegate, which loads assets and communicates when the game needs visual updates. The GameObserver class implements TabletopGame.Observer and indicates confirmed gameplay actions. You can define custom actions to modify the game state to your needs. The CustomAction.swift file in this sample contains custom actions to reset the players, decrement player health, collect coins, reset coins, sink lily pads, and reset lily pads."
+    },
+    {
+      "type": "code",
+      "syntax": "swift",
+      "code": "class Game {\n    let tabletopGame: TabletopGame\n    let renderer: GameRenderer\n    let observer: GameObserver\n    let setup: GameSetup\n\n    //...\n}"
+    },
+    {
+      "type": "paragraph",
+      "text": "The GameView structure contains the RealityView, which hosts game content and the toolbar for player interaction, and stores the Game object as an environment property. The tabletopGame(_:parent:automaticUpdate:) modifier connects the TabletopGame object to the RealityView. The modifier returns the appropriate delegate for the game equipment ID that passes into the update closure. A Task creates GroupActivityManager, which connects multiple players and provides the TabletopGame object."
+    },
+    {
+      "type": "code",
+      "syntax": "swift",
+      "code": "var body: some View {\n    GeometryReader3D { proxy3D in\n        RealityView { (content: inout RealityViewContent) in\n            content.entities.append(volumetricRoot)\n            // Set the root at the base of the volume.\n            let frame = content.convert(proxy3D.frame(in: .local), from: .local, to: volumetricRoot)\n            volumetricRoot.transform.translation.y = frame.min.y\n            volumetricRoot.addChild(game.renderer.root)\n        }\n    }.toolbar() {\n        GameToolbar(game: game)\n    }.tabletopGame(game.tabletopGame, parent: game.renderer.root) { value in\n        var delegate: GameInteraction?\n\n        if let _ = game.tabletopGame.equipment(of: Log.self, matching: value.startingEquipmentID) {\n            delegate = LogInteraction(game: game)\n        } else if let _ = game.tabletopGame.equipment(of: LilyPad.self, matching: value.startingEquipmentID) {\n            delegate = LilyPadInteraction(game: game)\n        } else if let _ = game.tabletopGame.equipment(of: Player.self, matching: value.startingEquipmentID) {\n            delegate = PlayerInteraction(game: game)\n        } else {\n            delegate = GameInteraction(game: game)\n        }\n\n        return delegate!\n    }.task {\n        activityManager = .init(tabletopGame: game.tabletopGame)\n    }\n}"
+    },
+    {
+      "type": "paragraph",
+      "text": "The player joins other players by tapping the SharePlay button in the volume\u2019s toolbar. This instantiates an Activity object that implements the GroupActivity protocol. Activity initializes an observable GroupActivityManager awaiting Activity sessions that coordinate with the provided TabletopGame. TabletopKit handles all player connections and synchronization. The app only needs to register its equipment and actions, and then handle their updates."
+    },
+    {
+      "type": "code",
+      "syntax": "swift",
+      "code": "struct Activity: GroupActivity {\n    var metadata: GroupActivityMetadata {\n        var metadata = GroupActivityMetadata()\n        metadata.type = .generic\n        metadata.title = \"TabletopKitSample\"\n        return metadata\n    }\n}\n\nclass GroupActivityManager: Observable {\n    var tabletopGame: TabletopGame\n    var sessionTask = Task<Void, Never> {}\n\n    init(tabletopGame: TabletopGame) {\n        self.tabletopGame = tabletopGame\n        sessionTask = Task { @MainActor in\n            for await session in Activity.sessions() {\n                tabletopGame.coordinateWithSession(session)\n            }\n        }\n    }\n\n    deinit {\n        tabletopGame.detachNetworkCoordinator()\n    }\n}"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Define gameplay"
+    },
+    {
+      "type": "paragraph",
+      "text": "The game begins when the player taps the Start Game button in the toolbar. This sets the Game.gameStarted state to true and initiates Log entity interactions. Objects that implement the TabletopInteraction.Delegate protocol handle all gameplay event updates."
+    },
+    {
+      "type": "code",
+      "syntax": "swift",
+      "code": "class GameInteraction: TabletopInteraction.Delegate {\n    let game: Game\n    \n    init(game: Game) {\n        self.game = game\n    }\n    \n    func update(interaction: TabletopKit.TabletopInteraction) {\n\n    }\n}"
+    },
+    {
+      "type": "paragraph",
+      "text": "PlayerInteraction handles player input by implementing TabletopInteraction.Delegate. When the player gazes at a gameplay object and interacts using direct or indirect gestures, the PlayerInteraction receives a TabletopInteraction object in its update(interaction:) method. TabletopKit supplies an active gesture for the interaction. The sample splits this functionality into two parts \u2014 updating based on user gestures and updating due to automatic programmatic interactions."
+    },
+    {
+      "type": "code",
+      "syntax": "swift",
+      "code": "class PlayerInteraction: GameInteraction {\n    override func update(interaction: TabletopInteraction) {\n        // A gesture interaction to aim the jump.\n        if interaction.value.gesture != nil || interaction.value.startingEquipmentID != interaction.value.controlledEquipmentID {\n            updateGestureInteraction(interaction: interaction)\n            return\n        }\n        \n        // A programmatic interaction for the jump after the player releases the aim.\n        updateProgrammaticInteraction(interaction: interaction)\n    }\n}"
+    },
+    {
+      "type": "paragraph",
+      "text": "PlayerInteraction calls into updateGestureInteraction to handle gesture events. On gesture start, updateGestureInteraction sets the .aimingSightID for the controlled equipment on the interaction. This allows TabletopKit to manipulate the appropriate equipment entity onscreen."
+    },
+    {
+      "type": "code",
+      "syntax": "swift",
+      "code": "func updateGestureInteraction(interaction: TabletopInteraction) {\n    guard let gesture = interaction.value.gesture else { return }\n    if gesture.phase == .started {\n        guard let player = game.tabletopGame.equipment(matching: interaction.value.startingEquipmentID) as? Player else { return }\n        interaction.setControlledEquipment(matching: .aimingSightID(for: player.seat))\n        return\n    }\n    //..."
+    },
+    {
+      "type": "paragraph",
+      "text": "On gesture update, updateGestureInteraction modifies the local slingshot visuals, matching user input."
+    },
+    {
+      "type": "code",
+      "syntax": "swift",
+      "code": "    //...\n    if gesture.phase == .update {\n        // Update the slingshot visuals while the player is still dragging.\n        game.tabletopGame.withCurrentSnapshot { snapshot in\n            guard let (playerEquip, _) = snapshot.equipment(of: Player.self, matching: interaction.value.startingEquipmentID) else { return }\n            let aimX = interaction.value.pose.position.x\n            let aimZ = interaction.value.pose.position.z\n            let root = game.renderer.root\n            Task { @MainActor in\n                playerEquip.updateAimingVisuals(dragPosition: .init(x: aimX, z: aimZ), root: root)\n            }\n        }\n        return\n    }\n    //..."
+    },
+    {
+      "type": "paragraph",
+      "text": "On gesture end, updateGestureInteraction calculates the change in gesture position, calls startInteraction(onEquipmentID:) for the interaction\u2019s equipment, and adds it to the programmatic player interaction dictionary of Game. When gesture handling is complete, TabletopKit moves the player\u2019s piece."
+    },
+    {
+      "type": "code",
+      "syntax": "swift",
+      "code": "    //...\n    if gesture.phase == .ended {\n        // When the player releases the aim, hide the aiming visuals and start a programmatic interaction for the jump.\n        game.tabletopGame.withCurrentSnapshot { snapshot in\n            if let (playerEquip, _) = snapshot.equipment(of: Player.self, matching: interaction.value.startingEquipmentID) {\n                Task { @MainActor in\n                    playerEquip.hideAimingVisuals()\n                }\n            }\n            \n            guard let interactionIdentifier = game.tabletopGame.startInteraction(onEquipmentID: interaction.value.startingEquipmentID) else {\n                return\n            }\n            guard let (playerEquip, _) = snapshot.equipment(of: Player.self, matching: interaction.value.startingEquipmentID) else { return }\n            \n            let targetX = interaction.value.pose.position.x\n            let targetZ = interaction.value.pose.position.z\n            let root = game.renderer.root\n            Task { @MainActor in\n                game.programmaticPlayerInteractions[interactionIdentifier] = playerEquip.calcTargetPose(\n                    dragPosition: .init(x: targetX, z: targetZ),\n                    root: root\n                )\n                playerEquip.playJumpAudio()\n            }\n        }\n        return\n    }\n}"
+    },
+    {
+      "type": "paragraph",
+      "text": "Next, PlayerInteraction.updateProgrammaticInteraction handles the programmatic interactions of automated equipment. At the beginning of the interaction, it provides the set of available interaction destinations \u2014 the stones, lily pads, and logs."
+    },
+    {
+      "type": "code",
+      "syntax": "swift",
+      "code": "func updateProgrammaticInteraction(interaction: TabletopInteraction) {\n    if interaction.value.phase == .started {\n        interaction.setConfiguration(.init(allowedDestinations: .restricted(.allStones + .allLilyPads + .allLogs)))\n        return\n    }\n    //..."
+    },
+    {
+      "type": "paragraph",
+      "text": "During the interaction, the app finds a target programmatic player interaction for the provided interaction ID and sets the target\u2019s position."
+    },
+    {
+      "type": "code",
+      "syntax": "swift",
+      "code": "    //...\n    if interaction.value.phase == .update {\n        guard let targetPose = game.programmaticPlayerInteractions[interaction.value.id] else { return }\n        let oldPose = interaction.value.pose\n        \n        if abs(oldPose.position.x - targetPose.position.x) < 1e-3 && abs(oldPose.position.z - targetPose.position.z) < 1e-3 {\n            if interaction.value.proposedDestination == nil {\n                sinkPlayer(interaction: interaction, targetPose: targetPose)\n                return\n            }\n            interaction.setPose(targetPose)\n            interaction.end()\n            return\n        }\n        movePlayer(interaction: interaction, targetPose: targetPose)\n        return\n    }\n    //..."
+    },
+    {
+      "type": "paragraph",
+      "text": "At the end of the interaction, updateProgrammaticInteraction calls into endJump. Adding a MoveEquipmentAction object to the active TabletopInteraction moves the player. If the target lands on a lily pad, the sample initiates the sinking animation by calling startInteraction(onEquipmentID:) with the lily pad\u2019s equipment ID. If the target lands on an allowed destination with a coin, endJump adds a CollectCoin action to the active TabletopInteraction. The app then removes the interaction from the programmaticPlayerInteractions dictionary."
+    },
+    {
+      "type": "code",
+      "syntax": "swift",
+      "code": "    //...\n    if interaction.value.phase == .ended {\n        endJump(interaction: interaction)\n    }\n}\n\nfunc endJump(interaction: TabletopInteraction) {\n    if let proposedDestination = interaction.value.proposedDestination {\n        // Move the player to the proposed destination.\n        interaction.addAction(.moveEquipment(matching: interaction.value.controlledEquipmentID,\n                                             childOf: proposedDestination.equipmentID, pose: proposedDestination.pose))\n        \n        // If the destination is a lily pad, sink it.\n        if game.tabletopGame.equipment(of: LilyPad.self, matching: proposedDestination.equipmentID) != nil {\n            _ = game.tabletopGame.startInteraction(onEquipmentID: proposedDestination.equipmentID)\n        }\n        \n        // If the destination contains an uncollected coin, collect it.\n        game.tabletopGame.withCurrentSnapshot { snapshot in\n            if let childId = snapshot.equipmentIDs(childrenOf: proposedDestination.equipmentID).first,\n               let coinState = snapshot.state(matching: childId) as? CoinState {\n                if !coinState.collected {\n                    interaction.addAction(CollectCoin(playerId: interaction.value.controlledEquipmentID, coinId: childId))\n                }\n            }\n        }\n        game.programmaticPlayerInteractions.removeValue(forKey: interaction.value.id)\n        return\n    }\n    //..."
+    },
+    {
+      "type": "paragraph",
+      "text": "Finally, if the landing site isn\u2019t a valid location, endJump returns the player to their starting position and decrements their health."
+    },
+    {
+      "type": "code",
+      "syntax": "swift",
+      "code": "    // If the player doesn't land on a valid destination, return them to their starting position.\n    let player = game.tabletopGame.equipment(of: Player.self, matching: interaction.value.controlledEquipmentID)!\n    interaction.addAction(.moveEquipment(matching: player.id, childOf: .bankID(for: player.seat), pose: .identity))\n    interaction.addAction(DecrementHealth(playerId: interaction.value.controlledEquipmentID))\n    game.programmaticPlayerInteractions.removeValue(forKey: interaction.value.id)\n}"
+    },
+    {
+      "type": "paragraph",
+      "text": "The GameObserver class is responsible for reacting to confirmed game actions. The game decrements a player\u2019s health when the player lands in the water, or if they fail to jump again quickly after landing on a lily pad before it sinks. Within actionWasConfirmed(), the game resets the player\u2019s state if the newly provided TableSnapshot matches a ResetPlayer action. The actions can have other possible matches, like DecrementHealth where the game decrements the player\u2019s health, or CollectCoin where the player collects a coin at the player\u2019s new location. The game ends when the players collect all of the coins, or when all of the players run out of lives."
+    },
+    {
+      "type": "code",
+      "syntax": "swift",
+      "code": "class GameObserver: TabletopGame.Observer {\n    func actionWasConfirmed(_ action: some TabletopAction, oldSnapshot: TableSnapshot, newSnapshot: TableSnapshot) {\n        \n        guard let game else {\n            return\n        }\n        \n        if let resetPlayerAction = ResetPlayer(from: action) {\n            let (equip, state) = newSnapshot.equipment(of: Player.self, matching: [resetPlayerAction.playerId]).first!\n            game.playerStats[equip.seat].health = state.health\n            game.playerStats[equip.seat].coinsCount = state.coinsCount\n            \n            return\n        }\n        \n        if let decrementHealthAction = DecrementHealth(from: action) {\n            let (equip, state) = newSnapshot.equipment(of: Player.self, matching: [decrementHealthAction.playerId]).first!\n            game.playerStats[equip.seat].health = state.health\n            \n            // Freeze the player when their health equals `0`.\n            if action.playerID == game.tabletopGame.localPlayer.id && state.health == 0 {\n                game.tabletopGame.addAction(FreezePlayer(playerId: equip.id))\n            }\n            \n            return\n        }\n        \n        if let collectCoinAction = CollectCoin(from: action) {\n            let (equip, playerState) = newSnapshot.equipment(of: Player.self, matching: [collectCoinAction.playerId]).first!\n            game.playerStats[equip.seat].coinsCount = playerState.coinsCount\n            \n            return\n        }\n    }\n}"
+    }
+  ],
+  "links": [
+    "https://developer.apple.com/documentation/GroupActivities/GroupActivity",
+    "https://developer.apple.com/documentation/RealityKit/RealityView",
+    "https://developer.apple.com/documentation/Swift/Task",
+    "https://developer.apple.com/documentation/SwiftUI/View/tabletopGame(_:parent:automaticUpdate:)",
+    "https://developer.apple.com/documentation/tabletopkit/equipment",
+    "https://developer.apple.com/documentation/tabletopkit/moveequipmentaction",
+    "https://developer.apple.com/documentation/tabletopkit/tablesnapshot",
+    "https://developer.apple.com/documentation/tabletopkit/tabletopgame",
+    "https://developer.apple.com/documentation/tabletopkit/tabletopgame/observer",
+    "https://developer.apple.com/documentation/tabletopkit/tabletopgame/renderdelegate",
+    "https://developer.apple.com/documentation/tabletopkit/tabletopgame/startinteraction(onequipmentid:)",
+    "https://developer.apple.com/documentation/tabletopkit/tabletopinteraction",
+    "https://developer.apple.com/documentation/tabletopkit/tabletopinteraction/delegate",
+    "https://developer.apple.com/documentation/tabletopkit/tabletopinteraction/delegate/update(interaction:)"
+  ]
+}

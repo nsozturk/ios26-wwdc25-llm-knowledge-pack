@@ -1,0 +1,491 @@
+{
+  "generatedAtUTC": "2026-03-04T11:54:04.096106Z",
+  "summary": {
+    "htmlCount": 48,
+    "convertedCount": 48,
+    "missingJsonCount": 0
+  },
+  "missingJson": [],
+  "results": [
+    {
+      "id": "001-adding-intelligent-app-features-with-generative-models",
+      "title": "Adding intelligent app features with generative models",
+      "htmlPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/project_html/001-adding-intelligent-app-features-with-generative-models.html",
+      "projectJsonPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/project_json/001-adding-intelligent-app-features-with-generative-models.json",
+      "llmJsonPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/llm_json/001-adding-intelligent-app-features-with-generative-models.json",
+      "markdownPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/markdown/001-adding-intelligent-app-features-with-generative-models.md",
+      "blockCount": 41,
+      "linkCount": 17
+    },
+    {
+      "id": "002-adopting-app-intents-to-support-system-experiences",
+      "title": "Adopting App Intents to support system experiences",
+      "htmlPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/project_html/002-adopting-app-intents-to-support-system-experiences.html",
+      "projectJsonPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/project_json/002-adopting-app-intents-to-support-system-experiences.json",
+      "llmJsonPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/llm_json/002-adopting-app-intents-to-support-system-experiences.json",
+      "markdownPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/markdown/002-adopting-app-intents-to-support-system-experiences.md",
+      "blockCount": 30,
+      "linkCount": 10
+    },
+    {
+      "id": "003-adopting-swift-data-for-a-core-data-app",
+      "title": "Adopting SwiftData for a Core Data app",
+      "htmlPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/project_html/003-adopting-swift-data-for-a-core-data-app.html",
+      "projectJsonPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/project_json/003-adopting-swift-data-for-a-core-data-app.json",
+      "llmJsonPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/llm_json/003-adopting-swift-data-for-a-core-data-app.json",
+      "markdownPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/markdown/003-adopting-swift-data-for-a-core-data-app.md",
+      "blockCount": 55,
+      "linkCount": 17
+    },
+    {
+      "id": "004-authoring-apple-immersive-video",
+      "title": "Authoring Apple Immersive Video",
+      "htmlPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/project_html/004-authoring-apple-immersive-video.html",
+      "projectJsonPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/project_json/004-authoring-apple-immersive-video.json",
+      "llmJsonPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/llm_json/004-authoring-apple-immersive-video.json",
+      "markdownPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/markdown/004-authoring-apple-immersive-video.md",
+      "blockCount": 5,
+      "linkCount": 2
+    },
+    {
+      "id": "005-avcam-building-a-camera-app",
+      "title": "AVCam: Building a camera app",
+      "htmlPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/project_html/005-avcam-building-a-camera-app.html",
+      "projectJsonPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/project_json/005-avcam-building-a-camera-app.json",
+      "llmJsonPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/llm_json/005-avcam-building-a-camera-app.json",
+      "markdownPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/markdown/005-avcam-building-a-camera-app.md",
+      "blockCount": 50,
+      "linkCount": 21
+    },
+    {
+      "id": "006-bringing-advanced-speech-to-text-capabilities-to-your-app",
+      "title": "Bringing advanced speech-to-text capabilities to your app",
+      "htmlPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/project_html/006-bringing-advanced-speech-to-text-capabilities-to-your-app.html",
+      "projectJsonPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/project_json/006-bringing-advanced-speech-to-text-capabilities-to-your-app.json",
+      "llmJsonPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/llm_json/006-bringing-advanced-speech-to-text-capabilities-to-your-app.json",
+      "markdownPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/markdown/006-bringing-advanced-speech-to-text-capabilities-to-your-app.md",
+      "blockCount": 2,
+      "linkCount": 1
+    },
+    {
+      "id": "007-building-a-workout-app-for-i-phone-and-i-pad",
+      "title": "Building a workout app for iPhone and iPad",
+      "htmlPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/project_html/007-building-a-workout-app-for-i-phone-and-i-pad.html",
+      "projectJsonPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/project_json/007-building-a-workout-app-for-i-phone-and-i-pad.json",
+      "llmJsonPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/llm_json/007-building-a-workout-app-for-i-phone-and-i-pad.json",
+      "markdownPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/markdown/007-building-a-workout-app-for-i-phone-and-i-pad.md",
+      "blockCount": 5,
+      "linkCount": 3
+    },
+    {
+      "id": "008-building-peer-to-peer-apps",
+      "title": "Building peer-to-peer apps",
+      "htmlPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/project_html/008-building-peer-to-peer-apps.html",
+      "projectJsonPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/project_json/008-building-peer-to-peer-apps.json",
+      "llmJsonPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/llm_json/008-building-peer-to-peer-apps.json",
+      "markdownPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/markdown/008-building-peer-to-peer-apps.md",
+      "blockCount": 75,
+      "linkCount": 31
+    },
+    {
+      "id": "009-building-rich-swift-ui-text-experiences",
+      "title": "Building rich SwiftUI text experiences",
+      "htmlPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/project_html/009-building-rich-swift-ui-text-experiences.html",
+      "projectJsonPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/project_json/009-building-rich-swift-ui-text-experiences.json",
+      "llmJsonPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/llm_json/009-building-rich-swift-ui-text-experiences.json",
+      "markdownPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/markdown/009-building-rich-swift-ui-text-experiences.md",
+      "blockCount": 7,
+      "linkCount": 3
+    },
+    {
+      "id": "010-canyon-crosser-building-a-volumetric-hike-planning-app",
+      "title": "Canyon Crosser: Building a volumetric hike-planning app",
+      "htmlPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/project_html/010-canyon-crosser-building-a-volumetric-hike-planning-app.html",
+      "projectJsonPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/project_json/010-canyon-crosser-building-a-volumetric-hike-planning-app.json",
+      "llmJsonPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/llm_json/010-canyon-crosser-building-a-volumetric-hike-planning-app.json",
+      "markdownPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/markdown/010-canyon-crosser-building-a-volumetric-hike-planning-app.md",
+      "blockCount": 49,
+      "linkCount": 16
+    },
+    {
+      "id": "011-capturing-cinematic-video",
+      "title": "Capturing Cinematic video",
+      "htmlPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/project_html/011-capturing-cinematic-video.html",
+      "projectJsonPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/project_json/011-capturing-cinematic-video.json",
+      "llmJsonPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/llm_json/011-capturing-cinematic-video.json",
+      "markdownPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/markdown/011-capturing-cinematic-video.md",
+      "blockCount": 4,
+      "linkCount": 1
+    },
+    {
+      "id": "012-capturing-spatial-audio-in-your-i-os-app",
+      "title": "Capturing Spatial Audio in your iOS app",
+      "htmlPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/project_html/012-capturing-spatial-audio-in-your-i-os-app.html",
+      "projectJsonPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/project_json/012-capturing-spatial-audio-in-your-i-os-app.json",
+      "llmJsonPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/llm_json/012-capturing-spatial-audio-in-your-i-os-app.json",
+      "markdownPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/markdown/012-capturing-spatial-audio-in-your-i-os-app.md",
+      "blockCount": 4,
+      "linkCount": 1
+    },
+    {
+      "id": "013-code-along-elevating-an-app-with-swift-concurrency",
+      "title": "Code-along: Elevating an app with Swift concurrency",
+      "htmlPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/project_html/013-code-along-elevating-an-app-with-swift-concurrency.html",
+      "projectJsonPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/project_json/013-code-along-elevating-an-app-with-swift-concurrency.json",
+      "llmJsonPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/llm_json/013-code-along-elevating-an-app-with-swift-concurrency.json",
+      "markdownPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/markdown/013-code-along-elevating-an-app-with-swift-concurrency.md",
+      "blockCount": 4,
+      "linkCount": 1
+    },
+    {
+      "id": "014-converting-projected-video-to-apple-projected-media-profile",
+      "title": "Converting projected video to Apple Projected Media Profile",
+      "htmlPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/project_html/014-converting-projected-video-to-apple-projected-media-profile.html",
+      "projectJsonPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/project_json/014-converting-projected-video-to-apple-projected-media-profile.json",
+      "llmJsonPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/llm_json/014-converting-projected-video-to-apple-projected-media-profile.json",
+      "markdownPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/markdown/014-converting-projected-video-to-apple-projected-media-profile.md",
+      "blockCount": 7,
+      "linkCount": 1
+    },
+    {
+      "id": "015-creating-a-seamless-multiview-playback-experience",
+      "title": "Creating a seamless multiview playback experience",
+      "htmlPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/project_html/015-creating-a-seamless-multiview-playback-experience.html",
+      "projectJsonPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/project_json/015-creating-a-seamless-multiview-playback-experience.json",
+      "llmJsonPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/llm_json/015-creating-a-seamless-multiview-playback-experience.json",
+      "markdownPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/markdown/015-creating-a-seamless-multiview-playback-experience.md",
+      "blockCount": 5,
+      "linkCount": 1
+    },
+    {
+      "id": "016-drawing-a-triangle-with-metal-4",
+      "title": "Drawing a triangle with Metal 4",
+      "htmlPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/project_html/016-drawing-a-triangle-with-metal-4.html",
+      "projectJsonPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/project_json/016-drawing-a-triangle-with-metal-4.json",
+      "llmJsonPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/llm_json/016-drawing-a-triangle-with-metal-4.json",
+      "markdownPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/markdown/016-drawing-a-triangle-with-metal-4.md",
+      "blockCount": 79,
+      "linkCount": 47
+    },
+    {
+      "id": "017-editing-spatial-audio-with-an-audio-mix",
+      "title": "Editing Spatial Audio with an audio mix",
+      "htmlPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/project_html/017-editing-spatial-audio-with-an-audio-mix.html",
+      "projectJsonPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/project_json/017-editing-spatial-audio-with-an-audio-mix.json",
+      "llmJsonPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/llm_json/017-editing-spatial-audio-with-an-audio-mix.json",
+      "markdownPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/markdown/017-editing-spatial-audio-with-an-audio-mix.md",
+      "blockCount": 15,
+      "linkCount": 10
+    },
+    {
+      "id": "018-enhancing-your-app-s-privacy-and-security-with-quantum-secure-workflows",
+      "title": "Enhancing your app\u2019s privacy and security with quantum-secure workflows",
+      "htmlPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/project_html/018-enhancing-your-app-s-privacy-and-security-with-quantum-secure-workflows.html",
+      "projectJsonPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/project_json/018-enhancing-your-app-s-privacy-and-security-with-quantum-secure-workflows.json",
+      "llmJsonPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/llm_json/018-enhancing-your-app-s-privacy-and-security-with-quantum-secure-workflows.json",
+      "markdownPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/markdown/018-enhancing-your-app-s-privacy-and-security-with-quantum-secure-workflows.md",
+      "blockCount": 42,
+      "linkCount": 10
+    },
+    {
+      "id": "019-enhancing-your-app-with-machine-learning-based-video-effects",
+      "title": "Enhancing your app with machine learning-based video effects",
+      "htmlPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/project_html/019-enhancing-your-app-with-machine-learning-based-video-effects.html",
+      "projectJsonPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/project_json/019-enhancing-your-app-with-machine-learning-based-video-effects.json",
+      "llmJsonPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/llm_json/019-enhancing-your-app-with-machine-learning-based-video-effects.json",
+      "markdownPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/markdown/019-enhancing-your-app-with-machine-learning-based-video-effects.md",
+      "blockCount": 3,
+      "linkCount": 1
+    },
+    {
+      "id": "020-enhancing-your-custom-text-engine-with-writing-tools",
+      "title": "Enhancing your custom text engine with Writing Tools",
+      "htmlPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/project_html/020-enhancing-your-custom-text-engine-with-writing-tools.html",
+      "projectJsonPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/project_json/020-enhancing-your-custom-text-engine-with-writing-tools.json",
+      "llmJsonPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/llm_json/020-enhancing-your-custom-text-engine-with-writing-tools.json",
+      "markdownPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/markdown/020-enhancing-your-custom-text-engine-with-writing-tools.md",
+      "blockCount": 7,
+      "linkCount": 7
+    },
+    {
+      "id": "021-filtering-traffic-by-url",
+      "title": "Filtering traffic by URL",
+      "htmlPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/project_html/021-filtering-traffic-by-url.html",
+      "projectJsonPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/project_json/021-filtering-traffic-by-url.json",
+      "llmJsonPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/llm_json/021-filtering-traffic-by-url.json",
+      "markdownPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/markdown/021-filtering-traffic-by-url.md",
+      "blockCount": 43,
+      "linkCount": 30
+    },
+    {
+      "id": "022-generate-dynamic-game-content-with-guided-generation-and-tools",
+      "title": "Generate dynamic game content with guided generation and tools",
+      "htmlPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/project_html/022-generate-dynamic-game-content-with-guided-generation-and-tools.html",
+      "projectJsonPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/project_json/022-generate-dynamic-game-content-with-guided-generation-and-tools.json",
+      "llmJsonPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/llm_json/022-generate-dynamic-game-content-with-guided-generation-and-tools.json",
+      "markdownPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/markdown/022-generate-dynamic-game-content-with-guided-generation-and-tools.md",
+      "blockCount": 32,
+      "linkCount": 6
+    },
+    {
+      "id": "023-implementing-a-background-delivery-extension",
+      "title": "Implementing a background delivery extension",
+      "htmlPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/project_html/023-implementing-a-background-delivery-extension.html",
+      "projectJsonPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/project_json/023-implementing-a-background-delivery-extension.json",
+      "llmJsonPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/llm_json/023-implementing-a-background-delivery-extension.json",
+      "markdownPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/markdown/023-implementing-a-background-delivery-extension.md",
+      "blockCount": 9,
+      "linkCount": 9
+    },
+    {
+      "id": "024-implementing-a-store-in-your-app-using-the-store-kit-api",
+      "title": "Implementing a store in your app using the StoreKit API",
+      "htmlPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/project_html/024-implementing-a-store-in-your-app-using-the-store-kit-api.html",
+      "projectJsonPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/project_json/024-implementing-a-store-in-your-app-using-the-store-kit-api.json",
+      "llmJsonPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/llm_json/024-implementing-a-store-in-your-app-using-the-store-kit-api.json",
+      "markdownPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/markdown/024-implementing-a-store-in-your-app-using-the-store-kit-api.md",
+      "blockCount": 15,
+      "linkCount": 8
+    },
+    {
+      "id": "025-landmarks-applying-a-background-extension-effect",
+      "title": "Landmarks: Applying a background extension effect",
+      "htmlPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/project_html/025-landmarks-applying-a-background-extension-effect.html",
+      "projectJsonPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/project_json/025-landmarks-applying-a-background-extension-effect.json",
+      "llmJsonPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/llm_json/025-landmarks-applying-a-background-extension-effect.json",
+      "markdownPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/markdown/025-landmarks-applying-a-background-extension-effect.md",
+      "blockCount": 21,
+      "linkCount": 4
+    },
+    {
+      "id": "026-landmarks-building-an-app-with-liquid-glass",
+      "title": "Landmarks: Building an app with Liquid Glass",
+      "htmlPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/project_html/026-landmarks-building-an-app-with-liquid-glass.html",
+      "projectJsonPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/project_json/026-landmarks-building-an-app-with-liquid-glass.json",
+      "llmJsonPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/llm_json/026-landmarks-building-an-app-with-liquid-glass.json",
+      "markdownPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/markdown/026-landmarks-building-an-app-with-liquid-glass.md",
+      "blockCount": 28,
+      "linkCount": 13
+    },
+    {
+      "id": "027-landmarks-displaying-custom-activity-badges",
+      "title": "Landmarks: Displaying custom activity badges",
+      "htmlPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/project_html/027-landmarks-displaying-custom-activity-badges.html",
+      "projectJsonPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/project_json/027-landmarks-displaying-custom-activity-badges.json",
+      "llmJsonPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/llm_json/027-landmarks-displaying-custom-activity-badges.json",
+      "markdownPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/markdown/027-landmarks-displaying-custom-activity-badges.md",
+      "blockCount": 19,
+      "linkCount": 9
+    },
+    {
+      "id": "028-landmarks-extending-horizontal-scrolling-under-a-sidebar-or-inspector",
+      "title": "Landmarks: Extending horizontal scrolling under a sidebar or inspector",
+      "htmlPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/project_html/028-landmarks-extending-horizontal-scrolling-under-a-sidebar-or-inspector.html",
+      "projectJsonPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/project_json/028-landmarks-extending-horizontal-scrolling-under-a-sidebar-or-inspector.json",
+      "llmJsonPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/llm_json/028-landmarks-extending-horizontal-scrolling-under-a-sidebar-or-inspector.json",
+      "markdownPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/markdown/028-landmarks-extending-horizontal-scrolling-under-a-sidebar-or-inspector.md",
+      "blockCount": 7,
+      "linkCount": 2
+    },
+    {
+      "id": "029-landmarks-refining-the-system-provided-liquid-glass-effect-in-toolbars",
+      "title": "Landmarks: Refining the system provided Liquid Glass effect in toolbars",
+      "htmlPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/project_html/029-landmarks-refining-the-system-provided-liquid-glass-effect-in-toolbars.html",
+      "projectJsonPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/project_json/029-landmarks-refining-the-system-provided-liquid-glass-effect-in-toolbars.json",
+      "llmJsonPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/llm_json/029-landmarks-refining-the-system-provided-liquid-glass-effect-in-toolbars.json",
+      "markdownPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/markdown/029-landmarks-refining-the-system-provided-liquid-glass-effect-in-toolbars.md",
+      "blockCount": 8,
+      "linkCount": 2
+    },
+    {
+      "id": "030-language-introspector",
+      "title": "Language Introspector",
+      "htmlPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/project_html/030-language-introspector.html",
+      "projectJsonPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/project_json/030-language-introspector.json",
+      "llmJsonPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/llm_json/030-language-introspector.json",
+      "markdownPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/markdown/030-language-introspector.md",
+      "blockCount": 2,
+      "linkCount": 1
+    },
+    {
+      "id": "031-localizing-landmarks",
+      "title": "Localizing Landmarks",
+      "htmlPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/project_html/031-localizing-landmarks.html",
+      "projectJsonPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/project_json/031-localizing-landmarks.json",
+      "llmJsonPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/llm_json/031-localizing-landmarks.json",
+      "markdownPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/markdown/031-localizing-landmarks.md",
+      "blockCount": 3,
+      "linkCount": 2
+    },
+    {
+      "id": "032-logging-symptoms-associated-with-a-medication",
+      "title": "Logging symptoms associated with a medication",
+      "htmlPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/project_html/032-logging-symptoms-associated-with-a-medication.html",
+      "projectJsonPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/project_json/032-logging-symptoms-associated-with-a-medication.json",
+      "llmJsonPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/llm_json/032-logging-symptoms-associated-with-a-medication.json",
+      "markdownPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/markdown/032-logging-symptoms-associated-with-a-medication.md",
+      "blockCount": 9,
+      "linkCount": 3
+    },
+    {
+      "id": "033-managing-location-based-reminders",
+      "title": "Managing location-based reminders",
+      "htmlPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/project_html/033-managing-location-based-reminders.html",
+      "projectJsonPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/project_json/033-managing-location-based-reminders.json",
+      "llmJsonPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/llm_json/033-managing-location-based-reminders.json",
+      "markdownPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/markdown/033-managing-location-based-reminders.md",
+      "blockCount": 52,
+      "linkCount": 31
+    },
+    {
+      "id": "034-optimizing-home-electricity-usage",
+      "title": "Optimizing home electricity usage",
+      "htmlPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/project_html/034-optimizing-home-electricity-usage.html",
+      "projectJsonPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/project_json/034-optimizing-home-electricity-usage.json",
+      "llmJsonPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/llm_json/034-optimizing-home-electricity-usage.json",
+      "markdownPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/markdown/034-optimizing-home-electricity-usage.md",
+      "blockCount": 2,
+      "linkCount": 1
+    },
+    {
+      "id": "035-performing-fast-account-creation-with-passkeys",
+      "title": "Performing fast account creation with passkeys",
+      "htmlPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/project_html/035-performing-fast-account-creation-with-passkeys.html",
+      "projectJsonPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/project_json/035-performing-fast-account-creation-with-passkeys.json",
+      "llmJsonPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/llm_json/035-performing-fast-account-creation-with-passkeys.json",
+      "markdownPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/markdown/035-performing-fast-account-creation-with-passkeys.md",
+      "blockCount": 5,
+      "linkCount": 1
+    },
+    {
+      "id": "036-petite-asteroids-building-a-volumetric-vision-os-game",
+      "title": "Petite Asteroids: Building a volumetric visionOS game",
+      "htmlPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/project_html/036-petite-asteroids-building-a-volumetric-vision-os-game.html",
+      "projectJsonPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/project_json/036-petite-asteroids-building-a-volumetric-vision-os-game.json",
+      "llmJsonPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/llm_json/036-petite-asteroids-building-a-volumetric-vision-os-game.json",
+      "markdownPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/markdown/036-petite-asteroids-building-a-volumetric-vision-os-game.md",
+      "blockCount": 75,
+      "linkCount": 19
+    },
+    {
+      "id": "037-playing-immersive-media-with-avkit",
+      "title": "Playing immersive media with AVKit",
+      "htmlPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/project_html/037-playing-immersive-media-with-avkit.html",
+      "projectJsonPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/project_json/037-playing-immersive-media-with-avkit.json",
+      "llmJsonPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/llm_json/037-playing-immersive-media-with-avkit.json",
+      "markdownPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/markdown/037-playing-immersive-media-with-avkit.md",
+      "blockCount": 2,
+      "linkCount": 1
+    },
+    {
+      "id": "038-playing-immersive-media-with-reality-kit",
+      "title": "Playing immersive media with RealityKit",
+      "htmlPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/project_html/038-playing-immersive-media-with-reality-kit.html",
+      "projectJsonPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/project_json/038-playing-immersive-media-with-reality-kit.json",
+      "llmJsonPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/llm_json/038-playing-immersive-media-with-reality-kit.json",
+      "markdownPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/markdown/038-playing-immersive-media-with-reality-kit.md",
+      "blockCount": 37,
+      "linkCount": 19
+    },
+    {
+      "id": "039-presenting-images-in-reality-kit",
+      "title": "Presenting images in RealityKit",
+      "htmlPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/project_html/039-presenting-images-in-reality-kit.html",
+      "projectJsonPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/project_json/039-presenting-images-in-reality-kit.json",
+      "llmJsonPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/llm_json/039-presenting-images-in-reality-kit.json",
+      "markdownPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/markdown/039-presenting-images-in-reality-kit.md",
+      "blockCount": 41,
+      "linkCount": 12
+    },
+    {
+      "id": "040-recognizing-tables-within-a-document",
+      "title": "Recognizing tables within a document",
+      "htmlPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/project_html/040-recognizing-tables-within-a-document.html",
+      "projectJsonPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/project_json/040-recognizing-tables-within-a-document.json",
+      "llmJsonPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/llm_json/040-recognizing-tables-within-a-document.json",
+      "markdownPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/markdown/040-recognizing-tables-within-a-document.md",
+      "blockCount": 38,
+      "linkCount": 10
+    },
+    {
+      "id": "041-rendering-hover-effects-in-metal-immersive-apps",
+      "title": "Rendering hover effects in Metal immersive apps",
+      "htmlPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/project_html/041-rendering-hover-effects-in-metal-immersive-apps.html",
+      "projectJsonPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/project_json/041-rendering-hover-effects-in-metal-immersive-apps.json",
+      "llmJsonPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/llm_json/041-rendering-hover-effects-in-metal-immersive-apps.json",
+      "markdownPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/markdown/041-rendering-hover-effects-in-metal-immersive-apps.md",
+      "blockCount": 62,
+      "linkCount": 10
+    },
+    {
+      "id": "042-scheduling-an-alarm-with-alarm-kit",
+      "title": "Scheduling an alarm with AlarmKit",
+      "htmlPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/project_html/042-scheduling-an-alarm-with-alarm-kit.html",
+      "projectJsonPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/project_json/042-scheduling-an-alarm-with-alarm-kit.json",
+      "llmJsonPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/llm_json/042-scheduling-an-alarm-with-alarm-kit.json",
+      "markdownPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/markdown/042-scheduling-an-alarm-with-alarm-kit.md",
+      "blockCount": 41,
+      "linkCount": 31
+    },
+    {
+      "id": "043-searching-displaying-and-navigating-to-places",
+      "title": "Searching, displaying, and navigating to places",
+      "htmlPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/project_html/043-searching-displaying-and-navigating-to-places.html",
+      "projectJsonPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/project_json/043-searching-displaying-and-navigating-to-places.json",
+      "llmJsonPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/llm_json/043-searching-displaying-and-navigating-to-places.json",
+      "markdownPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/markdown/043-searching-displaying-and-navigating-to-places.md",
+      "blockCount": 2,
+      "linkCount": 1
+    },
+    {
+      "id": "044-supporting-real-time-ml-inference-on-the-cpu",
+      "title": "Supporting real-time ML inference on the CPU",
+      "htmlPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/project_html/044-supporting-real-time-ml-inference-on-the-cpu.html",
+      "projectJsonPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/project_json/044-supporting-real-time-ml-inference-on-the-cpu.json",
+      "llmJsonPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/llm_json/044-supporting-real-time-ml-inference-on-the-cpu.json",
+      "markdownPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/markdown/044-supporting-real-time-ml-inference-on-the-cpu.md",
+      "blockCount": 2,
+      "linkCount": 1
+    },
+    {
+      "id": "045-synchronizing-group-gameplay-with-tabletop-kit",
+      "title": "Synchronizing group gameplay with TabletopKit",
+      "htmlPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/project_html/045-synchronizing-group-gameplay-with-tabletop-kit.html",
+      "projectJsonPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/project_json/045-synchronizing-group-gameplay-with-tabletop-kit.json",
+      "llmJsonPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/llm_json/045-synchronizing-group-gameplay-with-tabletop-kit.json",
+      "markdownPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/markdown/045-synchronizing-group-gameplay-with-tabletop-kit.md",
+      "blockCount": 31,
+      "linkCount": 14
+    },
+    {
+      "id": "046-tracking-accessories-in-volumetric-windows",
+      "title": "Tracking accessories in volumetric windows",
+      "htmlPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/project_html/046-tracking-accessories-in-volumetric-windows.html",
+      "projectJsonPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/project_json/046-tracking-accessories-in-volumetric-windows.json",
+      "llmJsonPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/llm_json/046-tracking-accessories-in-volumetric-windows.json",
+      "markdownPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/markdown/046-tracking-accessories-in-volumetric-windows.md",
+      "blockCount": 27,
+      "linkCount": 20
+    },
+    {
+      "id": "047-tracking-a-handheld-accessory-as-a-virtual-sculpting-tool",
+      "title": "Tracking a handheld accessory as a virtual sculpting tool",
+      "htmlPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/project_html/047-tracking-a-handheld-accessory-as-a-virtual-sculpting-tool.html",
+      "projectJsonPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/project_json/047-tracking-a-handheld-accessory-as-a-virtual-sculpting-tool.json",
+      "llmJsonPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/llm_json/047-tracking-a-handheld-accessory-as-a-virtual-sculpting-tool.json",
+      "markdownPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/markdown/047-tracking-a-handheld-accessory-as-a-virtual-sculpting-tool.md",
+      "blockCount": 4,
+      "linkCount": 1
+    },
+    {
+      "id": "048-understanding-store-kit-workflows",
+      "title": "Understanding StoreKit workflows",
+      "htmlPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/project_html/048-understanding-store-kit-workflows.html",
+      "projectJsonPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/project_json/048-understanding-store-kit-workflows.json",
+      "llmJsonPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/llm_json/048-understanding-store-kit-workflows.json",
+      "markdownPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/markdown/048-understanding-store-kit-workflows.md",
+      "blockCount": 14,
+      "linkCount": 3
+    }
+  ]
+}

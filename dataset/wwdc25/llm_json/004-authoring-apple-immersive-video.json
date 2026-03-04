@@ -1,0 +1,45 @@
+{
+  "id": "004-authoring-apple-immersive-video",
+  "title": "Authoring Apple Immersive Video",
+  "projectUrl": "https://developer.apple.com/documentation/immersivemediasupport/authoring-apple-immersive-video",
+  "role": "sampleCode",
+  "platforms": [
+    "macOS",
+    "Xcode"
+  ],
+  "abstract": "Prepare and package immersive video content for delivery.",
+  "source": {
+    "htmlPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/project_html/004-authoring-apple-immersive-video.html",
+    "projectJsonPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/project_json/004-authoring-apple-immersive-video.json",
+    "htmlNote": "HTML file is JavaScript shell; content derived from project_json."
+  },
+  "blocks": [
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Overview"
+    },
+    {
+      "type": "aside",
+      "style": "Note",
+      "text": "This sample code project is associated with WWDC25 session 403: Learn about Apple Immersive Video technologies."
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "Configure the sample code project"
+    },
+    {
+      "type": "paragraph",
+      "text": "Running this sample requires downloading a zip file that contains an example QuickTime movie and supporting content. When the download completes, expand the zip file."
+    },
+    {
+      "type": "paragraph",
+      "text": "To run the app in Xcode, choose Product > Scheme > Edit Scheme, and update the command-line argument paths to reference the downloaded files:"
+    }
+  ],
+  "links": [
+    "https://developer.apple.com/videos/play/wwdc2025/403",
+    "https://devstreaming-cdn.apple.com/videos/streaming/examples/immersive-media/AIV/Apple_Immersive_Video_Beach.zip"
+  ]
+}

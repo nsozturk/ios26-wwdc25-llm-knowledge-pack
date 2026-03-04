@@ -1,0 +1,244 @@
+{
+  "id": "042-scheduling-an-alarm-with-alarm-kit",
+  "title": "Scheduling an alarm with AlarmKit",
+  "projectUrl": "https://developer.apple.com/documentation/alarmkit/scheduling-an-alarm-with-alarmkit",
+  "role": "sampleCode",
+  "platforms": [
+    "iOS",
+    "iPadOS",
+    "Mac Catalyst",
+    "Xcode"
+  ],
+  "abstract": "Create prominent alerts at specified dates for your iOS app.",
+  "source": {
+    "htmlPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/project_html/042-scheduling-an-alarm-with-alarm-kit.html",
+    "projectJsonPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/project_json/042-scheduling-an-alarm-with-alarm-kit.json",
+    "htmlNote": "HTML file is JavaScript shell; content derived from project_json."
+  },
+  "blocks": [
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Overview"
+    },
+    {
+      "type": "paragraph",
+      "text": "An alarm is an alert that presents at a pre-determined time based on a schedule or after a countdown. It overrides both a device\u2019s focus and silent mode, if necessary."
+    },
+    {
+      "type": "paragraph",
+      "text": "This sample project uses AlarmKit to create and manage different types of alarms. In this app people can create and manage:"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "which alert only once at a specified time in the future.",
+        "which alert with a weekly cadence.",
+        "which alert after a countdown, and start immediately."
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "This project also includes a widget extension for setting up the custom countdown Live Activity associated with an alarm."
+    },
+    {
+      "type": "aside",
+      "style": "Note",
+      "text": "This sample code project is associated with WWDC25 session 230: Wake up to the AlarmKit API."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Authorize the app to schedule alarms"
+    },
+    {
+      "type": "paragraph",
+      "text": "This sample prompts people to authorize the app to allow AlarmKit to schedule alarms and create alerts by calling requestAuthorization() on AlarmManager. Otherwise, when a person adds their first alarm, AlarmKit automatically requests this authorization on behalf of the app, before scheduling the alarm. If this sample doesn\u2019t get this authorization, then any alarm created by the app isn\u2019t scheduled and subsequently doesn\u2019t alert."
+    },
+    {
+      "type": "code",
+      "syntax": "swift",
+      "code": "do {\n    let state = try await alarmManager.requestAuthorization()\n    return state == .authorized\n} catch {\n    print(\"Error occurred while requesting authorization: \\(error)\")\n    return false\n}"
+    },
+    {
+      "type": "paragraph",
+      "text": "The sample includes the NSAlarmKitUsageDescription key in the app\u2019s Info.plist with a descriptive string explaining why it schedules alarms. This string appears in the system prompt when requesting authorization, in this sample the string is:"
+    },
+    {
+      "type": "code",
+      "syntax": "None",
+      "code": "We'll schedule alerts for alarms you create within our app."
+    },
+    {
+      "type": "paragraph",
+      "text": "If the NSAlarmKitUsageDescription key is missing or its value is an empty string, apps can\u2019t schedule alarms with AlarmKit."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Create the alarm schedule"
+    },
+    {
+      "type": "paragraph",
+      "text": "The sample app creates an alarm with either, or both, a countdown duration and a schedule, based on the options a person sets."
+    },
+    {
+      "type": "paragraph",
+      "text": "Alarm.CountdownDuration uses the selected TimeInterval for the pre-alert countdown, which displays the alert when the countdown reaches 0."
+    },
+    {
+      "type": "paragraph",
+      "text": "Alarm.Schedule enables people to set a one-time alarm, or configure a weekly schedule. For single-occurrence alarms, the repeats property is set to Alarm.Schedule.Relative.Recurrence.never. For recurring alarms, the repeats property is set to Alarm.Schedule.Relative.Recurrence.weekly(_:) with an associated array Locale.Weekday, indicating the days of the week the alarm alerts."
+    },
+    {
+      "type": "code",
+      "syntax": "swift",
+      "code": "let time = Alarm.Schedule.Relative.Time(hour: hour, minute: minute)\nreturn .relative(.init(\n    time: time,\n    repeats: weekdays.isEmpty ? .never : .weekly(Array(weekdays))\n))"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Configure the alarm\u2019s UI attributes"
+    },
+    {
+      "type": "paragraph",
+      "text": "AlarmKit provides a presentation for each of the three alarm states - AlarmPresentation.Alert, AlarmPresentation.Countdown, and AlarmPresentation.Paused. Because Countdown and Paused are optional presentations, this sample doesn\u2019t use them if the alarm only has an Alert state."
+    },
+    {
+      "type": "code",
+      "syntax": "swift",
+      "code": "let alertContent = AlarmPresentation.Alert(title: userInput.localizedLabel,\n        stopButton: .stopButton,\n        secondaryButton: secondaryButton,\n        secondaryButtonBehavior: secondaryButtonBehavior)\n\nguard userInput.countdownDuration != nil else {\n    // An alarm without countdown specifies only an alert state.\n    return AlarmPresentation(alert: alertContent)\n}\n\n// With countdown enabled, provide a presentation for both a countdown and paused state.\nlet countdownContent = AlarmPresentation.Countdown(title: userInput.localizedLabel,\n        pauseButton: .pauseButton)\n\nlet pausedContent = AlarmPresentation.Paused(title: \"Paused\",\n        resumeButton: .resumeButton)\n\nreturn AlarmPresentation(alert: alertContent, countdown: countdownContent, paused: pausedContent)"
+    },
+    {
+      "type": "paragraph",
+      "text": "Alongside the stopButton, the sample includes another action button in the alerting UI. This action depends on secondaryButton and secondaryButtonBehavior."
+    },
+    {
+      "type": "code",
+      "syntax": "swift",
+      "code": "var secondaryButtonBehavior: AlarmPresentation.Alert.SecondaryButtonBehavior? {\n    switch selectedSecondaryButton {\n    case .none: nil\n    case .countdown: .countdown\n    case .openApp: .custom\n    }\n}"
+    },
+    {
+      "type": "paragraph",
+      "text": "When the secondaryButtonBehavior property is set to AlarmPresentation.Alert.SecondaryButtonBehavior.countdown, the secondary button is a Repeat action, which re-triggers the alarm after a certain TimeInterval, as specified in postAlert. If the secondaryButtonBehavior is set to AlarmPresentation.Alert.SecondaryButtonBehavior.custom, the alarm alert displays an Open action to launch the app."
+    },
+    {
+      "type": "code",
+      "syntax": "swift",
+      "code": "let secondaryButton: AlarmButton? = switch secondaryButtonBehavior {\n    case .countdown: .repeatButton\n    case .custom: .openAppButton\n    default: nil\n}"
+    },
+    {
+      "type": "aside",
+      "style": "Note",
+      "text": "The system forwards the alert presentation to a paired watch (if any) to notify people when an alarm is alerting."
+    },
+    {
+      "type": "paragraph",
+      "text": "The content for these presentations is wrapped into ActivityAttributes, along with tintColor, and metadata. The tint color associates the alarms with the sample app and also differentiates them from other app\u2019s alarms on the person\u2019s device."
+    },
+    {
+      "type": "code",
+      "syntax": "swift",
+      "code": "let attributes = AlarmAttributes(presentation: alarmPresentation(with: userInput),\n        metadata: CookingData(),\n        tintColor: Color.blue)"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Schedule the configured alarm"
+    },
+    {
+      "type": "paragraph",
+      "text": "The sample uses a unique identifier to track alarms registered with AlarmKit. The sample manages and updates alarm states, such as pause(id:) and cancel(id:), using this identifier."
+    },
+    {
+      "type": "paragraph",
+      "text": "When a person taps the button in the alerting UI, the AlarmManager automatically handles stop or countdown functionalities, depending on the button type."
+    },
+    {
+      "type": "aside",
+      "style": "Tip",
+      "text": "You can add additional actions for each button type using App Intents, which you can configure using AlarmManager.AlarmConfiguration."
+    },
+    {
+      "type": "code",
+      "syntax": "swift",
+      "code": "let id = UUID()\nlet alarmConfiguration = AlarmConfiguration(countdownDuration: userInput.countdownDuration,\n        schedule: userInput.schedule,\n        attributes: attributes,\n        stopIntent: StopIntent(alarmID: id.uuidString),\n        secondaryIntent: secondaryIntent(alarmID: id, userInput: userInput))"
+    },
+    {
+      "type": "paragraph",
+      "text": "This sample creates the alarm ID and AlarmManager.AlarmConfiguration and schedules the alarm with AlarmManager."
+    },
+    {
+      "type": "code",
+      "syntax": "swift",
+      "code": "let alarm = try await alarmManager.schedule(id: id, configuration: alarmConfiguration)"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Observe state changes on the alarms"
+    },
+    {
+      "type": "paragraph",
+      "text": "At initialization, the ViewModel subscribes to alarm events from shared. This enables the sample app to have the latest state of an alarm even if the alarm state updated while the sample app isn\u2019t running."
+    },
+    {
+      "type": "code",
+      "syntax": "swift",
+      "code": "Task {\n    for await incomingAlarms in alarmManager.alarmUpdates {\n        updateAlarmState(with: incomingAlarms)\n    }\n}"
+    },
+    {
+      "type": "aside",
+      "style": "Note",
+      "text": "An Alarm that\u2019s not included in the alarmUpdates asynchronous stream is no longer scheduled with AlarmKit."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Create a Widget Extension for Live Activities"
+    },
+    {
+      "type": "paragraph",
+      "text": "The sample app adds a widget extension target to customize non-alerting presentations in the Dynamic Island, Lock Screen, and StandBy. The widget extension receives the same AlarmAttributes structure that you provide to shared when scheduling alarms. It includes the metadata provided in the Configure the alarm\u2019s UI attributes section above."
+    },
+    {
+      "type": "aside",
+      "style": "Important",
+      "text": "AlarmKit expects a widget extension if an app supports a countdown presentation. Otherwise, the system may unexpectedly dismiss alarms and fail to alert. For more information, see ActivityKit."
+    }
+  ],
+  "links": [
+    "#Configure-the-alarms-UI-attributes",
+    "https://developer.apple.com/documentation/ActivityKit",
+    "https://developer.apple.com/documentation/ActivityKit/ActivityAttributes",
+    "https://developer.apple.com/documentation/AppIntents",
+    "https://developer.apple.com/documentation/BundleResources/Information-Property-List/NSAlarmKitUsageDescription",
+    "https://developer.apple.com/documentation/alarmkit/alarm",
+    "https://developer.apple.com/documentation/alarmkit/alarm/countdownduration-swift.struct",
+    "https://developer.apple.com/documentation/alarmkit/alarm/countdownduration-swift.struct/postalert",
+    "https://developer.apple.com/documentation/alarmkit/alarm/schedule-swift.enum",
+    "https://developer.apple.com/documentation/alarmkit/alarm/schedule-swift.enum/relative/recurrence/never",
+    "https://developer.apple.com/documentation/alarmkit/alarm/schedule-swift.enum/relative/recurrence/weekly(_:)",
+    "https://developer.apple.com/documentation/alarmkit/alarm/schedule-swift.enum/relative/repeats",
+    "https://developer.apple.com/documentation/alarmkit/alarmattributes",
+    "https://developer.apple.com/documentation/alarmkit/alarmattributes/metadata",
+    "https://developer.apple.com/documentation/alarmkit/alarmattributes/tintcolor",
+    "https://developer.apple.com/documentation/alarmkit/alarmmanager",
+    "https://developer.apple.com/documentation/alarmkit/alarmmanager/alarmconfiguration",
+    "https://developer.apple.com/documentation/alarmkit/alarmmanager/alarmupdates-swift.property",
+    "https://developer.apple.com/documentation/alarmkit/alarmmanager/cancel(id:)",
+    "https://developer.apple.com/documentation/alarmkit/alarmmanager/pause(id:)",
+    "https://developer.apple.com/documentation/alarmkit/alarmmanager/requestauthorization()",
+    "https://developer.apple.com/documentation/alarmkit/alarmmanager/shared",
+    "https://developer.apple.com/documentation/alarmkit/alarmpresentation/alert-swift.struct",
+    "https://developer.apple.com/documentation/alarmkit/alarmpresentation/alert-swift.struct/secondarybutton",
+    "https://developer.apple.com/documentation/alarmkit/alarmpresentation/alert-swift.struct/secondarybuttonbehavior-swift.enum/countdown",
+    "https://developer.apple.com/documentation/alarmkit/alarmpresentation/alert-swift.struct/secondarybuttonbehavior-swift.enum/custom",
+    "https://developer.apple.com/documentation/alarmkit/alarmpresentation/alert-swift.struct/secondarybuttonbehavior-swift.property",
+    "https://developer.apple.com/documentation/alarmkit/alarmpresentation/alert-swift.struct/stopbutton",
+    "https://developer.apple.com/documentation/alarmkit/alarmpresentation/countdown-swift.struct",
+    "https://developer.apple.com/documentation/alarmkit/alarmpresentation/paused-swift.struct",
+    "https://developer.apple.com/wwdc25/230"
+  ]
+}

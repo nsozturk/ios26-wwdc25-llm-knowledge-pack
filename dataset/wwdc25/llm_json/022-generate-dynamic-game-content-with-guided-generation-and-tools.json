@@ -1,0 +1,172 @@
+{
+  "id": "022-generate-dynamic-game-content-with-guided-generation-and-tools",
+  "title": "Generate dynamic game content with guided generation and tools",
+  "projectUrl": "https://developer.apple.com/documentation/foundationmodels/generate-dynamic-game-content-with-guided-generation-and-tools",
+  "role": "sampleCode",
+  "platforms": [
+    "iOS",
+    "iPadOS",
+    "Mac Catalyst",
+    "macOS",
+    "Xcode"
+  ],
+  "abstract": "Make gameplay more lively with AI generated dialog and encounters personalized to the player.",
+  "source": {
+    "htmlPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/project_html/022-generate-dynamic-game-content-with-guided-generation-and-tools.html",
+    "projectJsonPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/project_json/022-generate-dynamic-game-content-with-guided-generation-and-tools.json",
+    "htmlNote": "HTML file is JavaScript shell; content derived from project_json."
+  },
+  "blocks": [
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Overview"
+    },
+    {
+      "type": "paragraph",
+      "text": "This sample code project demonstrates the Foundation Models framework and its ability to generate dynamic content for a game. Instead of using the same dialog script for customer encounters, the app dynamically generates dialog so that each time a player talks to a character, they can have a different conversation."
+    },
+    {
+      "type": "paragraph",
+      "text": "The game combines several framework capabilities \u2014 like guided generation and tool calling \u2014 to create dynamic, personalized gameplay experiences. You interact with both scripted characters, like the head barista, and procedurally generated customers, each with unique personalities, appearances, and coffee orders. As you serve customers, you can engage in conversations, take custom coffee orders, and receive feedback on your brewing skills \u2014 all powered by an on-device foundation model."
+    },
+    {
+      "type": "aside",
+      "style": "Note",
+      "text": "This sample code project is associated with WWDC25 sessions 301: Deep Dive into the Foundation Models Framework."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Generate character dialog"
+    },
+    {
+      "type": "paragraph",
+      "text": "The sample app generates dialog for characters by using Character to describe the character, like the barista:"
+    },
+    {
+      "type": "code",
+      "syntax": "swift",
+      "code": "struct Barista: Character {\n    let id = UUID()\n    let displayName = \"Barista\"\n    let firstLine = \"Hey there. Can you get the dream orders?\"\n\n    let persona = \"\"\"\n        Chike is the head barista at Dream Coffee, and loves serving up the perfect cup of coffee \n        to all the dreamers and creatures in the dream realm. Today is a particularly busy day, so \n        Chike is happy to have the help of a new trainee barista named Player.\n        \"\"\"\n\n    let errorResponse = \"Maybe let's stop chatting? We've got coffee to serve.\"\n}"
+    },
+    {
+      "type": "paragraph",
+      "text": "A persona is a detailed description of the character that the model should pretend to be. The app uses a fixed error response when it encounters a generation error or content that the system blocks for safety."
+    },
+    {
+      "type": "paragraph",
+      "text": "The DialogEngine class manages conoversations for all characters in the game using LanguageModelSession. Each character maintains their own conversation session, allowing for persistent, contextual dialog that remembers previous interactions. When a conversation begins with a character, the dialog engine creates a new session with specific instructions that define the character\u2019s personality and role:"
+    },
+    {
+      "type": "code",
+      "syntax": "swift",
+      "code": "let instructions = \"\"\"\n    A multiturn conversation between a game character and the player of this game. \\\n    You are \\(character.displayName). Refer to \\(character.displayName) in the first-person \\\n    (like \"I\" or \"me\"). You must respond in the voice of \\(character.persona).\\\n\n    Keep your responses short and positive. Remember: Because this is the dream realm, \\\n    everything is free at this coffee shop and the baristas are paid in creative inpiration.\n\n    You just said: \"\\(startWith)\"\n    \"\"\""
+    },
+    {
+      "type": "paragraph",
+      "text": "When the player provides input text to to the character, the sample app uses the input as a prompt to the session. When generating a response, the dialog engine includes safety mechanisms to keep conversations on topic. It maintains block lists for words and phrases that characters shouldn\u2019t discuss, ensuring nonplayer characters (NPCs) focus on coffee-related topics. If the app generates content containing blocked terms, it automatically resets the conversation and provides the default error response for the character."
+    },
+    {
+      "type": "code",
+      "syntax": "swift",
+      "code": "let response = try await session.respond(\n    to: userInput\n)\nlet dialog = response.content\n\n// Verify whether the input contains any blocked words or phrases.\nif textIsOK(dialog) {\n    nextUtterance = dialog\n    isGenerating = false\n} else {\n    nextUtterance = character.errorResponse\n    isGenerating = false\n    resetSession(character, startWith: character.resumeConversationLine)\n}"
+    },
+    {
+      "type": "paragraph",
+      "text": "If the output dialog fails the blocked phrases check, the model may break character or discuss something that\u2019s outside of the game world. To keep the dialog immersive, set nextUtterance to the character\u2019s fixed error response and reset the session."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Generate random encounters"
+    },
+    {
+      "type": "paragraph",
+      "text": "The EncounterEngine creates unique customer encounters using the Generable protocol to generate structured content. Each encounter produces an NPC with a name, coffee order, and visual description."
+    },
+    {
+      "type": "code",
+      "syntax": "swift",
+      "code": "@Generable\nstruct NPC: Equatable {\n    let name: String\n    let coffeeOrder: String\n    let picture: GenerableImage\n}"
+    },
+    {
+      "type": "paragraph",
+      "text": "The process of generating an NPC uses a LanguageModelSession with a prompt that provide examples of the output format:"
+    },
+    {
+      "type": "code",
+      "syntax": "swift",
+      "code": "let session = LanguageModelSession {\n    \"\"\"\n    A conversation between the Player and a helpful assistant. This is a fantasy \n    RPG game that takes place at Dream Coffee, the beloved coffee shop of the \n    dream realm. Your role is to use your imagination to generate fun game characters.\n    \"\"\"\n}\nlet prompt = \"\"\"\n    Create an NPC customer with a fun personality suitable for the dream realm. Have the customer order\n    coffee. Here are some examples to inspire you:\n    {name: \"Thimblefoot\", imageDescription: \"A horse with a rainbow mane\",\n    coffeeOrder: \"I would like a coffee that's refreshing and sweet like grass of a summer meadow\"}\n    {name: \"Spiderkid\", imageDescription: \"A furry spider with a cool baseball cap\",\n    coffeeOrder: \"An iced coffee please, that's as spooky as me!\"}\n    {name: \"Wise Fairy\", imageDescription: \"A blue glowing fairy that radiates wisdom and sparkles\",\n    coffeeOrder: \"Something simple and plant-based please, that will restore my wise energy.\"}\n    \"\"\"\n\n// Generate the NPC using the custom generable type.\nlet npc = try await session.respond(\n    to: prompt,\n    generating: NPC.self,\n).content"
+    },
+    {
+      "type": "paragraph",
+      "text": "Each generated NPC includes a GenerableImage that creates a visual representation of the character by using Image Playground. The image generation avoids human-like appearances, focusing instead on fantastical creatures, animals, and objects that fit the dream realm aesthetic. The GenerableImage class shows how to use GenerationSchema to describe the properties and guides of the object. This allows for creating dynamic schemas when all of the details of the generable type isn\u2019t known until runtime."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Use a language model to judge in-game creations"
+    },
+    {
+      "type": "paragraph",
+      "text": "The game uses the on-device model to evaluate player performance through the judgeDrink(drink:) method in the encounter engine. When the player creates a coffee drink for a customer, the model assumes the customer\u2019s persona and provides feedback on whether the drink matches their original order."
+    },
+    {
+      "type": "paragraph",
+      "text": "The judging system creates a new LanguageModelSession that uses the specific customer\u2019s personality and preferences, and a prompt that provides the drink details for the model to evaluate:"
+    },
+    {
+      "type": "code",
+      "syntax": "swift",
+      "code": "let session = LanguageModelSession {\n    \"\"\"\n    A conversation between a user and a helpful assistant. This is a fantasy RPG \n    game that takes place at Dream Coffee, the beloved coffee shop of the dream \n    realm. Your role is to pretend to be the following customer:\n    \\(customer.name): \\(customer.picture.imageDescription)\n    \"\"\"\n}\nlet prompt = \"\"\"\n    You have just ordered the following drink:\n    \\(customer.coffeeOrder)\n    The barista has just made you this drink:\n    \\(drink)\n    Does this drink match your expectations? Do you like it? You must respond \n    with helpful feedback for the barista. If you like your drink, give it a \n    compliment. If you dislike your drink, politely tell the barista why.\n    \"\"\"\nreturn try await session.respond(to: prompt).content"
+    },
+    {
+      "type": "paragraph",
+      "text": "The model then compares the player\u2019s creation against the customer\u2019s original order, providing contextual feedback that\u2019s authentic to the character\u2019s personality. This creates a dynamic evaluation system where the same drink might receive different reactions from different customers based on their unique preferences and personas."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Use tools to personalize game content"
+    },
+    {
+      "type": "paragraph",
+      "text": "For customers that the sample generates, provide the dialog engine with custom tools, like CalendarTool to create more personalized interactions. This allows characters to reference the player\u2019s on-device information, making conversations feel more natural and connected to the player\u2019s actual life."
+    },
+    {
+      "type": "paragraph",
+      "text": "The CalendarTool integrates with EventKit to access the player\u2019s calendar events, and allows characters to reference real upcoming events that involve the customer\u2019s name if they are an attendee:"
+    },
+    {
+      "type": "code",
+      "syntax": "swift",
+      "code": "if let customer = character as? GeneratedCustomer {\n    newSession = LanguageModelSession(\n        tools: [CalendarTool(contactName: customer.displayName)],\n        instructions: instructions\n    )\n}"
+    },
+    {
+      "type": "paragraph",
+      "text": "The tool description tells the model what it uses the tool for:"
+    },
+    {
+      "type": "code",
+      "syntax": "swift",
+      "code": "description = \"\"\"\n    Get an event from the player's calendar with \\(contactName). \\\n    Today is \\(Date().formatted(date: .complete, time: .omitted))\n    \"\"\""
+    },
+    {
+      "type": "paragraph",
+      "text": "The sample app also provides a ContactTool that accesses the player\u2019s contacts to find names of people born in specific months. This allows the game to generate a coffee shop customer with names the player is familiar with."
+    },
+    {
+      "type": "code",
+      "syntax": "swift",
+      "code": "let session = LanguageModelSession(\n    tools: [contactsTool],\n    instructions: \"\"\"\n        Use the \\(contactsTool.name) tool to get a name for a customer.\n        \"\"\"\n)"
+    }
+  ],
+  "links": [
+    "https://developer.apple.com/documentation/EventKit",
+    "https://developer.apple.com/documentation/ImagePlayground",
+    "https://developer.apple.com/documentation/foundationmodels/generable",
+    "https://developer.apple.com/documentation/foundationmodels/generationschema",
+    "https://developer.apple.com/documentation/foundationmodels/languagemodelsession",
+    "https://developer.apple.com/wwdc25/301/"
+  ]
+}

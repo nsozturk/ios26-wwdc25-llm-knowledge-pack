@@ -1,0 +1,177 @@
+{
+  "id": "002-adopting-app-intents-to-support-system-experiences",
+  "title": "Adopting App Intents to support system experiences",
+  "projectUrl": "https://developer.apple.com/documentation/appintents/adopting-app-intents-to-support-system-experiences",
+  "role": "sampleCode",
+  "platforms": [
+    "iOS",
+    "iPadOS",
+    "Mac Catalyst",
+    "macOS",
+    "Xcode"
+  ],
+  "abstract": "Create app intents and entities to incorporate system experiences such as Spotlight, visual intelligence, and Shortcuts.",
+  "source": {
+    "htmlPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/project_html/002-adopting-app-intents-to-support-system-experiences.html",
+    "projectJsonPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/project_json/002-adopting-app-intents-to-support-system-experiences.json",
+    "htmlNote": "HTML file is JavaScript shell; content derived from project_json."
+  },
+  "blocks": [
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Overview"
+    },
+    {
+      "type": "paragraph",
+      "text": "The app in this sample offers actions in the Shortcuts app that people can use to create custom shortcuts. It includes an App Shortcut to find the closest landmark and find tickets to visit the landmark, all without opening the app. Additionally, the app makes its data available to system experiences like Spotlight, Siri and Apple Intelligence, and visual intelligence."
+    },
+    {
+      "type": "paragraph",
+      "text": "By adopting the App Intents framework, the app provides functionality across the system, enabling people to:"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "In Shortcuts, find and run the app\u2019s app intents.",
+        "In Shortcuts, create custom shortcuts or view the provided \u201cFind Closest\u201d App Shortcut.",
+        "In Shortcuts, place custom shortcuts or the App Shortcut on the Home Screen as a bookmark.",
+        "In Spotlight, search for a landmark or the \u201cFind Closest\u201d App Shortcut.",
+        "With visual intelligence, circle an object in the visual intelligence camera or onscreen and view matching results from the app.",
+        "With the Action button, trigger a custom shortcut or the App Shortcut.",
+        "From Siri suggestions, use custom shortcuts or the App Shortcut.",
+        "In the app, view information about a landmark, then ask Siri something like \u201cWhat\u2019s a summary of the history of this place?\u201d or similar to receive a content summary, and more."
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "Describe actions as app intents and entities"
+    },
+    {
+      "type": "paragraph",
+      "text": "The app contains many actions and makes them available to the system as app intents, so people can use them to create custom shortcuts and invoke across system experiences. For example, the app offers key actions like finding the closest landmark or opening a landmark in the app. This app intent opens a landmark in the app:"
+    },
+    {
+      "type": "code",
+      "syntax": "swift",
+      "code": "import AppIntents\n\nstruct OpenLandmarkIntent: OpenIntent {\n    static let title: LocalizedStringResource = \"Open Landmark\"\n\n    @Parameter(title: \"Landmark\", requestValueDialog: \"Which landmark?\")\n    var target: LandmarkEntity\n\n    func perform() async throws -> some IntentResult {\n        return .result()\n    }\n}"
+    },
+    {
+      "type": "paragraph",
+      "text": "To use your data as input and output of app intents and make the data available to the system, you use app entities. App entities often limit the information a model object you persist to storage to what the system needs. They also add required information to understand the data or to use it in system experiences. For example, the LandmarkEntity of the sample app provides required typeDisplayRepresentation and displayRepresentation properties but doesn\u2019t include every property of the Landmark model object:"
+    },
+    {
+      "type": "code",
+      "syntax": "swift",
+      "code": "struct LandmarkEntity: IndexedEntity {\n    static var typeDisplayRepresentation: TypeDisplayRepresentation {\n        return TypeDisplayRepresentation(\n            name: LocalizedStringResource(\"Landmark\", table: \"AppIntents\", comment: \"The type name for the landmark entity\"),\n            numericFormat: \"\\(placeholder: .int) landmarks\"\n        )\n    }\n\n    var displayRepresentation: DisplayRepresentation {\n        DisplayRepresentation(\n            title: \"\\(name)\",\n            subtitle: \"\\(continent)\",\n            image: .init(data: try! self.thumbnailRepresentationData)\n        )\n    }\n\n    static let defaultQuery = LandmarkEntityQuery()\n\n    var id: Int { landmark.id }\n\n    @ComputedProperty(indexingKey: \\.displayName)\n    var name: String { landmark.name }\n\n    // Maps the description variable to the Spotlight indexing key `contentDescription`.\n    @ComputedProperty(indexingKey: \\.contentDescription)\n    var description: String { landmark.description }\n\n    @ComputedProperty\n    var continent: String { landmark.continent }\n\n    @DeferredProperty\n    var crowdStatus: Int {\n        get async throws { // swiftlint:disable:this implicit_getter\n            await modelData.getCrowdStatus(self)\n        }\n    }\n\n    var landmark: Landmark\n    var modelData: ModelData\n\n    init(landmark: Landmark, modelData: ModelData) {\n        self.modelData = modelData\n        self.landmark = landmark\n    }\n}"
+    },
+    {
+      "type": "paragraph",
+      "text": "For more information about describing actions as app intents and app entities, refer to Making actions and content discoverable and widely available and Creating your first app intent."
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "Offer interactive snippets"
+    },
+    {
+      "type": "paragraph",
+      "text": "The app\u2019s \u201cFind Closest\u201d App Shortcut performs an app intent that finds the closest nearby landmark without opening the app, and allows people to find tickets to visit it. Instead of taking them to the app, the app intent displays interactive snippets that appear as overlays at the top of the screen. To display the interactive snippet, the app\u2019s ClosestLandmarkIntent returns a SnippetIntent that presents the interactive snippet in its perform() method:"
+    },
+    {
+      "type": "code",
+      "syntax": "swift",
+      "code": "import AppIntents\nimport SwiftUI\n\nstruct ClosestLandmarkIntent: AppIntent {\n    static let title: LocalizedStringResource = \"Find Closest Landmark\"\n\n    @Dependency var modelData: ModelData\n\n    func perform() async throws -> some ReturnsValue<LandmarkEntity> & ShowsSnippetIntent & ProvidesDialog {\n        let landmark = await self.findClosestLandmark()\n\n        return .result(\n            value: landmark,\n            dialog: IntentDialog(\n                full: \"The closest landmark is \\(landmark.name).\",\n                supporting: \"\\(landmark.name) is located in \\(landmark.continent).\"\n            ),\n            snippetIntent: LandmarkSnippetIntent(landmark: landmark)\n        )\n    }\n}"
+    },
+    {
+      "type": "paragraph",
+      "text": "For more information about displaying interactive snippets, refer to Displaying static and interactive snippets."
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "Make your entity available to Siri and Apple Intelligence"
+    },
+    {
+      "type": "paragraph",
+      "text": "To allow Siri to access the landmark information that\u2019s visible onscreen in the app, its LandmarkEntity implements the Transferable protocol and provides plain-text, image, and PDF representations that Siri can understand and forward to other services, including third-party services:"
+    },
+    {
+      "type": "code",
+      "syntax": "swift",
+      "code": "extension LandmarkEntity: Transferable {\n    static var transferRepresentation: some TransferRepresentation {\n        FileRepresentation(exportedContentType: .pdf) { @MainActor landmark in\n            let url = URL.documentsDirectory.appending(path: \"\\(landmark.name).pdf\")\n\n            let renderer = ImageRenderer(content: VStack {\n                Image(landmark.landmark.backgroundImageName)\n                    .resizable()\n                    .aspectRatio(contentMode: .fit)\n                Text(landmark.name)\n                Text(\"Continent: \\(landmark.continent)\")\n                Text(landmark.description)\n            }.frame(width: 600))\n\n            renderer.render { size, renderer in\n                var box = CGRect(x: 0, y: 0, width: size.width, height: size.height)\n\n                guard let pdf = CGContext(url as CFURL, mediaBox: &box, nil) else {\n                    return\n                }\n                pdf.beginPDFPage(nil)\n                renderer(pdf)\n                pdf.endPDFPage()\n                pdf.closePDF()\n            }\n\n            return .init(url)\n        }\n\n        DataRepresentation(exportedContentType: .image) {\n            try $0.imageRepresentationData\n        }\n\n        DataRepresentation(exportedContentType: .plainText) {\n            \"\"\"\n            Landmark: \\($0.name)\n            Description: \\($0.description)\n            \"\"\".data(using: .utf8)!\n        }\n    }\n}"
+    },
+    {
+      "type": "paragraph",
+      "text": "When the landmark becomes visible onscreen, the app uses the user activity annotation API to give the system access to the data:"
+    },
+    {
+      "type": "code",
+      "syntax": "swift",
+      "code": "HStack(alignment: .bottom) {\n    Text(landmark.name)\n        .font(.title)\n        .fontWeight(.bold)\n        .userActivity(\n            \"com.landmarks.ViewingLandmark\"\n        ) {\n            $0.title = \"Viewing \\(landmark.name)\"\n            $0.appEntityIdentifier = EntityIdentifier(for: try! modelData.landmarkEntity(id: landmark.id))\n        }\n}"
+    },
+    {
+      "type": "paragraph",
+      "text": "For more information about making onscreen content available to Siri and Apple Intelligence, refer to Making onscreen content available to Siri and Apple Intelligence."
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "Add entities to the Spotlight index"
+    },
+    {
+      "type": "paragraph",
+      "text": "The app describes its data as app entities, so the system can use it when it performs app intents. Additionally, the app donates the entities into the semantic search index, making it possible to find the app entities in Spotlight. The following example shows how the app\u2019s LandmarkEntity conforms to IndexedEntity and uses Swift macros to add the indexing keys that Spotlight needs."
+    },
+    {
+      "type": "code",
+      "syntax": "swift",
+      "code": "struct LandmarkEntity: IndexedEntity {\n    // ...\n\n    // Maps the description to the Spotlight indexing key `contentDescription`.\n    @ComputedProperty(indexingKey: \\.contentDescription)\n    var description: String { landmark.description }\n\n    @ComputedProperty\n    var continent: String { landmark.continent }\n\n    // ...\n}"
+    },
+    {
+      "type": "paragraph",
+      "text": "In a utility function, the app donates the landmark entities to the Spotlight index:"
+    },
+    {
+      "type": "code",
+      "syntax": "swift",
+      "code": "static func donateLandmarks(modelData: ModelData) async throws {\n    let landmarkEntities = await modelData.landmarkEntities\n    try await CSSearchableIndex.default().indexAppEntities(landmarkEntities)\n}"
+    },
+    {
+      "type": "paragraph",
+      "text": "For more information, refer to Making app entities available in Spotlight."
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "Integrate search results with visual intelligence"
+    },
+    {
+      "type": "paragraph",
+      "text": "With visual intelligence, people circle items onscreen or in visual intelligence camera to search for matching results across apps that support visual intelligence. To support visual intelligence search, the sample app implements an IntentValueQuery to find matching landmarks:"
+    },
+    {
+      "type": "code",
+      "syntax": "swift",
+      "code": "@UnionValue\nenum VisualSearchResult {\n    case landmark(LandmarkEntity)\n    case collection(CollectionEntity)\n}\n\nstruct LandmarkIntentValueQuery: IntentValueQuery {\n\n    @Dependency var modelData: ModelData\n\n    func values(for input: SemanticContentDescriptor) async throws -> [VisualSearchResult] {\n\n        guard let pixelBuffer: CVReadOnlyPixelBuffer = input.pixelBuffer else {\n            return []\n        }\n\n        let landmarks = try await modelData.search(matching: pixelBuffer)\n\n        return landmarks\n    }\n}\n\nextension ModelData {\n    /**\n     This method contains the search functionality that takes the pixel buffer that visual intelligence provides\n     and uses it to find matching app entities. To keep this example app easy to understand, this function always\n     returns the same landmark entity.\n    */\n    func search(matching pixels: CVReadOnlyPixelBuffer) throws -> [VisualSearchResult] {\n        let landmarks = landmarkEntities.filter {\n            $0.id != 1005\n        }.map {\n            VisualSearchResult.landmark($0)\n        }.shuffled()\n\n        let collections = userCollections\n            .filter {\n                $0.landmarks.contains(where: { $0.id == 1005 })\n            }\n            .map {\n                CollectionEntity(collection: $0, modelData: self)\n            }\n            .map {\n                VisualSearchResult.collection($0)\n            }\n\n        return [try! .landmark(landmarkEntity(id: 1005))]\n            + collections\n            + landmarks\n    }\n}"
+    },
+    {
+      "type": "paragraph",
+      "text": "For more information about integrating your app with visual intelligence, refer to Visual Intelligence."
+    }
+  ],
+  "links": [
+    "https://developer.apple.com/documentation/AppIntents/Creating-your-first-app-intent",
+    "https://developer.apple.com/documentation/AppIntents/IndexedEntity",
+    "https://developer.apple.com/documentation/AppIntents/IntentValueQuery",
+    "https://developer.apple.com/documentation/AppIntents/Making-actions-and-content-discoverable-and-widely-available",
+    "https://developer.apple.com/documentation/AppIntents/Making-onscreen-content-available-to-siri-and-apple-intelligence",
+    "https://developer.apple.com/documentation/AppIntents/SnippetIntent",
+    "https://developer.apple.com/documentation/AppIntents/displaying-static-and-interactive-snippets",
+    "https://developer.apple.com/documentation/AppIntents/making-app-entities-available-in-spotlight",
+    "https://developer.apple.com/documentation/CoreTransferable/Transferable",
+    "https://developer.apple.com/documentation/VisualIntelligence"
+  ]
+}

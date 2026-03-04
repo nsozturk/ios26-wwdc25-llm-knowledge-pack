@@ -1,0 +1,42 @@
+{
+  "id": "013-code-along-elevating-an-app-with-swift-concurrency",
+  "title": "Code-along: Elevating an app with Swift concurrency",
+  "projectUrl": "https://developer.apple.com/documentation/swift/code-along-elevating-an-app-with-swift-concurrency",
+  "role": "sampleCode",
+  "platforms": [
+    "iOS",
+    "iPadOS",
+    "Mac Catalyst",
+    "Xcode"
+  ],
+  "abstract": "Code along with the WWDC presenter to elevate a SwiftUI app with Swift concurrency.",
+  "source": {
+    "htmlPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/project_html/013-code-along-elevating-an-app-with-swift-concurrency.html",
+    "projectJsonPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/project_json/013-code-along-elevating-an-app-with-swift-concurrency.json",
+    "htmlNote": "HTML file is JavaScript shell; content derived from project_json."
+  },
+  "blocks": [
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Overview"
+    },
+    {
+      "type": "aside",
+      "style": "Note",
+      "text": "This sample code project is associated with WWDC25 session 270: Code-along: Elevate an app with Swift concurrency."
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "Configure the sample code project"
+    },
+    {
+      "type": "paragraph",
+      "text": "To run this sample app, you need a physical iOS or iPadOS device."
+    }
+  ],
+  "links": [
+    "https://developer.apple.com/videos/play/wwdc2025/270/"
+  ]
+}

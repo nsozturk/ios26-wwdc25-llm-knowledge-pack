@@ -1,0 +1,52 @@
+{
+  "id": "007-building-a-workout-app-for-i-phone-and-i-pad",
+  "title": "Building a workout app for iPhone and iPad",
+  "projectUrl": "https://developer.apple.com/documentation/healthkit/building-a-workout-app-for-iphone-and-ipad",
+  "role": "sampleCode",
+  "platforms": [
+    "iOS",
+    "iPadOS",
+    "Mac Catalyst",
+    "Xcode"
+  ],
+  "abstract": "Start a workout in iOS, control it from the Lock Screen with App Intents, and present the workout status with Live Activities.",
+  "source": {
+    "htmlPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/project_html/007-building-a-workout-app-for-i-phone-and-i-pad.html",
+    "projectJsonPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/project_json/007-building-a-workout-app-for-i-phone-and-i-pad.json",
+    "htmlNote": "HTML file is JavaScript shell; content derived from project_json."
+  },
+  "blocks": [
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Overview"
+    },
+    {
+      "type": "aside",
+      "style": "Note",
+      "text": "This sample code project is associated with WWDC25 session 322: Track workouts with HealthKit on iPhone and iPad."
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "Configure the sample code project"
+    },
+    {
+      "type": "paragraph",
+      "text": "To configure the sample code project, do the following:"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "Open the sample with the latest version of Xcode.",
+        "Set the developer team for all targets to let Xcode automatically manage the provisioning profile. For more information, see Set the bundle ID and Assign the project to a team."
+      ]
+    }
+  ],
+  "links": [
+    "https://developer.apple.com/documentation/Xcode/preparing-your-app-for-distribution#Assign-the-project-to-a-team",
+    "https://developer.apple.com/documentation/Xcode/preparing-your-app-for-distribution#Set-the-bundle-ID",
+    "https://developer.apple.com/wwdc25/322/"
+  ]
+}

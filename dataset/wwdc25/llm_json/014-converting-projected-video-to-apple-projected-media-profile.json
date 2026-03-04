@@ -1,0 +1,52 @@
+{
+  "id": "014-converting-projected-video-to-apple-projected-media-profile",
+  "title": "Converting projected video to Apple Projected Media Profile",
+  "projectUrl": "https://developer.apple.com/documentation/avfoundation/converting-projected-video-to-apple-projected-media-profile",
+  "role": "sampleCode",
+  "platforms": [
+    "macOS",
+    "Xcode"
+  ],
+  "abstract": "Convert content with equirectangular or half-equirectangular projection to APMP.",
+  "source": {
+    "htmlPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/project_html/014-converting-projected-video-to-apple-projected-media-profile.html",
+    "projectJsonPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/project_json/014-converting-projected-video-to-apple-projected-media-profile.json",
+    "htmlNote": "HTML file is JavaScript shell; content derived from project_json."
+  },
+  "blocks": [
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Overview"
+    },
+    {
+      "type": "aside",
+      "style": "Note",
+      "text": "This sample code project is associated with WWDC25 session 297: Learn about the Apple Projected Media Profile."
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "Configure the sample code project"
+    },
+    {
+      "type": "paragraph",
+      "text": "The app takes a path to a monoscopic or stereoscopic (frame-packed) side-by-side or over-under stereo input video file as a single command-line argument. To run the app in Xcode, click the Run button to convert the included side-by-side frame-packed stereoscopic 180 sample asset (Lighthouse_sbs.mp4), or choose Product > Scheme > Edit Scheme, and edit the path to your file on the Arguments tab of the Run build scheme action."
+    },
+    {
+      "type": "paragraph",
+      "text": "To add projected media metadata to an output file, pass one of the following two options:"
+    },
+    {
+      "type": "paragraph",
+      "text": "Other options:"
+    },
+    {
+      "type": "paragraph",
+      "text": "By default, the project\u2019s scheme loads a side-by-side video from the Xcode project folder named Lighthouse_sbs.mp4."
+    }
+  ],
+  "links": [
+    "https://developer.apple.com/videos/play/wwdc2025/297"
+  ]
+}

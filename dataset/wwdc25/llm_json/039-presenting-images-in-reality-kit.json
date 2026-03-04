@@ -1,0 +1,219 @@
+{
+  "id": "039-presenting-images-in-reality-kit",
+  "title": "Presenting images in RealityKit",
+  "projectUrl": "https://developer.apple.com/documentation/realitykit/presenting-images-in-realitykit",
+  "role": "sampleCode",
+  "platforms": [
+    "visionOS",
+    "Xcode"
+  ],
+  "abstract": "Create and display spatial scenes in RealityKit",
+  "source": {
+    "htmlPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/project_html/039-presenting-images-in-reality-kit.html",
+    "projectJsonPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/project_json/039-presenting-images-in-reality-kit.json",
+    "htmlNote": "HTML file is JavaScript shell; content derived from project_json."
+  },
+  "blocks": [
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Overview"
+    },
+    {
+      "type": "paragraph",
+      "text": "RealityKit apps can easily display images in 3D space using ImagePresentationComponent, which can display traditional 2D and as well as generate and display \u2014 which represents the content of an existing image in three dimensions."
+    },
+    {
+      "type": "paragraph",
+      "text": "Spatial scenes are different from . A presents two separate 2D images, one to each eye, to create the illusion of a three dimensional view. , on the other hand, generate textured 3D geometry from either a or a regular 2D image."
+    },
+    {
+      "type": "paragraph",
+      "text": "This sample app demonstrates how to use ImagePresentationComponent and ImagePresentationComponent.Spatial3DImage to convert an existing 2D image to a 3D spatial scene, and how to present the 2D and 3D versions of the image using RealityView in a SwiftUI app."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Choose viewing modes"
+    },
+    {
+      "type": "paragraph",
+      "text": "Image presentation components can present images in several modes. Your apps can choose to use any or all of these modes."
+    },
+    {
+      "type": "paragraph",
+      "text": "This sample displays images using mono and spatial3D viewing modes."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Create an entity to present the image"
+    },
+    {
+      "type": "paragraph",
+      "text": "To display an image, create an ImagePresentationComponent and attach it to an entity in your scene. You can attach it to any entity, and you\u2019ll also want to attach it to one that has no visual representation in your scene. This sample creates an empty Entity property called contentEntity in the AppModel class for that purpose."
+    },
+    {
+      "type": "code",
+      "syntax": "swift",
+      "code": "var contentEntity: Entity = Entity()"
+    },
+    {
+      "type": "paragraph",
+      "text": "In the RealityView make closure, the app calls an asynchronous method to create an ImagePresentationComponent and adds it to contentEntity."
+    },
+    {
+      "type": "code",
+      "syntax": "swift",
+      "code": "await appModel.createImagePresentationComponent()"
+    },
+    {
+      "type": "paragraph",
+      "text": "The createImagePresentationComponent function creates an ImagePresentationComponent.Spatial3DImage from a 2D image, then creates an image presentation component with that image and attaches it to the contentEntity:"
+    },
+    {
+      "type": "code",
+      "syntax": "swift",
+      "code": "func createImagePresentationComponent() async {\n    guard let imageURL else {\n        print(\"ImageURL is nil.\")\n        return\n    }\n    spatial3DImageState = .notGenerated\n    spatial3DImage = nil\n    do {\n        spatial3DImage = try await ImagePresentationComponent.Spatial3DImage(contentsOf: imageURL)\n    } catch {\n        print(\"Unable to initialize spatial 3D image: \\(error.localizedDescription)\")\n    }\n\n    guard let spatial3DImage else {\n        print(\"Spatial3DImage is nil.\")\n        return\n    }\n    \n    let imagePresentationComponent = ImagePresentationComponent(spatial3DImage: spatial3DImage)\n    contentEntity.components.set(imagePresentationComponent)\n    if let aspectRatio = imagePresentationComponent.aspectRatio(for: .mono) {\n        imageAspectRatio = CGFloat(aspectRatio)\n    }\n}"
+    },
+    {
+      "type": "paragraph",
+      "text": "The createImagePresentationComponent method stores the aspectRatio(for:) of the newly created ImagePresentationComponent in the AppModel."
+    },
+    {
+      "type": "paragraph",
+      "text": "The app implements an onChange(of:perform:) modifier for aspectRatio in the AppModel to ensure that the UIWindowScene size matches the image."
+    },
+    {
+      "type": "code",
+      "syntax": "swift",
+      "code": ".onChange(of: appModel.imageAspectRatio) { _, newAspectRatio in\n    guard let windowScene = sceneDelegate.windowScene else {\n        print(\"Unable to get the window scene. Resizing is not possible.\")\n        return\n    }\n\n    let windowSceneSize = windowScene.effectiveGeometry.coordinateSpace.bounds.size\n\n    //  width / height = aspect ratio\n    // Change ONLY the width to match the aspect ratio.\n    let width = newAspectRatio * windowSceneSize.height\n\n    // Keep the height the same.\n    let size = CGSize(width: width, height: UIProposedSceneSizeNoPreference)\n\n    UIView.performWithoutAnimation {\n        // Update the scene size.\n        windowScene.requestGeometryUpdate(.Vision(size: size))\n    }\n}"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Manage image presentation"
+    },
+    {
+      "type": "paragraph",
+      "text": "In the update closure of the RealityView, the app retrieves the presentation screen size of the image presentation component using the entity\u2019s observable property. This ensures that update is called when the presentationScreenSize changes."
+    },
+    {
+      "type": "code",
+      "syntax": "swift",
+      "code": "guard let presentationScreenSize = appModel\n    .contentEntity\n    .observable\n    .components[ImagePresentationComponent.self]?\n    .presentationScreenSize, presentationScreenSize != .zero else {\n        print(\"Unable to get a valid presentation screen size from the content entity.\")\n        return\n}"
+    },
+    {
+      "type": "paragraph",
+      "text": "The app sets the z axis position of the contentEntity to 0.0. This displays the image presentation component flush against the background."
+    },
+    {
+      "type": "code",
+      "syntax": "swift",
+      "code": "let originalPosition = appModel.contentEntity.position(relativeTo: nil)\nappModel.contentEntity.setPosition(SIMD3<Float>(originalPosition.x, originalPosition.y, 0.0), relativeTo: nil)"
+    },
+    {
+      "type": "paragraph",
+      "text": "To display the image at an appropriate size, the app wraps a RealityView inside a GeometryReader3D:"
+    },
+    {
+      "type": "code",
+      "syntax": "swift",
+      "code": "GeometryReader3D { geometry in\n    RealityView { content in"
+    },
+    {
+      "type": "paragraph",
+      "text": "In the make and update closure of the RealityView, the app converts the geometry reader\u2019s frame bounds into the scene\u2019s coordinate space:"
+    },
+    {
+      "type": "code",
+      "syntax": "swift",
+      "code": "let availableBounds = content.convert(geometry.frame(in: .local), from: .local, to: .scene)"
+    },
+    {
+      "type": "paragraph",
+      "text": "Then, the app calls the scaleImagePresentationToFit method which scales the image to fit into the geometry reader\u2019s frame bounds:"
+    },
+    {
+      "type": "code",
+      "syntax": "swift",
+      "code": "scaleImagePresentationToFit(in: availableBounds)"
+    },
+    {
+      "type": "paragraph",
+      "text": "The scaleImagePresentationToFit method calculates x and y scale values to preserve the aspect ratio of the presented image at the current presentationScreenSize, and sets those scale values as the content entity\u2019s scale:"
+    },
+    {
+      "type": "code",
+      "syntax": "swift",
+      "code": "func scaleImagePresentationToFit(in boundsInMeters: BoundingBox) {\n    guard let imagePresentationComponent = appModel.contentEntity.components[ImagePresentationComponent.self] else {\n        return\n    }\n\n    let presentationScreenSize = imagePresentationComponent.presentationScreenSize\n    let scale = min(\n        boundsInMeters.extents.x / presentationScreenSize.x,\n        boundsInMeters.extents.y / presentationScreenSize.y\n    )\n\n    appModel.contentEntity.scale = SIMD3<Float>(scale, scale, 1.0)\n}"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Generate a spatial scene"
+    },
+    {
+      "type": "paragraph",
+      "text": "It can take several seconds to generate a spatial scene. To preserve the user experience, you have two options:"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "You can generate the spatial scene first and then add it to the image presentation component.",
+        "Alternatively, you can can add it to the image presentation component first and then generate the spatial scene afterwards."
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "If you create the spatial scene before adding it to the component, the generated spatial scene appears as soon as you add it. If you add a 2D or stereo image to the component first and then generate the spatial scene later, the component presents a conversion UI like the one in the Photos app. This indicates that it\u2019s generating the spatial scene"
+    },
+    {
+      "type": "aside",
+      "style": "Note",
+      "text": "Generation and viewing of spatial scenes is not supported in the simulator."
+    },
+    {
+      "type": "paragraph",
+      "text": "This sample adds the images to the component first, then generates the spatial scene on a button press. It does that by first declaring an enumeration in the app data model to represent the current status of the displayed image."
+    },
+    {
+      "type": "code",
+      "syntax": "swift",
+      "code": "enum Spatial3DImageState {\n    case notGenerated\n    case generating\n    case generated\n}"
+    },
+    {
+      "type": "paragraph",
+      "text": "The app currently displays a 2D image in an ImagePresentationComponent. When the viewer clicks the Show as 3D button for the first time, it checks to see if the spatial 3D image has been generated, and returns if it has to avoid doing unnecessary work."
+    },
+    {
+      "type": "code",
+      "syntax": "swift",
+      "code": "guard spatial3DImageState == .notGenerated else {\n    print(\"Spatial 3D image already generated or generation is in progress.\")\n    return\n}"
+    },
+    {
+      "type": "paragraph",
+      "text": "The viewing mode of the image presentation component changes to spatial3D, calls generate() on the spatial 3D image it displays, and sets the image state to .generated so it knows not to generate it again:"
+    },
+    {
+      "type": "code",
+      "syntax": "swift",
+      "code": "guard var imagePresentationComponent = contentEntity.components[ImagePresentationComponent.self] else {\n    print(\"ImagePresentationComponent is missing from the entity.\")\n    return\n}\n// Set the desired viewing mode before generating so that it will trigger the\n// generation animation.\nimagePresentationComponent.desiredViewingMode = .spatial3D\ncontentEntity.components.set(imagePresentationComponent)\n\n// Generate the Spatial3DImage scene.\nspatial3DImageState = .generating\ntry await spatial3DImage.generate()\nspatial3DImageState = .generated"
+    }
+  ],
+  "links": [
+    "https://developer.apple.com/documentation/SwiftUI/GeometryReader3D",
+    "https://developer.apple.com/documentation/SwiftUI/View/onChange(of:perform:)",
+    "https://developer.apple.com/documentation/UIKit/UIWindowScene",
+    "https://developer.apple.com/documentation/realitykit/entity",
+    "https://developer.apple.com/documentation/realitykit/entity/observable-swift.property",
+    "https://developer.apple.com/documentation/realitykit/imagepresentationcomponent",
+    "https://developer.apple.com/documentation/realitykit/imagepresentationcomponent/aspectratio(for:)",
+    "https://developer.apple.com/documentation/realitykit/imagepresentationcomponent/presentationscreensize",
+    "https://developer.apple.com/documentation/realitykit/imagepresentationcomponent/spatial3dimage",
+    "https://developer.apple.com/documentation/realitykit/imagepresentationcomponent/spatial3dimage/generate()",
+    "https://developer.apple.com/documentation/realitykit/imagepresentationcomponent/viewingmode-swift.struct/spatial3d",
+    "https://developer.apple.com/documentation/realitykit/realityview"
+  ]
+}

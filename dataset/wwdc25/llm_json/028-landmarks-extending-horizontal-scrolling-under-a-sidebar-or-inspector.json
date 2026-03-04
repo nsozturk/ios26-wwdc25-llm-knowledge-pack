@@ -1,0 +1,56 @@
+{
+  "id": "028-landmarks-extending-horizontal-scrolling-under-a-sidebar-or-inspector",
+  "title": "Landmarks: Extending horizontal scrolling under a sidebar or inspector",
+  "projectUrl": "https://developer.apple.com/documentation/swiftui/landmarks-extending-horizontal-scrolling-under-a-sidebar-or-inspector",
+  "role": "sampleCode",
+  "platforms": [
+    "iOS",
+    "iPadOS",
+    "Mac Catalyst",
+    "macOS",
+    "Xcode"
+  ],
+  "abstract": "Improve your horizontal scrollbar\u2019s appearance by extending it under a sidebar or inspector.",
+  "source": {
+    "htmlPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/project_html/028-landmarks-extending-horizontal-scrolling-under-a-sidebar-or-inspector.html",
+    "projectJsonPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/project_json/028-landmarks-extending-horizontal-scrolling-under-a-sidebar-or-inspector.json",
+    "htmlNote": "HTML file is JavaScript shell; content derived from project_json."
+  },
+  "blocks": [
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Overview"
+    },
+    {
+      "type": "paragraph",
+      "text": "The Landmarks app lets people explore interesting sites around the world. Whether it\u2019s a national park near their home or a far-flung location on a different continent, the app provides a way for people to organize and mark their adventures and receive custom activity badges along the way."
+    },
+    {
+      "type": "paragraph",
+      "text": "This sample demonstrates how to extend horizontal scrolling under a sidebar or inspector. Within each continent section in LandmarksView, an instance of LandmarkHorizontalListView shows a horizontally scrolling list of landmark views. When open, the landmark views can scroll underneath the sidebar or inspector."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Configure the scroll view"
+    },
+    {
+      "type": "paragraph",
+      "text": "To achieve this effect, the sample configures the LandmarkHorizontalListView so it touches the leading and trailing edges. When a scroll view touches the sidebar or inspector, the system automatically adjusts it to scroll under the sidebar or inspector and then off the edge of the screen."
+    },
+    {
+      "type": "paragraph",
+      "text": "The sample adds a Spacer at the beginning of the ScrollView to inset the content so it aligns with the title padding:"
+    },
+    {
+      "type": "code",
+      "syntax": "swift",
+      "code": "ScrollView(.horizontal, showsIndicators: false) {\n    LazyHStack(spacing: Constants.standardPadding) {\n        Spacer()\n            .frame(width: Constants.standardPadding)\n        ForEach(landmarkList) { landmark in\n            //...\n        }\n    }\n}"
+    }
+  ],
+  "links": [
+    "https://developer.apple.com/documentation/swiftui/scrollview",
+    "https://developer.apple.com/documentation/swiftui/spacer"
+  ]
+}

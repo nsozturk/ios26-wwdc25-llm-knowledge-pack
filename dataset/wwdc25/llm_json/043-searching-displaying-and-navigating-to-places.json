@@ -1,0 +1,33 @@
+{
+  "id": "043-searching-displaying-and-navigating-to-places",
+  "title": "Searching, displaying, and navigating to places",
+  "projectUrl": "https://developer.apple.com/documentation/mapkit/searching-displaying-and-navigating-to-places",
+  "role": "sampleCode",
+  "platforms": [
+    "iOS",
+    "iPadOS",
+    "Mac Catalyst",
+    "Xcode"
+  ],
+  "abstract": "Convert place information between coordinates and user-friendly place names, get cycling directions, and conveniently display formatted addresses.",
+  "source": {
+    "htmlPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/project_html/043-searching-displaying-and-navigating-to-places.html",
+    "projectJsonPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/project_json/043-searching-displaying-and-navigating-to-places.json",
+    "htmlNote": "HTML file is JavaScript shell; content derived from project_json."
+  },
+  "blocks": [
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Overview"
+    },
+    {
+      "type": "aside",
+      "style": "Note",
+      "text": "This sample code project is associated with WWDC25 session 204: Go further with MapKit."
+    }
+  ],
+  "links": [
+    "https://developer.apple.com/wwdc25/204"
+  ]
+}

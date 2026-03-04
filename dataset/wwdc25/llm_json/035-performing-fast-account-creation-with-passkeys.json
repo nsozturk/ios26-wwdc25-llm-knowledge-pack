@@ -1,0 +1,52 @@
+{
+  "id": "035-performing-fast-account-creation-with-passkeys",
+  "title": "Performing fast account creation with passkeys",
+  "projectUrl": "https://developer.apple.com/documentation/authenticationservices/performing-fast-account-creation-with-passkeys",
+  "role": "sampleCode",
+  "platforms": [
+    "iOS",
+    "iPadOS",
+    "Mac Catalyst",
+    "Xcode"
+  ],
+  "abstract": "Allow people to quickly create an account with passkeys and associated domains.",
+  "source": {
+    "htmlPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/project_html/035-performing-fast-account-creation-with-passkeys.html",
+    "projectJsonPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/project_json/035-performing-fast-account-creation-with-passkeys.json",
+    "htmlNote": "HTML file is JavaScript shell; content derived from project_json."
+  },
+  "blocks": [
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Overview"
+    },
+    {
+      "type": "aside",
+      "style": "Note",
+      "text": "This sample code project is associated with WWDC25 session 279: What\u2019s new in passkeys."
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "Configure the sample code project"
+    },
+    {
+      "type": "paragraph",
+      "text": "To configure the sample code project, do the following:"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "In Xcode, click the project\u2019s target, then select your team from the Team pop-up menu in the Signing & Capabilities pane to let Xcode automatically manage your provisioning profile.",
+        "Add the Associated Domains capability using the + Capability button in the same pane, and specify your domain with the webcredentials service.",
+        "Ensure an apple-app-site-association (AASA) file is present on your domain in the .well-known directory, and that it contains an entry for this app\u2019s App ID for the webcredentials service.",
+        "In the SignUpView.swift file, replace all occurrences of example.com with the name of your domain."
+      ]
+    }
+  ],
+  "links": [
+    "https://developer.apple.com/videos/play/wwdc2025/279"
+  ]
+}

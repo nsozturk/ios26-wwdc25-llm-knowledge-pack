@@ -1,0 +1,62 @@
+{
+  "id": "020-enhancing-your-custom-text-engine-with-writing-tools",
+  "title": "Enhancing your custom text engine with Writing Tools",
+  "projectUrl": "https://developer.apple.com/documentation/appkit/enhancing-your-custom-text-engine-with-writing-tools",
+  "role": "sampleCode",
+  "platforms": [
+    "macOS",
+    "Xcode"
+  ],
+  "abstract": "Add Writing Tools support to your custom text engine to enhance the text editing experience.",
+  "source": {
+    "htmlPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/project_html/020-enhancing-your-custom-text-engine-with-writing-tools.html",
+    "projectJsonPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/project_json/020-enhancing-your-custom-text-engine-with-writing-tools.json",
+    "htmlNote": "HTML file is JavaScript shell; content derived from project_json."
+  },
+  "blocks": [
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Overview"
+    },
+    {
+      "type": "paragraph",
+      "text": "The systems provide easy-to-use and highly capable APIs for text editing, such as NSTextView, UITextView, and SwiftUI TextEditor. These APIs handle text rendering, text input, and user interactions, support multiple languages, and provide many features like spell checking and Writing Tools. Apps generally use these APIs to implement text editing."
+    },
+    {
+      "type": "paragraph",
+      "text": "In some cases, apps may desire to build a custom text editing experience by implementing a custom text engine and integrating the editor with system-provided features, such as Writing Tools. The sample app demonstrates how to implement a basic NSTextInputClient view with Writing Tools support."
+    },
+    {
+      "type": "aside",
+      "style": "Note",
+      "text": "This sample code project is associated with WWDC25 session 265: Dive deeper into Writing Tools."
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "Configure the sample code project"
+    },
+    {
+      "type": "paragraph",
+      "text": "To configure the sample code project, do the following in Xcode:"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "Open the sample with the latest version of Xcode.",
+        "Set the developer team to let Xcode automatically manage the provisioning profile. For more information, see Set the bundle ID and Assign the project to a team."
+      ]
+    }
+  ],
+  "links": [
+    "https://developer.apple.com/documentation/AppKit/NSTextInputClient",
+    "https://developer.apple.com/documentation/AppKit/NSTextView",
+    "https://developer.apple.com/documentation/SwiftUI/TextEditor",
+    "https://developer.apple.com/documentation/UIKit/UITextView",
+    "https://developer.apple.com/documentation/Xcode/preparing-your-app-for-distribution#Assign-the-project-to-a-team",
+    "https://developer.apple.com/documentation/Xcode/preparing-your-app-for-distribution#Set-the-bundle-ID",
+    "https://developer.apple.com/wwdc25/265/"
+  ]
+}

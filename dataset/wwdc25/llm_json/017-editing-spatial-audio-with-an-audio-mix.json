@@ -1,0 +1,97 @@
+{
+  "id": "017-editing-spatial-audio-with-an-audio-mix",
+  "title": "Editing Spatial Audio with an audio mix",
+  "projectUrl": "https://developer.apple.com/documentation/cinematic/editing-spatial-audio-with-an-audio-mix",
+  "role": "sampleCode",
+  "platforms": [
+    "macOS",
+    "Xcode"
+  ],
+  "abstract": "Add Spatial Audio editing capabilities with the Audio Mix API in the Cinematic framework.",
+  "source": {
+    "htmlPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/project_html/017-editing-spatial-audio-with-an-audio-mix.html",
+    "projectJsonPath": "/Users/enes.ozturk/Development/Scraperlar/ios26-migration/wwdc25-llm-knowledge-pack/dataset/wwdc25/project_json/017-editing-spatial-audio-with-an-audio-mix.json",
+    "htmlNote": "HTML file is JavaScript shell; content derived from project_json."
+  },
+  "blocks": [
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Overview"
+    },
+    {
+      "type": "paragraph",
+      "text": "Beginning with iPhone 16, you can use Spatial Audio capture to record video with 3D audio, and edit the audio mix in the Photos app. With Audio Mix, you have creative control of the background and foreground sounds in a recording. It isolates speech as foreground and ambience as background, and you can select between multiple creative rendering styles to adjust the mix."
+    },
+    {
+      "type": "paragraph",
+      "text": "The SpatialAudioCLI sample project is a command-line tool that demonstrates three different methods for applying an audio mix: using AVPlayer, using AVAssetWriter, and using AUAudioMix."
+    },
+    {
+      "type": "aside",
+      "style": "Note",
+      "text": "This sample code project is associated with WWDC25 session 251: Enhance your app\u2019s audio content creation capabilities."
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "Configure the sample code project"
+    },
+    {
+      "type": "paragraph",
+      "text": "For best results, use SpatialAudioCLI with media that contains a Spatial Audio track. On all iPhone 16 models, Spatial Audio recording is available when capturing video with the Camera app. See the iPhone User Guide for how to change sound recording options."
+    },
+    {
+      "type": "paragraph",
+      "text": "You can record Spatial Audio in your app by setting the multichannelAudioMode property of the AVCaptureDeviceInput to a value of firstOrderAmbisonics."
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "Adjust the audio mix in AVPlayer"
+    },
+    {
+      "type": "paragraph",
+      "text": "The simplest way to adjust the audio mix is to play Spatial Audio assets with AVPlayer."
+    },
+    {
+      "type": "paragraph",
+      "text": "First, the sample loads the specified input file into an AVPlayerItem:"
+    },
+    {
+      "type": "code",
+      "syntax": "swift",
+      "code": "let myAsset = AVURLAsset(url: URL(filePath: \"myMediaURL\"))\nlet myPlayerItem = AVPlayerItem(asset: myAsset)"
+    },
+    {
+      "type": "paragraph",
+      "text": "Then the sample uses the AVAsset to initialize an instance of CNAssetSpatialAudioInfo:"
+    },
+    {
+      "type": "code",
+      "syntax": "swift",
+      "code": "do {\n    // This command throws if the input file does not have proper Spatial Audio.\n    let audioInfo = try await CNAssetSpatialAudioInfo(asset: myAsset)\n} catch {\n    print(\"A problem occured reading the spatial audio asset: \\(error)\")\n}"
+    },
+    {
+      "type": "paragraph",
+      "text": "The two primary mix parameters are effectIntensity and renderingStyle. The sample creates an AVAudioMix with the specified mix parameters and sets it on the AVPlayerItem:"
+    },
+    {
+      "type": "code",
+      "syntax": "swift",
+      "code": "// Sets the mix parameters.\nlet intensity = 0.5 // Float values between 0.0 and 1.0.\nlet style = CNSpatialAudioRenderingStyle.cinematic\n\n// Creates an `AVAudioMix` with effect intensity and rendering style.   \nlet newAudioMix = audioInfo.audioMix(effectIntensity: intensity, renderingStyle: style)\nmyPlayerItem.audioMix = newAudioMix\n\n// AVPlayer plays the asset with the new audio mix parameters.\nlet player = AVPlayer(playerItem: myPlayerItem)"
+    }
+  ],
+  "links": [
+    "https://developer.apple.com/documentation/AVFoundation/AVAsset",
+    "https://developer.apple.com/documentation/AVFoundation/AVAssetWriter",
+    "https://developer.apple.com/documentation/AVFoundation/AVAudioMix",
+    "https://developer.apple.com/documentation/AVFoundation/AVCaptureDeviceInput",
+    "https://developer.apple.com/documentation/AVFoundation/AVCaptureDeviceInput/multichannelAudioMode",
+    "https://developer.apple.com/documentation/AVFoundation/AVPlayer",
+    "https://developer.apple.com/documentation/AVFoundation/AVPlayerItem",
+    "https://developer.apple.com/documentation/AudioToolbox/kAudioUnitSubType_AUAudioMix",
+    "https://developer.apple.com/videos/play/wwdc2025/251",
+    "https://support.apple.com/en-kw/guide/iphone/iph31c1ca6c7/ios"
+  ]
+}
